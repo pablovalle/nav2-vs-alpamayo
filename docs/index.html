@@ -60,7 +60,6 @@
     <section class="hero" id="top">
       <div class="wrap">
         <div class="hero-copy">
-          <p class="eyebrow-pill"><span class="pill-dot"></span>Empirical Robotics Study · 540 Controlled Closed-Loop Runs</p>
           <h1 class="hero-title">Nav2 vs. Alpamayo</h1>
           <p class="hero-sub" id="hero-sub"></p>
           <div class="authors-block" id="authors-block" aria-live="polite"></div>
@@ -69,15 +68,19 @@
 
         <figure class="figure hero-figure">
           <div class="media-frame">
-            <video id="hero-video" autoplay muted loop playsinline preload="metadata"
-              poster="assets/video/g1_comparison_poster.webp"
-              aria-label="Unitree G1 navigating the corridor under simulated Nav2 and zero-shot Alpamayo alongside supplementary real-world corridor footage">
-              <source src="assets/video/g1_comparison.mp4" type="video/mp4" />
+            <video id="hero-video" autoplay muted loop playsinline preload="auto"
+              poster="assets/video/g1_isaac_nav2_vs_alpamayo_poster.webp"
+              aria-label="Side-by-side simulation: Unitree G1 in IsaacSim, Nav2 PASS versus Alpamayo zero-shot collision on S4 Partial Blockage Detour">
+              <source src="assets/video/g1_isaac_nav2_vs_alpamayo.mp4" type="video/mp4" />
             </video>
-            <span class="glass-tag" id="hero-video-tag">Nav2 (Sim) · Alpamayo Zero-Shot (Sim) · Corridor Context</span>
+            <span class="glass-tag" id="hero-video-tag">IsaacSim · uni_hall · S4 Partial Blockage Detour · G1</span>
+            <button class="video-toggle" id="hero-toggle" type="button" aria-label="Pause video">
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
+              <span>Pause</span>
+            </button>
           </div>
           <figcaption class="media-cap" id="hero-caption">
-            <b>Same corridor, simulated controllers side by side.</b> Unitree G1 under modular Nav2 and zero-shot Alpamayo in our digital twin, shown alongside supplementary real-world corridor footage for visual context (all 540 evaluated study runs are simulated).
+            <b>Left: Nav2 — PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot — COLLISION (s4-block-02, 7.21 m err).</b> Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs.
           </figcaption>
         </figure>
 
@@ -92,18 +95,18 @@
       <div class="wrap">
         <header class="head head-center">
           <p class="eyebrow">Interactive Showcase</p>
-          <h2 class="h2">Same task.<br>Three stacks.</h2>
-          <p class="lede">Silent looping clips from the closed-loop study. Switch clips, then compare the three evaluated controllers side by side.</p>
+          <h2 class="h2">Same task.<br>Side by side.</h2>
+          <p class="lede">Real side-by-side clips from the 540 closed-loop runs. Switch cases to compare Nav2, zero-shot Alpamayo, and camera configurations on identical routes.</p>
         </header>
 
         <div class="seg seg-dark seg-center" id="showcase-tabs" role="tablist" aria-label="Showcase clips"></div>
 
         <figure class="figure showcase-figure">
           <div class="media-frame showcase-media">
-            <video id="showcase-video" autoplay muted loop playsinline preload="metadata"
-              poster="assets/video/go2_corridors_poster.webp"
+            <video id="showcase-video" autoplay muted loop playsinline preload="auto"
+              poster="assets/video/go2_isaac_nav2_vs_alpamayo_poster.webp"
               aria-label="Showcase clip"></video>
-            <span class="glass-tag glass-tag-dark" id="showcase-tag">IsaacSim · MuJoCo · Go2</span>
+            <span class="glass-tag glass-tag-dark" id="showcase-tag">IsaacSim · uni_hall · S2 Chicane · Go2</span>
             <button class="video-toggle" id="showcase-toggle" type="button" aria-label="Pause video">
               <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
               <span>Pause</span>
@@ -127,20 +130,6 @@
           <p class="lede">A controlled 540-run comparison of zero-shot Alpamayo, Alpamayo with a reactive LiDAR shield, and a modular ROS 2 Nav2 baseline.</p>
         </header>
 
-        <div class="overview-grid">
-          <aside class="card tldr-card">
-            <h3 class="h3">TL;DR</h3>
-            <ul class="takeaway-list" id="takeaways-list"></ul>
-          </aside>
-          <article class="card abstract-card">
-            <div class="card-head">
-              <h3 class="h3">Abstract</h3>
-              <span class="badge" id="overview-meta"></span>
-            </div>
-            <p class="abstract-text" id="abstract-text"></p>
-          </article>
-        </div>
-
         <figure class="figure zoomable arch-figure" tabindex="0" role="button"
           aria-label="Open Fig. 1 system architecture in full resolution"
           data-zoom-src="assets/img/fig1_architecture.png"
@@ -154,6 +143,16 @@
             <b>Closed-loop architecture.</b> The three evaluated navigation approaches: modular Nav2, zero-shot Alpamayo2-Edge, and Alpamayo wrapped with a reactive LiDAR safety shield.
           </figcaption>
         </figure>
+
+        <div class="key-findings" id="key-findings" aria-label="Key findings"></div>
+
+        <article class="card abstract-card overview-abstract">
+          <div class="card-head">
+            <h3 class="h3">Abstract</h3>
+            <span class="badge" id="overview-meta"></span>
+          </div>
+          <p class="abstract-text" id="abstract-text"></p>
+        </article>
       </div>
     </section>
 
@@ -165,20 +164,10 @@
         <header class="head head-center">
           <p class="eyebrow">Controlled Protocol</p>
           <h2 class="h2">Two buildings.<br>Two engines.</h2>
-          <p class="lede">Six stratified routes, five unmapped obstacle scenarios (S0–S4), two legged robots, and two simulators — replayed under the same ROS 2 stack.</p>
+          <p class="lede">Two robots, two simulators, two Real2Sim buildings, five obstacle scenarios and six stratified routes — all under the same ROS 2 stack.</p>
         </header>
 
-        <div class="method-split">
-          <div class="steps-col">
-            <ol class="steps" id="method-steps"></ol>
-          </div>
-          <aside class="card protocol-card">
-            <h3 class="h3">Study at a glance</h3>
-            <div class="protocol-grid" id="protocol-strip"></div>
-            <div class="axes-list" id="axes-list"></div>
-            <p class="small-note">All runs use deterministic seeds, a 300 s episode limit, 0.60 m primary arrival radius, and 10 Hz ground-truth logging.</p>
-          </aside>
-        </div>
+        <div class="protocol-tiles" id="protocol-strip"></div>
 
         <div class="gallery-block">
           <div class="seg seg-center" id="env-tabs" role="tablist" aria-label="Environment and route media"></div>
@@ -431,7 +420,7 @@
         <header class="head head-center">
           <p class="eyebrow">Replication Package</p>
           <h2 class="h2">540 runs.<br>Three commands.</h2>
-          <p class="lede">Archived 540-run summary CSVs, scenario suites, a zero-dependency verification script (333 recomputable assertions), and a Dockerized simulation stack.</p>
+          <p class="lede">Verify every reported table locally in seconds, launch the containerized simulators via Docker Compose, or run custom evaluations directly inside the Docker environment.</p>
         </header>
 
         <div class="replication-grid" id="replication-steps"></div>
@@ -447,17 +436,17 @@
     </section>
 
     <!-- ================================================================
-         9. CITATION & METRIC GLOSSARY
+         9. CITATION
          ================================================================ -->
     <section class="sec sec-band" id="cite">
       <div class="wrap">
         <header class="head head-center">
           <p class="eyebrow">Citation</p>
           <h2 class="h2">Cite this work.</h2>
-          <p class="lede">BibTeX is generated from docs/site-config.js. Authors, venue, paper links and citation metadata update from the same file.</p>
+          <p class="lede">If you use this study or its replication package, please cite it as follows.</p>
         </header>
 
-        <div class="cite-grid">
+        <div class="bib-wrap">
           <div class="card bib-card">
             <div class="card-head">
               <div>
@@ -471,23 +460,6 @@
             </div>
             <pre class="bib"><code id="bibtex-code"></code></pre>
           </div>
-
-          <aside class="card cite-info">
-            <h3 class="h3">Edit in 30 seconds</h3>
-            <p>All author names, affiliations, venue, PDF / arXiv links, code and data links and BibTeX live in one self-documented file:</p>
-            <div class="file-pill">docs/site-config.js</div>
-            <ol class="cite-steps">
-              <li>Open <code>docs/site-config.js</code>.</li>
-              <li>Fill in <code>authors</code>, <code>affiliations</code>, <code>paper.venue</code> and <code>links</code>.</li>
-              <li>Reload the page — hero, buttons, caption and citation update automatically.</li>
-            </ol>
-            <a class="text-link" href="HOW_TO_EDIT_METADATA.md">Read the metadata guide →</a>
-          </aside>
-        </div>
-
-        <div class="card glossary-card">
-          <h3 class="h3">Metric definitions</h3>
-          <div class="glossary-grid" id="glossary-grid"></div>
         </div>
       </div>
     </section>
@@ -505,9 +477,8 @@
         <a href="#results">Results</a>
         <a href="#replicate">Replication</a>
         <a href="#cite">Citation</a>
-        <a href="site-config.js">docs/site-config.js</a>
       </nav>
-      <p class="footer-note" id="footer-meta">Authors, affiliations, venue, links and BibTeX are configurable in <code>docs/site-config.js</code>.</p>
+      <p class="footer-note" id="footer-meta">© 2026 Mondragon University · Simula Research Laboratory</p>
     </div>
   </footer>
 

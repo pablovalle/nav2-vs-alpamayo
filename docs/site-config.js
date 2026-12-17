@@ -1,12 +1,8 @@
 /* ==========================================================================
    Nav2 vs. Alpamayo — Site Metadata Configuration
    --------------------------------------------------------------------------
-   EDIT THIS FILE to update authors, affiliations, venue, links and BibTeX.
+   Single source of truth for authors, affiliations, venue, links and BibTeX.
    No build step is required: reload index.html (or push to main) to update.
-
-   Missing links (paperPdf, arxiv) automatically render as clean disabled
-   "Coming soon" pills. Leave authors/affiliations empty for an anonymized
-   author block. No author names or PDF files are hardcoded anywhere else.
    ========================================================================== */
 
 window.SITE_CONFIG = {
@@ -27,19 +23,20 @@ window.SITE_CONFIG = {
 
   /* ------------------------------------------------------------------------
      2. AUTHORS & AFFILIATIONS
-     Leave both lists empty for an anonymized / author-less page.
-     When authors are provided, each author can reference affiliation IDs:
-       authors: [
-         { name: "Ada Lovelace", affiliationIds: [1], url: "https://..." },
-         { name: "Grace Hopper", affiliationIds: [1, 2] }
-       ]
-       affiliations: [
-         { id: 1, name: "Department of Computer Science, Example University", url: "" },
-         { id: 2, name: "Robotics Lab, Example Institute", url: "" }
-       ]
+     Each author references affiliation IDs and carries their contact email.
      ------------------------------------------------------------------------ */
-  authors: [],
-  affiliations: [],
+  authors: [
+    { name: "Pablo Valle", affiliationIds: [1], email: "pvalle@mondragon.edu" },
+    { name: "Paola Roggero", affiliationIds: [1], email: "paola.roggero@alumni.mondragon.edu" },
+    { name: "Julio Sebastian Zevallos", affiliationIds: [1], email: "juliosebastian.zeval@alumni.mondragon.edu" },
+    { name: "Miren Illarramendi", affiliationIds: [1], email: "millarramendi@mondragon.edu" },
+    { name: "Shaukat Ali", affiliationIds: [2], email: "shaukat@simula.no" },
+    { name: "Aitor Arrieta", affiliationIds: [1], email: "aarrieta@mondragon.edu" }
+  ],
+  affiliations: [
+    { id: 1, name: "Mondragon University, Spain", url: "" },
+    { id: 2, name: "Simula Research Laboratory, Norway", url: "" }
+  ],
 
   /* ------------------------------------------------------------------------
      3. LINKS
@@ -55,9 +52,14 @@ window.SITE_CONFIG = {
 
   /* ------------------------------------------------------------------------
      4. CITATION / BIBTEX
-     Leave `bibtex` empty ("") to auto-generate from the fields above.
-     Paste a full BibTeX entry below to override it completely.
      ------------------------------------------------------------------------ */
-  citationKey: "alpamayo_nav2_2026",
-  bibtex: ""
+  citationKey: "valle2026alpamayo",
+  bibtex:
+    "@misc{valle2026alpamayo,\n" +
+    "  title = {Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation},\n" +
+    "  author = {Valle, Pablo and Roggero, Paola and Zevallos, Julio Sebastian and Illarramendi, Miren and Ali, Shaukat and Arrieta, Aitor},\n" +
+    "  year = {2026},\n" +
+    "  note = {Preprint v1.0, 24 pages},\n" +
+    "  url = {https://pablovalle.github.io/nav2-vs-alpamayo/}\n" +
+    "}"
 };

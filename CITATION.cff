@@ -1,13 +1,32 @@
 cff-version: 1.2.0
 message: "If you use this replication package, dataset, or code, please cite the paper and software repository."
-# TODO: EDIT AUTHORS HERE — replace every placeholder author/affiliation below.
-# Add one entry per author and update the preferred citation after publication.
 title: "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation"
 type: software
 authors:
-  - family-names: "YOUR_FAMILY_NAME"        # TODO: EDIT AUTHORS HERE
-    given-names: "YOUR_GIVEN_NAME"          # TODO: EDIT AUTHORS HERE
-    affiliation: "YOUR_AFFILIATION"         # TODO: EDIT AUTHORS HERE
+  - family-names: "Valle"
+    given-names: "Pablo"
+    affiliation: "Mondragon University, Spain"
+    email: "pvalle@mondragon.edu"
+  - family-names: "Roggero"
+    given-names: "Paola"
+    affiliation: "Mondragon University, Spain"
+    email: "paola.roggero@alumni.mondragon.edu"
+  - family-names: "Zevallos"
+    given-names: "Julio Sebastian"
+    affiliation: "Mondragon University, Spain"
+    email: "juliosebastian.zeval@alumni.mondragon.edu"
+  - family-names: "Illarramendi"
+    given-names: "Miren"
+    affiliation: "Mondragon University, Spain"
+    email: "millarramendi@mondragon.edu"
+  - family-names: "Ali"
+    given-names: "Shaukat"
+    affiliation: "Simula Research Laboratory, Norway"
+    email: "shaukat@simula.no"
+  - family-names: "Arrieta"
+    given-names: "Aitor"
+    affiliation: "Mondragon University, Spain"
+    email: "aarrieta@mondragon.edu"
 version: "1.0.0"
 date-released: "2026-12-17"
 license: "MIT"
@@ -33,8 +52,29 @@ preferred-citation:
   type: preprint
   title: "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation"
   authors:
-    - family-names: "YOUR_FAMILY_NAME"      # TODO: EDIT AUTHORS HERE
-      given-names: "YOUR_GIVEN_NAME"        # TODO: EDIT AUTHORS HERE
-      affiliation: "YOUR_AFFILIATION"       # TODO: EDIT AUTHORS HERE
+    - family-names: "Valle"
+      given-names: "Pablo"
+      affiliation: "Mondragon University, Spain"
+      email: "pvalle@mondragon.edu"
+    - family-names: "Roggero"
+      given-names: "Paola"
+      affiliation: "Mondragon University, Spain"
+      email: "paola.roggero@alumni.mondragon.edu"
+    - family-names: "Zevallos"
+      given-names: "Julio Sebastian"
+      affiliation: "Mondragon University, Spain"
+      email: "juliosebastian.zeval@alumni.mondragon.edu"
+    - family-names: "Illarramendi"
+      given-names: "Miren"
+      affiliation: "Mondragon University, Spain"
+      email: "millarramendi@mondragon.edu"
+    - family-names: "Ali"
+      given-names: "Shaukat"
+      affiliation: "Simula Research Laboratory, Norway"
+      email: "shaukat@simula.no"
+    - family-names: "Arrieta"
+      given-names: "Aitor"
+      affiliation: "Mondragon University, Spain"
+      email: "aarrieta@mondragon.edu"
   year: 2026
   url: "https://pablovalle.github.io/nav2-vs-alpamayo/"

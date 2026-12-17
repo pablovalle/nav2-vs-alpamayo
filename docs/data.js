@@ -53,6 +53,27 @@ window.PAPER_DATA = {
     }
   ],
 
+  keyFindings: [
+    {
+      value: "11.5×",
+      label: "Higher Success",
+      detail: "Nav2 reaches 76.7% PASS vs. 6.7% for zero-shot Alpamayo.",
+      accent: "blue"
+    },
+    {
+      value: "70.8% → 75.8%",
+      label: "Shield Backfires",
+      detail: "A reactive LiDAR shield raises collisions and falls (5 → 9).",
+      accent: "violet"
+    },
+    {
+      value: "8.3% → 43.3%",
+      label: "5× Camera Sensitivity",
+      detail: "Matching the G1 benchmark camera lifts PASS, still below Nav2's 70.0%.",
+      accent: "green"
+    }
+  ],
+
   figures: {
     architecture: {
       src: "assets/img/fig1_architecture.png",
@@ -179,10 +200,10 @@ window.PAPER_DATA = {
       }
     ],
     protocol: [
-      { big: "6 routes × 5 scenarios", small: "30 deterministic cases" },
-      { big: "× 2 robots × 2 simulators", small: "120 runs per controller" },
-      { big: "× 3 controllers", small: "360 default-camera runs" },
-      { big: "+ 180 G1 camera runs", small: "3 extra presets × 60 = 540 total" }
+      { big: "2 Robots", small: "Unitree G1 humanoid & Go2 quadruped" },
+      { big: "2 Simulators", small: "MuJoCo & NVIDIA IsaacSim" },
+      { big: "2 Real2Sim Buildings", small: "Main Floor corridor & Hall atrium" },
+      { big: "540 Runs", small: "5 scenarios × 6 routes · 360 default + 180 camera" }
     ],
     envTabs: [
       {
@@ -774,21 +795,21 @@ window.PAPER_DATA = {
     steps: [
       {
         number: "01",
-        title: "Clone the replication package",
-        description: "Fetch the 540-run archived datasets, S0–S4 scenario suites, verification scripts and Docker stack.",
-        command: "git clone https://github.com/pablovalle/nav2-vs-alpamayo.git && cd nav2-vs-alpamayo"
+        title: "Verify paper tables (5 s)",
+        description: "Clone the repository and run the zero-dependency verification script against the archived 540-run CSVs.",
+        command: "git clone https://github.com/pablovalle/nav2-vs-alpamayo.git && cd nav2-vs-alpamayo && python3 scripts/verify_paper_tables.py"
       },
       {
         number: "02",
-        title: "Verify all reported tables (5 s)",
-        description: "Recompute the aggregate metrics and verify all 333 table assertions from the archived CSVs (stdlib only).",
-        command: "python3 scripts/verify_paper_tables.py"
+        title: "Launch via Docker Compose",
+        description: "Prepare the environment file and bring up the ROS 2 + MuJoCo / IsaacSim + Alpamayo containers.",
+        command: "cp docker/.env.example docker/.env && docker compose -f docker/compose.yaml up --build"
       },
       {
         number: "03",
-        title: "Launch the Dockerized stack",
-        description: "Run the headless ROS 2 + MuJoCo / IsaacSim + Alpamayo inference containers via Docker Compose.",
-        command: "cp docker/.env.example docker/.env && docker compose -f docker/compose.yaml up"
+        title: "Run inside the container",
+        description: "Open an interactive shell in the experiment container to run custom evaluations directly.",
+        command: "docker compose -f docker/compose.yaml run --rm --entrypoint bash experiment"
       }
     ],
     facts: [
@@ -803,72 +824,55 @@ window.PAPER_DATA = {
      Hero clip, interactive showcase videos & controller comparison cards
      ------------------------------------------------------------------------ */
   hero: {
-    mp4: "assets/video/g1_comparison.mp4",
-    poster: "assets/video/g1_comparison_poster.webp",
-    tag: "Nav2 (Sim) · Alpamayo Zero-Shot (Sim) · Corridor Context",
-    captionLead: "Same corridor, simulated controllers side by side.",
+    mp4: "assets/video/g1_isaac_nav2_vs_alpamayo.mp4",
+    poster: "assets/video/g1_isaac_nav2_vs_alpamayo_poster.webp",
+    tag: "IsaacSim · uni_hall · S4 Partial Blockage Detour · G1",
+    captionLead: "Left: Nav2 — PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot — COLLISION (s4-block-02, 7.21 m err).",
     caption:
-      "Unitree G1 under modular Nav2 and zero-shot Alpamayo in our digital twin, shown alongside supplementary real-world corridor footage for visual context (all 540 evaluated study runs are simulated)."
+      "Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs."
   },
-
-  methodSteps: [
-    {
-      number: "01",
-      title: "Real2Sim digital twins",
-      text:
-        "Two reconstructed campus buildings: uni_mainfloor (28 routes, ~65 m corridor) and uni_hall (42 routes, multi-zone atrium)."
-    },
-    {
-      number: "02",
-      title: "Stratified routes & S0–S4 obstacles",
-      text:
-        "Six routes (6.9–48.4 m) × five fixed-seed unmapped obstacle scenarios = 30 deterministic cases per robot and simulator. Instructions never mention S1–S4 obstacles."
-    },
-    {
-      number: "03",
-      title: "Multi-robot & dual-simulator execution",
-      text:
-        "Unitree G1 and Go2, each in MuJoCo and NVIDIA IsaacSim, run the same ROS 2 Humble stack with 10 Hz ground-truth logging."
-    },
-    {
-      number: "04",
-      title: "Collision-free & case-level verification",
-      text:
-        "PASS requires zero physical contact, no fall, and a stationary finish within 0.60 m before 300 s; every case is checked across controllers and simulators."
-    }
-  ],
 
   showcase: {
     clips: [
       {
-        id: "go2-corr",
-        label: "Go2 · IsaacSim vs. MuJoCo",
-        mp4: "assets/video/go2_corridors.mp4",
-        poster: "assets/video/go2_corridors_poster.webp",
-        tag: "IsaacSim · MuJoCo · Go2",
-        captionLead: "Two engines, one route.",
+        id: "go2-isaac-s2",
+        label: "Go2 · IsaacSim S2",
+        mp4: "assets/video/go2_isaac_nav2_vs_alpamayo.mp4",
+        poster: "assets/video/go2_isaac_nav2_vs_alpamayo_poster.webp",
+        tag: "IsaacSim · uni_hall · S2 Chicane · Go2",
+        captionLead: "Left: Nav2 — PASS (31.8 s, 0.06 m err, 0 collisions). Right: Alpamayo Zero-Shot — COLLISION (7.85 m err).",
         caption:
-          "Unitree Go2 following the same corridor instruction in NVIDIA IsaacSim (left) and MuJoCo (right)."
+          "Unitree Go2 · IsaacSim · uni_hall · S2 Chicane (bleachers → reception), recorded directly from the paper's 540 closed-loop runs."
       },
       {
-        id: "go2-hall",
-        label: "Campus Hall · Multi-Zone",
-        mp4: "assets/video/go2_hall.mp4",
-        poster: "assets/video/go2_hall_poster.webp",
-        tag: "IsaacSim · MuJoCo · Campus Hall",
-        captionLead: "Across the hall.",
+        id: "go2-mujoco-s4",
+        label: "Go2 · MuJoCo S4",
+        mp4: "assets/video/go2_mujoco_nav2_vs_alpamayo.mp4",
+        poster: "assets/video/go2_mujoco_nav2_vs_alpamayo_poster.webp",
+        tag: "MuJoCo · uni_mainfloor · S4 Partial Blockage Detour · Go2",
+        captionLead: "Left: Nav2 — PASS (53.4 s, 0.43 m err, 0 collisions). Right: Alpamayo Zero-Shot — COLLISION (15.62 m err).",
         caption:
-          "Go2 navigating the multi-zone campus hall with lounge seating and corridor transitions in both simulators."
+          "Unitree Go2 · MuJoCo · uni_mainfloor · S4 Partial Blockage Detour (vending_machines → storage_room), recorded directly from the paper's 540 closed-loop runs."
       },
       {
-        id: "g1",
-        label: "G1 · Nav2 vs. Alpamayo (Sim)",
-        mp4: "assets/video/g1_comparison.mp4",
-        poster: "assets/video/g1_comparison_poster.webp",
-        tag: "Nav2 (Sim) · Alpamayo Zero-Shot (Sim) · Corridor Context",
-        captionLead: "Simulated G1 controllers alongside corridor context.",
+        id: "g1-isaac-s4",
+        label: "G1 · IsaacSim S4",
+        mp4: "assets/video/g1_isaac_nav2_vs_alpamayo.mp4",
+        poster: "assets/video/g1_isaac_nav2_vs_alpamayo_poster.webp",
+        tag: "IsaacSim · uni_hall · S4 Partial Blockage Detour · G1",
+        captionLead: "Left: Nav2 — PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot — COLLISION (s4-block-02, 7.21 m err).",
         caption:
-          "Unitree G1 under simulated Nav2 and zero-shot Alpamayo in our digital twin, paired with supplementary real-world corridor footage (not part of the 540 simulated runs)."
+          "Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs."
+      },
+      {
+        id: "g1-camera",
+        label: "G1 · Camera Normal vs. Benchmark",
+        mp4: "assets/video/g1_camera_normal_vs_benchmark.mp4",
+        poster: "assets/video/g1_camera_normal_vs_benchmark_poster.webp",
+        tag: "Alpamayo Normal Camera vs. Benchmark Camera · RQ3 · G1",
+        captionLead: "Left: Alpamayo Normal Camera — COLLISION (18.68 m err). Right: Alpamayo Benchmark Camera — PASS (57.7 s, 0.47 m err).",
+        caption:
+          "Unitree G1 · IsaacSim · uni_hall · S2 Chicane (toilets → rear_entry) — RQ3 camera sensitivity: matching the benchmark camera changes the outcome from collision to collision-free success."
       }
     ],
     controllers: [
@@ -931,15 +935,4 @@ window.PAPER_DATA = {
       }
     ]
   },
-
-  metricsGlossary: [
-    { key: "PASS", text: "Collision-Free Success Rate: finish stationary within R (0.60 m primary) before 300 s, zero physical contact, no fall. Clean termination at 0.58 m." },
-    { key: "ARR", text: "Arrival Rate regardless of collisions (non-falling run final pose within R)." },
-    { key: "OSR", text: "Oracle Success Rate: trajectory comes within R of the goal at any point." },
-    { key: "COLL", text: "Collision Rate: percentage of runs with ≥1 physical contact." },
-    { key: "SPL", text: "1/N Σ Sᵢ · lᵢ / max(lᵢ, pᵢ); lᵢ shortest feasible route length, pᵢ distance traveled." },
-    { key: "Jerk", text: "RMS planar jerk (m/s³), 10 Hz trajectory resampled at 0.1 s, Savitzky-Golay filter." },
-    { key: "Osc.", text: "Path-normalized heading oscillation |dψ|/p (rad/m)." },
-    { key: "Stuck", text: "Percentage and duration of episode time nearly stationary (<0.05 m/s)." }
-  ]
 };
