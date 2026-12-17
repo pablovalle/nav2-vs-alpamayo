@@ -43,15 +43,55 @@
     return Number(v).toFixed(2);
   }
 
-  function speedLabel(speed) {
-    if (!speed) return "";
-    var m = String(speed).match(/(\d+(?:\.\d+)?)\s*[×x]/i);
-    return m ? m[1] + "×" : String(speed).trim();
+  function parseBaseSpeed(value) {
+    if (typeof value === "number" && isFinite(value) && value > 0) return value;
+    var m = String(value == null ? "" : value).match(/(\d+(?:\.\d+)?)/);
+    var n = m ? parseFloat(m[1]) : NaN;
+    return isFinite(n) && n > 0 ? n : 1;
   }
 
-  function setSpeedPill(selector, speed) {
-    var pill = $(selector);
-    if (pill) pill.textContent = speedLabel(speed);
+  function renderSpeedGroup(selector, baseSpeed, video) {
+    var group = $(selector);
+    if (!group) return;
+    var base = parseBaseSpeed(baseSpeed);
+    var options = [
+      { mult: 1, rate: 1 / base },
+      { mult: base, rate: 1 },
+      { mult: base * 2, rate: 2 }
+    ];
+
+    group.innerHTML = options.map(function (opt) {
+      var label = opt.mult + "×";
+      var title = "Play at " + opt.mult + "× real-time" + (opt.mult === base ? " (default)" : "");
+      var active = opt.mult === base;
+      return '<button type="button" data-rate="' + opt.rate + '" aria-pressed="' + (active ? "true" : "false") +
+        '" title="' + esc(title) + '">' + esc(label) + "</button>";
+    }).join("");
+
+    function applyRate(rate, btn) {
+      if (video) {
+        try {
+          video.defaultPlaybackRate = rate;
+          video.playbackRate = rate;
+        } catch (err) {}
+      }
+      $$("button", group).forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+    }
+
+    var buttons = $$("button", group);
+    var activeBtn = buttons.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
+    applyRate(1, activeBtn);
+
+    group.onclick = function (ev) {
+      var btn = ev.target.closest("button[data-rate]");
+      if (!btn) return;
+      ev.stopPropagation();
+      var rate = parseFloat(btn.getAttribute("data-rate"));
+      if (!isFinite(rate)) return;
+      applyRate(rate, btn);
+    };
   }
 
   function composeCaption(captionLead, caption) {
@@ -218,7 +258,7 @@
     }
     var heroTag = $("#hero-video-tag");
     if (heroTag && hero.tag) heroTag.textContent = hero.tag;
-    setSpeedPill("#hero-speed", hero.speed);
+    renderSpeedGroup("#hero-speed", hero.baseSpeed, $("#hero-video"));
     var heroCap = $("#hero-caption");
     if (heroCap && hero.caption) {
       heroCap.innerHTML = composeCaption(hero.captionLead, hero.caption);
@@ -448,7 +488,7 @@
     }
     var tag = $("#showcase-tag");
     if (tag) tag.textContent = clip.tag || "";
-    setSpeedPill("#showcase-speed", clip.speed);
+    renderSpeedGroup("#showcase-speed", clip.baseSpeed, video);
     var cap = $("#showcase-caption");
     if (cap) cap.innerHTML = composeCaption(clip.captionLead, clip.caption);
 
