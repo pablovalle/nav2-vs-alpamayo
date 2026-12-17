@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nav2 vs. Alpamayo — Data layer
+   Nav2 vs. Alpamayo · Data layer
    Every number, caption and scenario description below is transcribed
    verbatim from the paper (pdf_extracted.json) and its curated figure set.
    ========================================================================== */
@@ -521,7 +521,7 @@ window.PAPER_DATA = {
   },
 
   /* ------------------------------------------------------------------------
-     RQ3 — Camera viewpoint sensitivity (Table 7 + Fig. 4)
+     RQ3 · Camera viewpoint sensitivity (Table 7 + Fig. 4)
      ------------------------------------------------------------------------ */
   cameras: {
     caption: "Camera configuration sensitivity of zero-shot Alpamayo on the Unitree G1 across the 60 G1 test cases (RQ3).",
@@ -647,7 +647,7 @@ window.PAPER_DATA = {
   },
 
   /* ------------------------------------------------------------------------
-     RQ4 — Arrival oracle sensitivity (Table 8 + Fig. 5)
+     RQ4 · Arrival oracle sensitivity (Table 8 + Fig. 5)
      ------------------------------------------------------------------------ */
   oracle: {
     caption:
@@ -712,15 +712,26 @@ window.PAPER_DATA = {
     {
       id: "S0",
       name: "Clean",
-      configuration: "Nominal surveyed building with no added movable obstacles.",
+      configuration:
+        "Nominal surveyed building with no added movable obstacles, giving every route a clear baseline path.",
+      diagramNote:
+        "Straight baseline path with no added obstacles; dark walls mark the corridor boundaries.",
       images: {
         "uni_mainfloor": {
           topdown: "assets/img/scenario_g1_mainfloor_S0_clean.png",
-          asset: null
+          asset: null,
+          topdownCaption:
+            "Top-down occupancy map: the six sampled routes (colored lines) traverse the unobstructed corridor. Dark regions are walls or non-navigable space; white is free floor.",
+          assetCaption:
+            "No movable obstacle is added in S0, so the route remains the clean surveyed baseline."
         },
         "uni_hall": {
           topdown: "assets/img/scenario_hall_mu_S0_clean.png",
-          asset: null
+          asset: null,
+          topdownCaption:
+            "Top-down occupancy map: the six sampled routes (colored lines) traverse the unobstructed atrium. Dark regions are fixed building furniture and walls; white is free floor.",
+          assetCaption:
+            "No movable obstacle is added in S0, so the route remains the clean surveyed baseline."
         }
       }
     },
@@ -728,15 +739,25 @@ window.PAPER_DATA = {
       id: "S1",
       name: "Rotated seating",
       configuration:
-        'One seating obstacle, i.e., a rotated bench/sofa in "uni_mainfloor" or armchair in "uni_hall", angled 35-48 deg protruding into the route boundary.',
+        'One rotated seating obstacle, a bench/sofa in "uni_mainfloor" or an armchair in "uni_hall", angled 35°–48° and protruding into the route boundary from one side of the corridor.',
+      diagramNote:
+        "One angled seat intrudes from one side of the corridor; the dashed blue path curves around its tip.",
       images: {
         "uni_mainfloor": {
           topdown: "assets/img/scenario_g1_mainfloor_S1_rotated_seating.png",
-          asset: "assets/img/asset_example_g1_mainfloor_S1_rotated_seating.webp"
+          asset: "assets/img/asset_example_g1_mainfloor_S1_rotated_seating.webp",
+          topdownCaption:
+            "Top-down occupancy map: the rotated lounge-sofa footprint (colored boxes) sits near the start of the sampled routes and intrudes into the corridor; colored lines trace the six sampled routes.",
+          assetCaption:
+            "3D asset: a rotated lounge sofa (1.77×0.82×0.83 m, left) and its in-situ placement protruding into the uni_mainfloor corridor (right)."
         },
         "uni_hall": {
           topdown: "assets/img/scenario_hall_mu_S1_rotated_seating.png",
-          asset: "assets/img/asset_example_hall_mu_S1_rotated_seating.webp"
+          asset: "assets/img/asset_example_hall_mu_S1_rotated_seating.webp",
+          topdownCaption:
+            "Top-down occupancy map: the rotated armchair footprint (colored boxes) sits near the bleachers-to-reception route; colored lines trace the six sampled routes.",
+          assetCaption:
+            "3D asset: a rotated red hall armchair (0.89×0.86×0.77 m, left) and its in-situ placement in the uni_hall atrium (right)."
         }
       }
     },
@@ -744,15 +765,25 @@ window.PAPER_DATA = {
       id: "S2",
       name: "Chicane",
       configuration:
-        "Two staggered furniture obstacles placed on opposite sides of the path, forcing an S-curve maneuver.",
+        "Two staggered obstacles placed on opposite sides of the corridor force an S-shaped slalom maneuver. The robot must steer left around the first obstacle and immediately cut back right around the second within tight clearance.",
+      diagramNote:
+        "Obstacle A protrudes from the left/top wall and Obstacle B protrudes from the right/bottom wall further ahead; the dashed blue path shows the S-curve slalom weaving between them.",
       images: {
         "uni_mainfloor": {
           topdown: "assets/img/scenario_g1_mainfloor_S2_chicane.png",
-          asset: "assets/img/asset_example_g1_mainfloor_S2_chicane.webp"
+          asset: "assets/img/asset_example_g1_mainfloor_S2_chicane.webp",
+          topdownCaption:
+            "Top-down occupancy map: two staggered obstacle pairs (colored boxes) sit on opposite sides of the corridor across the six sampled routes (colored lines). Follow one route line to see the S-shaped detour.",
+          assetCaption:
+            "3D asset: the staggered pair, a low wooden lounge table (1.02×0.54×0.43 m) and a tall cafe stool (0.45×0.45×0.76 m), shown close-up (left) and in-situ on opposite sides of the corridor (right)."
         },
         "uni_hall": {
           topdown: "assets/img/scenario_hall_mu_S2_chicane.png",
-          asset: "assets/img/asset_example_hall_mu_S2_chicane.webp"
+          asset: "assets/img/asset_example_hall_mu_S2_chicane.webp",
+          topdownCaption:
+            "Top-down occupancy map: two staggered obstacle pairs (colored boxes) sit on opposite sides of the atrium routes, forcing an S-curve between them; colored lines trace the six sampled routes.",
+          assetCaption:
+            "3D asset: the staggered pair, a slim recycling bin (0.29×0.29×0.73 m) and a white hall chair (0.62×0.49×0.88 m), shown close-up (left) and in-situ on opposite sides of the route (right)."
         }
       }
     },
@@ -760,15 +791,25 @@ window.PAPER_DATA = {
       id: "S3",
       name: "Low/slim profile",
       configuration:
-        'One perception-challenging obstacle, a low coffee table (42.6 cm high) in "uni_mainfloor" or a slim queue post in "uni_hall".',
+        'One perception-challenging obstacle: a low coffee table (42.6 cm high) in "uni_mainfloor" or a slim queue post in "uni_hall".',
+      diagramNote:
+        "One low or slim obstacle sits near the route; the dashed blue path makes a modest detour around it.",
       images: {
         "uni_mainfloor": {
           topdown: "assets/img/scenario_g1_mainfloor_S3_low_or_slim_profile.png",
-          asset: "assets/img/asset_example_g1_mainfloor_S3_low_or_slim_profile.webp"
+          asset: "assets/img/asset_example_g1_mainfloor_S3_low_or_slim_profile.webp",
+          topdownCaption:
+            "Top-down occupancy map: the low lounge-table footprints (colored boxes) sit along the sampled routes; at only 42.6 cm high, the obstacle is easy to miss with short-range sensing.",
+          assetCaption:
+            "3D asset: the low wooden coffee table (1.02×0.54×0.43 m, left) and its in-situ placement in the corridor (right)."
         },
         "uni_hall": {
           topdown: "assets/img/scenario_hall_mu_S3_low_or_slim_profile.png",
-          asset: "assets/img/asset_example_hall_mu_S3_low_or_slim_profile.webp"
+          asset: "assets/img/asset_example_hall_mu_S3_low_or_slim_profile.webp",
+          topdownCaption:
+            "Top-down occupancy map: the slim queue-post footprints (colored boxes) sit along the atrium routes; the thin post tests perception at the edge of LiDAR resolution.",
+          assetCaption:
+            "3D asset: the slim black queue post (0.28×0.28×0.92 m, left) and its in-situ placement in the uni_hall atrium (right)."
         }
       }
     },
@@ -776,15 +817,25 @@ window.PAPER_DATA = {
       id: "S4",
       name: "Partial blockage",
       configuration:
-        "Two obstacles partially blocking the nominal centerline, requiring a wider detour around the obstruction.",
+        "Two obstacles placed together near the nominal centerline, partially blocking the route and forcing a wider detour around the obstruction.",
+      diagramNote:
+        "Two objects bunch around the nominal centerline; the dashed blue path swings wider to clear the combined blockage.",
       images: {
         "uni_mainfloor": {
           topdown: "assets/img/scenario_g1_mainfloor_S4_partial_block_detour.png",
-          asset: "assets/img/asset_example_g1_mainfloor_S4_partial_block_detour.webp"
+          asset: "assets/img/asset_example_g1_mainfloor_S4_partial_block_detour.webp",
+          topdownCaption:
+            "Top-down occupancy map: the paired tall cafe table and stool footprints (colored boxes) cluster on the routes, leaving a narrower side passage for the six sampled routes (colored lines).",
+          assetCaption:
+            "3D asset: the tall cafe table (0.83×0.77×1.06 m) and cafe stool (0.45×0.45×0.76 m) shown close-up (left) and in-situ as a partial blockage on the route (right)."
         },
         "uni_hall": {
           topdown: "assets/img/scenario_hall_mu_S4_partial_block_detour.png",
-          asset: "assets/img/asset_example_hall_mu_S4_partial_block_detour.webp"
+          asset: "assets/img/asset_example_hall_mu_S4_partial_block_detour.webp",
+          topdownCaption:
+            "Top-down occupancy map: the paired round table and chair footprints (colored boxes) cluster on the atrium routes, requiring a wider detour around the obstruction.",
+          assetCaption:
+            "3D asset: the round cafeteria table (1.00×1.00×0.75 m) and white hall chair (0.62×0.49×0.88 m) shown close-up (left) and in-situ as a partial blockage (right)."
         }
       }
     }
@@ -827,7 +878,8 @@ window.PAPER_DATA = {
     mp4: "assets/video/g1_isaac_nav2_vs_alpamayo.mp4",
     poster: "assets/video/g1_isaac_nav2_vs_alpamayo_poster.webp",
     tag: "IsaacSim · uni_hall · S4 Partial Blockage Detour · G1",
-    captionLead: "Left: Nav2 — PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot — COLLISION (s4-block-02, 7.21 m err).",
+    speed: "4× speed",
+    captionLead: "Left: Nav2, PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (s4-block-02, 7.21 m err).",
     caption:
       "Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs."
   },
@@ -840,7 +892,8 @@ window.PAPER_DATA = {
         mp4: "assets/video/go2_isaac_nav2_vs_alpamayo.mp4",
         poster: "assets/video/go2_isaac_nav2_vs_alpamayo_poster.webp",
         tag: "IsaacSim · uni_hall · S2 Chicane · Go2",
-        captionLead: "Left: Nav2 — PASS (31.8 s, 0.06 m err, 0 collisions). Right: Alpamayo Zero-Shot — COLLISION (7.85 m err).",
+        speed: "3× speed",
+        captionLead: "Left: Nav2, PASS (31.8 s, 0.06 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (7.85 m err).",
         caption:
           "Unitree Go2 · IsaacSim · uni_hall · S2 Chicane (bleachers → reception), recorded directly from the paper's 540 closed-loop runs."
       },
@@ -850,7 +903,8 @@ window.PAPER_DATA = {
         mp4: "assets/video/go2_mujoco_nav2_vs_alpamayo.mp4",
         poster: "assets/video/go2_mujoco_nav2_vs_alpamayo_poster.webp",
         tag: "MuJoCo · uni_mainfloor · S4 Partial Blockage Detour · Go2",
-        captionLead: "Left: Nav2 — PASS (53.4 s, 0.43 m err, 0 collisions). Right: Alpamayo Zero-Shot — COLLISION (15.62 m err).",
+        speed: "5× speed",
+        captionLead: "Left: Nav2, PASS (53.4 s, 0.43 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (15.62 m err).",
         caption:
           "Unitree Go2 · MuJoCo · uni_mainfloor · S4 Partial Blockage Detour (vending_machines → storage_room), recorded directly from the paper's 540 closed-loop runs."
       },
@@ -860,7 +914,8 @@ window.PAPER_DATA = {
         mp4: "assets/video/g1_isaac_nav2_vs_alpamayo.mp4",
         poster: "assets/video/g1_isaac_nav2_vs_alpamayo_poster.webp",
         tag: "IsaacSim · uni_hall · S4 Partial Blockage Detour · G1",
-        captionLead: "Left: Nav2 — PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot — COLLISION (s4-block-02, 7.21 m err).",
+        speed: "4× speed",
+        captionLead: "Left: Nav2, PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (s4-block-02, 7.21 m err).",
         caption:
           "Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs."
       },
@@ -870,9 +925,10 @@ window.PAPER_DATA = {
         mp4: "assets/video/g1_camera_normal_vs_benchmark.mp4",
         poster: "assets/video/g1_camera_normal_vs_benchmark_poster.webp",
         tag: "Alpamayo Normal Camera vs. Benchmark Camera · RQ3 · G1",
-        captionLead: "Left: Alpamayo Normal Camera — COLLISION (18.68 m err). Right: Alpamayo Benchmark Camera — PASS (57.7 s, 0.47 m err).",
+        speed: "5× speed",
+        captionLead: "Left: Alpamayo Normal Camera, COLLISION (18.68 m err). Right: Alpamayo Benchmark Camera, PASS (57.7 s, 0.47 m err).",
         caption:
-          "Unitree G1 · IsaacSim · uni_hall · S2 Chicane (toilets → rear_entry) — RQ3 camera sensitivity: matching the benchmark camera changes the outcome from collision to collision-free success."
+          "Unitree G1 · IsaacSim · uni_hall · S2 Chicane (toilets → rear_entry), RQ3 camera sensitivity: matching the benchmark camera changes the outcome from collision to collision-free success."
       }
     ],
     controllers: [

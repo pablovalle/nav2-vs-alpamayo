@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nav2 vs. Alpamayo — Application layer
+   Nav2 vs. Alpamayo · Application layer
    Zero external dependencies. Renders config-driven metadata, tables,
    publication-grade inline SVG charts and interactive galleries.
    ========================================================================== */
@@ -41,6 +41,29 @@
 
   function fmt2(v) {
     return Number(v).toFixed(2);
+  }
+
+  function speedTag(tag, speed) {
+    var base = tag ? String(tag).trim() : "";
+    var sp = speed ? String(speed).trim() : "";
+    if (!sp) return base;
+    if (base.indexOf(sp) !== -1) return base;
+    return base ? base + " · " + sp : sp;
+  }
+
+  function speedCaption(speed) {
+    if (!speed) return "";
+    var m = String(speed).match(/(\d+(?:\.\d+)?)\s*[×x]/i);
+    var factor = m ? m[1] : "4";
+    return "Sped up " + factor + "×.";
+  }
+
+  function composeCaption(captionLead, speed, caption) {
+    var lead = captionLead ? "<b>" + esc(captionLead) + "</b>" : "";
+    var sp = speedCaption(speed);
+    var body = caption ? esc(caption) : "";
+    return [lead, sp ? "<span class=\"video-speed-note\">" + esc(sp) + "</span>" : "", body]
+      .filter(Boolean).join(" ");
   }
 
   function dotHtml(color) {
@@ -197,10 +220,10 @@
       loadVideoClip(heroVideo, hero.mp4, hero.poster, hero.tag);
     }
     var heroTag = $("#hero-video-tag");
-    if (heroTag && hero.tag) heroTag.textContent = hero.tag;
+    if (heroTag && hero.tag) heroTag.textContent = speedTag(hero.tag, hero.speed);
     var heroCap = $("#hero-caption");
     if (heroCap && hero.caption) {
-      heroCap.innerHTML = "<b>" + esc(hero.captionLead || "") + "</b> " + esc(hero.caption);
+      heroCap.innerHTML = composeCaption(hero.captionLead, hero.speed, hero.caption);
     }
 
     // GitHub nav link and replication CTA
@@ -257,6 +280,11 @@
         ? '<sup class="author-sup">' + ids.map(function (i) { return esc(i); }).join(",") + "</sup>"
         : "";
       var inner = esc(a.name || "Author") + sup;
+      var email = a.email ? String(a.email).trim() : "";
+      if (email) {
+        return '<span class="author-entry"><a class="author-link" href="mailto:' + esc(email) +
+          '" data-email="' + esc(email) + '" title="' + esc(email) + '">' + inner + "</a></span>";
+      }
       if (a.url) {
         return '<span class="author-entry"><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + inner + "</a></span>";
       }
@@ -276,29 +304,7 @@
       }).join("") + "</div>";
     }
 
-    var groups = [];
-    var byDomain = {};
-    authors.forEach(function (a) {
-      var email = a.email ? String(a.email).trim() : "";
-      var at = email.indexOf("@");
-      if (at <= 0 || at === email.length - 1) return;
-      var local = email.slice(0, at);
-      var domain = email.slice(at + 1).toLowerCase();
-      if (!byDomain[domain]) {
-        byDomain[domain] = { domain: domain, locals: [] };
-        groups.push(byDomain[domain]);
-      }
-      byDomain[domain].locals.push(local);
-    });
-    var emailsHtml = "";
-    if (groups.length) {
-      var emailParts = groups.map(function (g) {
-        return (g.locals.length > 1 ? "{" + g.locals.join(", ") + "}" : g.locals[0]) + "@" + g.domain;
-      });
-      emailsHtml = '<div class="authors-emails">' + esc(emailParts.join(" · ")) + "</div>";
-    }
-
-    block.innerHTML = '<div class="authors-line">' + namesHtml + "</div>" + affHtml + emailsHtml;
+    block.innerHTML = '<div class="authors-line">' + namesHtml + "</div>" + affHtml;
   }
 
   function renderHeroActions() {
@@ -440,12 +446,12 @@
     var video = $("#showcase-video");
     if (video) {
       video.setAttribute("data-current", clip.id);
-      loadVideoClip(video, clip.mp4, clip.poster, clip.label + " — " + clip.caption);
+      loadVideoClip(video, clip.mp4, clip.poster, clip.label + ", " + clip.caption);
     }
     var tag = $("#showcase-tag");
-    if (tag) tag.textContent = clip.tag;
+    if (tag) tag.textContent = speedTag(clip.tag, clip.speed);
     var cap = $("#showcase-caption");
-    if (cap) cap.innerHTML = "<b>" + esc(clip.captionLead) + "</b> " + esc(clip.caption);
+    if (cap) cap.innerHTML = composeCaption(clip.captionLead, clip.speed, clip.caption);
 
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (autoplay !== false && !reduced && !showcaseState.userPaused && video) {
@@ -722,7 +728,7 @@
         var rect = svgEl("rect", {
           x: x, y: barY, width: barW, height: barH, rx: 4, fill: it.color, class: "bar-rect"
         });
-        rect.appendChild(svgEl("title", {}, cat.label + " — " + it.name + ": " + it.display));
+        rect.appendChild(svgEl("title", {}, cat.label + ", " + it.name + ": " + it.display));
         group.appendChild(rect);
 
         var labelY = Math.max(M.top + 12, barY - 8);
@@ -1059,7 +1065,7 @@
       cardsEl.innerHTML = presets.map(function (p) {
         var activeClass = p.id === active.id ? " active" : "";
         return '<button type="button" class="camera-card' + activeClass + '" data-cam="' + esc(p.id) + '" aria-pressed="' + (p.id === active.id ? "true" : "false") + '">' +
-          '<div class="camera-thumb"><img src="' + esc(p.image) + '" alt="' + esc(p.figureRef + " — " + p.name + " mounting geometry") + '" loading="lazy" /></div>' +
+          '<div class="camera-thumb"><img src="' + esc(p.image) + '" alt="' + esc(p.figureRef + ", " + p.name + " mounting geometry") + '" loading="lazy" /></div>' +
           '<div class="camera-card-body">' +
             '<div class="camera-card-title">' + esc(p.short) + "</div>" +
             '<div class="camera-card-sub">' + esc(p.name) + "</div>" +
@@ -1272,24 +1278,42 @@
 
     var tableWrap = $("#oracle-table-wrap");
     if (tableWrap) {
-      var headTop = '<tr><th rowspan="2">Radius R (m)</th>' +
-        d.approaches.map(function (a) {
-          return '<th colspan="3">' + esc(a.name) + "</th>";
+      var groupClass = function (key) {
+        var k = String(key || "").toLowerCase();
+        if (k.indexOf("shield") !== -1) return "shield";
+        if (k.indexOf("nav2") !== -1) return "nav2";
+        return "alpamayo";
+      };
+      var headTop = '<tr class="oracle-head-top"><th rowspan="2" class="oracle-radius-head">Radius R</th>' +
+        d.approaches.map(function (a, aIdx) {
+          var cls = "oracle-group-head oracle-group-" + groupClass(a.key) +
+            (aIdx > 0 ? " oracle-group-divider" : "");
+          return '<th colspan="3" class="' + cls + '">' + esc(a.name) +
+            ' <span class="oracle-runs">(120 runs)</span></th>';
         }).join("") + "</tr>";
-      var headSub = "<tr>" +
-        d.approaches.map(function () {
-          return "<th>PASS</th><th>ARR</th><th>OSR</th>";
+      var headSub = '<tr class="oracle-head-sub">' +
+        d.approaches.map(function (a, aIdx) {
+          return d.metrics.map(function (m, mIdx) {
+            var cls = [];
+            if (mIdx === 0 && aIdx > 0) cls.push("oracle-group-divider");
+            var clsAttr = cls.length ? ' class="' + cls.join(" ") + '"' : "";
+            return "<th" + clsAttr + ">" + esc(m) + " %</th>";
+          }).join("");
         }).join("") + "</tr>";
       var rows = d.radii.map(function (r, i) {
-        var cells = "<td>" + r.toFixed(1) + "</td>";
-        d.approaches.forEach(function (a) {
-          d.metrics.forEach(function (m) {
-            cells += "<td>" + fmtPct(d.data[a.key][m][i]) + "</td>";
+        var cells = '<td class="oracle-radius-cell">' + r.toFixed(1) + " m" +
+          (i === 0 ? ' <span class="oracle-primary-note">(primary)</span>' : "") + "</td>";
+        d.approaches.forEach(function (a, aIdx) {
+          d.metrics.forEach(function (m, mIdx) {
+            var cls = "oracle-val";
+            if (mIdx === 0 && aIdx > 0) cls += " oracle-group-divider";
+            cells += '<td class="' + cls + '">' + fmtPct(d.data[a.key][m][i]) + "</td>";
           });
         });
-        return '<tr data-radius-index="' + i + '">' + cells + "</tr>";
+        return '<tr data-radius-index="' + i + '"' + (i === 0 ? ' class="row-primary"' : "") + ">" + cells + "</tr>";
       }).join("");
-      tableWrap.innerHTML = "<table><thead>" + headTop + headSub + "</thead><tbody>" + rows + "</tbody></table>";
+      tableWrap.innerHTML = '<table class="oracle-table"><thead>' + headTop + headSub +
+        "</thead><tbody>" + rows + "</tbody></table>";
     }
 
     var slider = $("#oracle-radius");
@@ -1332,6 +1356,55 @@
 
   var scenarioState = { building: "uni_mainfloor", scenarioId: "S1" };
 
+  function scenarioDiagram(scenarioId) {
+    var defs = '<defs><marker id="sd-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">' +
+      '<path d="M0 0 L10 5 L0 10 z" class="sd-arrow-head"/></marker></defs>';
+    var startDot = '<circle cx="24" cy="60" r="3.6" class="sd-start"/>';
+    var body = "";
+    var label = "";
+    if (scenarioId === "S0") {
+      body = '<path d="M 24 60 L 270 60" class="sd-path" marker-end="url(#sd-arrow)"/>';
+      label = '<text x="150" y="16" text-anchor="middle" class="sd-caption">No added obstacles</text>';
+    } else if (scenarioId === "S1") {
+      body = '<rect x="132" y="24" width="46" height="16" rx="3" class="sd-obstacle" transform="rotate(18 155 32)"/>' +
+        '<path d="M 24 60 C 76 60, 94 75, 132 75 C 170 75, 188 60, 224 60 L 270 60" class="sd-path" marker-end="url(#sd-arrow)"/>';
+      label = '<text x="155" y="16" text-anchor="middle" class="sd-caption">Rotated seat</text>';
+    } else if (scenarioId === "S2") {
+      body = '<rect x="96" y="25" width="24" height="28" rx="3" class="sd-obstacle"/>' +
+        '<rect x="174" y="67" width="24" height="28" rx="3" class="sd-obstacle"/>' +
+        '<text x="108" y="43" text-anchor="middle" class="sd-obstacle-letter">A</text>' +
+        '<text x="186" y="85" text-anchor="middle" class="sd-obstacle-letter">B</text>' +
+        '<path d="M 24 60 C 56 60, 62 78, 96 78 C 130 78, 140 42, 174 42 C 208 42, 218 60, 270 60" class="sd-path" marker-end="url(#sd-arrow)"/>';
+      label = '<text x="108" y="16" text-anchor="middle" class="sd-caption">Obstacle A</text>' +
+        '<text x="186" y="112" text-anchor="middle" class="sd-caption">Obstacle B</text>';
+    } else if (scenarioId === "S3") {
+      body = '<rect x="136" y="48" width="32" height="12" rx="3" class="sd-obstacle sd-obstacle-low"/>' +
+        '<path d="M 24 60 C 68 60, 98 74, 152 74 C 206 74, 230 60, 270 60" class="sd-path" marker-end="url(#sd-arrow)"/>';
+      label = '<text x="152" y="16" text-anchor="middle" class="sd-caption">Low / slim obstacle</text>';
+    } else {
+      body = '<rect x="132" y="40" width="23" height="23" rx="3" class="sd-obstacle"/>' +
+        '<rect x="155" y="46" width="23" height="23" rx="3" class="sd-obstacle"/>' +
+        '<text x="143" y="56" text-anchor="middle" class="sd-obstacle-letter">A</text>' +
+        '<text x="166" y="62" text-anchor="middle" class="sd-obstacle-letter">B</text>' +
+        '<path d="M 24 60 C 58 60, 74 81, 112 81 C 150 81, 182 81, 206 73 C 226 66, 244 60, 270 60" class="sd-path" marker-end="url(#sd-arrow)"/>';
+      label = '<text x="155" y="16" text-anchor="middle" class="sd-caption">Two obstacles, wider detour</text>';
+    }
+    var aria = {
+      S0: "Corridor diagram for S0 Clean: a straight baseline path with no added obstacles.",
+      S1: "Corridor diagram for S1 Rotated seating: one angled obstacle protrudes from one side and the path curves around it.",
+      S2: "Corridor diagram for S2 Chicane: Obstacle A protrudes from the left wall and Obstacle B protrudes from the right wall further ahead; a dashed blue S-curve path weaves around both.",
+      S3: "Corridor diagram for S3 Low/slim profile: one low or slim obstacle sits near the route and the path makes a modest detour.",
+      S4: "Corridor diagram for S4 Partial blockage: two obstacles cluster near the centerline and the path makes a wider detour around them."
+    };
+    return '<svg class="scenario-diagram" viewBox="0 0 300 120" role="img" aria-label="' +
+      esc(aria[scenarioId] || aria.S0) + '">' + defs +
+      '<rect x="18" y="26" width="264" height="68" rx="6" class="sd-floor"/>' +
+      '<line x1="14" y1="26" x2="286" y2="26" class="sd-wall"/>' +
+      '<line x1="14" y1="94" x2="286" y2="94" class="sd-wall"/>' +
+      '<line x1="28" y1="60" x2="268" y2="60" class="sd-centerline"/>' +
+      startDot + body + label + "</svg>";
+  }
+
   function renderScenarioStage() {
     var d = DATA.scenarios || [];
     var envs = DATA.environments || {};
@@ -1341,30 +1414,42 @@
     var env = envs[scenarioState.building] || {};
     var imgs = scenario.images[scenarioState.building] || {};
 
+    var geometryCard = '<article class="scenario-geometry">' +
+      '<div class="scenario-geometry-copy">' +
+        '<div class="scenario-card-kicker">Scenario geometry · ' + esc(env.label || "") + "</div>" +
+        '<h3 class="scenario-geometry-title">' + esc(scenario.id) + " · " + esc(scenario.name) + "</h3>" +
+        '<p class="scenario-geometry-text">' + esc(scenario.configuration) + "</p>" +
+        '<p class="scenario-diagram-note">' + esc(scenario.diagramNote || "") + "</p>" +
+      "</div>" +
+      '<div class="scenario-diagram-wrap">' + scenarioDiagram(scenario.id) + "</div>" +
+    "</article>";
+
+    var topdownCaption = imgs.topdownCaption || scenario.configuration;
     var topdownCard = '<article class="scenario-card zoomable" tabindex="0" role="button" ' +
       'aria-label="Open top-down map for ' + esc(scenario.id + " " + scenario.name) + ' in ' + esc(env.label) + '" ' +
       'data-zoom-src="' + esc(imgs.topdown) + '" ' +
-      'data-zoom-title="' + esc(scenario.id + " · " + scenario.name + " — top-down map (" + env.label + ")") + '" ' +
-      'data-zoom-caption="' + esc(scenario.configuration) + '">' +
+      'data-zoom-title="' + esc(scenario.id + " · " + scenario.name + ", top-down map (" + env.label + ")") + '" ' +
+      'data-zoom-caption="' + esc(topdownCaption) + '">' +
       '<div class="scenario-media"><img src="' + esc(imgs.topdown) + '" alt="' + esc("Top-down map for " + scenario.id + " " + scenario.name + " in " + env.label) + '" loading="lazy" /></div>' +
       '<div class="scenario-card-body">' +
         '<div class="scenario-card-kicker">Top-down route map · ' + esc(env.label) + "</div>" +
         '<h3 class="scenario-card-title">' + esc(scenario.id) + " · " + esc(scenario.name) + "</h3>" +
-        '<p class="scenario-card-text">' + esc(scenario.configuration) + "</p>" +
+        '<p class="scenario-card-text">' + esc(topdownCaption) + "</p>" +
       "</div></article>";
 
     var assetCard;
     if (imgs.asset) {
+      var assetCaption = imgs.assetCaption || ((env.short || env.label) + ": obstacle placement in " + env.label + ".");
       assetCard = '<article class="scenario-card zoomable" tabindex="0" role="button" ' +
         'aria-label="Open 3D obstacle asset for ' + esc(scenario.id + " " + scenario.name) + ' in ' + esc(env.label) + '" ' +
         'data-zoom-src="' + esc(imgs.asset) + '" ' +
-        'data-zoom-title="' + esc(scenario.id + " · " + scenario.name + " — 3D obstacle asset (" + env.label + ")") + '" ' +
-        'data-zoom-caption="' + esc(scenario.configuration) + '">' +
+        'data-zoom-title="' + esc(scenario.id + " · " + scenario.name + ", 3D obstacle asset (" + env.label + ")") + '" ' +
+        'data-zoom-caption="' + esc(assetCaption) + '">' +
         '<div class="scenario-media scenario-asset"><img src="' + esc(imgs.asset) + '" alt="' + esc("3D obstacle asset for " + scenario.id + " " + scenario.name + " in " + env.label) + '" loading="lazy" /></div>' +
         '<div class="scenario-card-body">' +
           '<div class="scenario-card-kicker">3D obstacle asset · ' + esc(env.label) + "</div>" +
           '<h3 class="scenario-card-title">' + esc(scenario.id) + " · " + esc(scenario.name) + "</h3>" +
-          '<p class="scenario-card-text">' + esc(env.short || env.label) + " — " + esc(env.tag || "") + "</p>" +
+          '<p class="scenario-card-text">' + esc(assetCaption) + "</p>" +
         "</div></article>";
     } else {
       assetCard = '<article class="scenario-card">' +
@@ -1375,11 +1460,11 @@
         '<div class="scenario-card-body">' +
           '<div class="scenario-card-kicker">3D obstacle asset · ' + esc(env.label) + "</div>" +
           '<h3 class="scenario-card-title">S0 · Clean baseline</h3>' +
-          '<p class="scenario-card-text">' + esc(env.short || env.label) + " without S1–S4 perturbations.</p>" +
+          '<p class="scenario-card-text">' + esc(imgs.assetCaption || scenario.configuration) + "</p>" +
         "</div></article>";
     }
 
-    stage.innerHTML = topdownCard + assetCard;
+    stage.innerHTML = geometryCard + topdownCard + assetCard;
   }
 
   function renderScenarios() {

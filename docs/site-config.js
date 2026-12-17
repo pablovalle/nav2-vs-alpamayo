@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nav2 vs. Alpamayo — Site Metadata Configuration
+   Nav2 vs. Alpamayo · Site Metadata Configuration
    --------------------------------------------------------------------------
    Single source of truth for authors, affiliations, venue, links and BibTeX.
    No build step is required: reload index.html (or push to main) to update.

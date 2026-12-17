@@ -19,7 +19,7 @@
 
   <header class="nav" id="site-nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top" aria-label="Nav2 vs. Alpamayo — top of page">
+      <a class="brand" href="#top" aria-label="Nav2 vs. Alpamayo, top of page">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
             <rect x="1" y="1" width="26" height="26" rx="7" fill="#1d1d1f"/>
@@ -73,14 +73,14 @@
               aria-label="Side-by-side simulation: Unitree G1 in IsaacSim, Nav2 PASS versus Alpamayo zero-shot collision on S4 Partial Blockage Detour">
               <source src="assets/video/g1_isaac_nav2_vs_alpamayo.mp4" type="video/mp4" />
             </video>
-            <span class="glass-tag" id="hero-video-tag">IsaacSim · uni_hall · S4 Partial Blockage Detour · G1</span>
+            <span class="glass-tag" id="hero-video-tag">IsaacSim · uni_hall · S4 Partial Blockage Detour · G1 · 4× speed</span>
             <button class="video-toggle" id="hero-toggle" type="button" aria-label="Pause video">
               <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
               <span>Pause</span>
             </button>
           </div>
           <figcaption class="media-cap" id="hero-caption">
-            <b>Left: Nav2 — PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot — COLLISION (s4-block-02, 7.21 m err).</b> Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs.
+            <b>Left: Nav2, PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (s4-block-02, 7.21 m err).</b> <span class="video-speed-note">Sped up 4×.</span> Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs.
           </figcaption>
         </figure>
 
@@ -106,7 +106,7 @@
             <video id="showcase-video" autoplay muted loop playsinline preload="auto"
               poster="assets/video/go2_isaac_nav2_vs_alpamayo_poster.webp"
               aria-label="Showcase clip"></video>
-            <span class="glass-tag glass-tag-dark" id="showcase-tag">IsaacSim · uni_hall · S2 Chicane · Go2</span>
+            <span class="glass-tag glass-tag-dark" id="showcase-tag">IsaacSim · uni_hall · S2 Chicane · Go2 · 3× speed</span>
             <button class="video-toggle" id="showcase-toggle" type="button" aria-label="Pause video">
               <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
               <span>Pause</span>
@@ -164,7 +164,7 @@
         <header class="head head-center">
           <p class="eyebrow">Controlled Protocol</p>
           <h2 class="h2">Two buildings.<br>Two engines.</h2>
-          <p class="lede">Two robots, two simulators, two Real2Sim buildings, five obstacle scenarios and six stratified routes — all under the same ROS 2 stack.</p>
+          <p class="lede">Two robots, two simulators, two Real2Sim buildings, five obstacle scenarios, and six stratified routes, all under the same ROS 2 stack.</p>
         </header>
 
         <div class="protocol-tiles" id="protocol-strip"></div>
@@ -177,7 +177,7 @@
     </section>
 
     <!-- ================================================================
-         5. INTERACTIVE RESULTS EXPLORER — RQ1 & RQ2
+         5. INTERACTIVE RESULTS EXPLORER · RQ1 & RQ2
          ================================================================ -->
     <section class="sec" id="results">
       <div class="wrap">
@@ -306,7 +306,7 @@
         <header class="head head-center">
           <p class="eyebrow">RQ3 · Viewpoint Sensitivity</p>
           <h2 class="h2">The camera angle<br>decides the policy.</h2>
-          <p class="lede">Four G1 camera configurations on 60 cases each. Matching Alpamayo's benchmark camera lifts PASS from 8.3% to 43.3% — still below Nav2's 70.0%.</p>
+          <p class="lede">Four G1 camera configurations on 60 cases each. Matching Alpamayo's benchmark camera lifts PASS from 8.3% to 43.3%, still below Nav2's 70.0%.</p>
         </header>
 
         <div class="camera-grid" id="camera-cards"></div>
@@ -344,7 +344,7 @@
         <header class="head head-center">
           <p class="eyebrow">RQ4 · Arrival Oracle</p>
           <h2 class="h2">Relax the goal radius.<br>Success does not follow.</h2>
-          <p class="lede">Relaxing the arrival radius from 0.60 m to 5.0 m leaves comparative conclusions unchanged — relaxed oracles still conceal collisions.</p>
+          <p class="lede">Relaxing the arrival radius from 0.60 m to 5.0 m leaves comparative conclusions unchanged, and relaxed oracles still conceal collisions.</p>
         </header>
 
         <figure class="figure zoomable" tabindex="0" role="button"
@@ -382,6 +382,7 @@
 
         <div class="table-block">
           <h3 class="h3">Table 8 · Arrival radius sensitivity</h3>
+          <p class="chart-note table-note">Rates (%) across 120 default-camera executions per approach. PASS requires finishing inside R without falling or colliding, ARR requires finishing inside R without falling, and OSR credits any recorded visit inside R. The interactive slider above highlights the selected radius row.</p>
           <div class="table-scroll" id="oracle-table-wrap"></div>
         </div>
       </div>
