@@ -3,6 +3,10 @@
    --------------------------------------------------------------------------
    EDIT THIS FILE to update authors, affiliations, venue, links and BibTeX.
    No build step is required: reload index.html (or push to main) to update.
+
+   Missing links (paperPdf, arxiv) automatically render as clean disabled
+   "Coming soon" pills. Leave authors/affiliations empty for an anonymized
+   author block. No author names or PDF files are hardcoded anywhere else.
    ========================================================================== */
 
 window.SITE_CONFIG = {
@@ -12,14 +16,13 @@ window.SITE_CONFIG = {
   paper: {
     title: "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2?",
     subtitle: "Lessons from Testing a Vision-Language-Action Model for Indoor Navigation",
-    // Full title used for citation / BibTeX / <title>
+    // Full title used for <title>, metadata and auto-generated BibTeX.
     fullTitle:
       "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation",
     venue: "", // e.g. "Preprint" or "Submitted to IEEE RA-L". Leave empty to omit.
     year: 2026,
     version: "v1.0",
-    pages: 24,
-    dedication: "Empirical Robotics Study · 540 Simulation Runs · Unitree G1 & Go2"
+    pages: 24
   },
 
   /* ------------------------------------------------------------------------
@@ -40,13 +43,14 @@ window.SITE_CONFIG = {
 
   /* ------------------------------------------------------------------------
      3. LINKS
-     Empty string "" = button gracefully shows "Coming Soon" / fallback.
+     Empty string "" = pill gracefully renders as disabled "Coming soon"
+     (paperPdf, arxiv) or a safe local fallback (dataset).
      ------------------------------------------------------------------------ */
   links: {
-    paperPdf: "", // URL to paper PDF (e.g. "./assets/paper.pdf" or arXiv link)
+    paperPdf: "", // URL to paper PDF (external link or hosted PDF)
     arxiv: "", // URL to arXiv abstract page
     code: "https://github.com/pablovalle/nav2-vs-alpamayo", // Replication package / GitHub
-    dataset: "" // URL to the 540-run dataset archive (optional)
+    dataset: "" // URL to the 540-run dataset archive (optional; falls back to code)
   },
 
   /* ------------------------------------------------------------------------

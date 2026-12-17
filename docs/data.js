@@ -29,27 +29,26 @@ window.PAPER_DATA = {
   atAGlance: [
     {
       value: "76.7% vs. 6.7%",
-      label: "Overall PASS Rate",
-      detail: "Nav2 vs. Alpamayo Zero-Shot, 120 runs each",
+      label: "PASS Rate",
+      detail: "Nav2 vs. Alpamayo Zero-Shot · 120 runs each",
       accent: "dual"
     },
     {
-      value: "540 Controlled Runs",
-      label: "Full Closed-Loop Protocol",
-      detail: "2 Robots × 2 Simulators × 2 Real2Sim Buildings × 5 Scenarios",
-      micro: "6 routes · 3 controllers · 360 default + 180 camera runs",
+      value: "540",
+      label: "Controlled Runs",
+      detail: "2 robots · 2 simulators · 2 buildings · 5 scenarios",
       accent: "slate"
     },
     {
       value: "8.3% → 43.3%",
-      label: "G1 PASS Jump with Benchmark Camera",
-      detail: "Still below Nav2's 70.0%",
+      label: "Camera Jump",
+      detail: "Benchmark G1 camera · still below Nav2's 70.0%",
       accent: "emerald"
     },
     {
       value: "70.8% → 75.8%",
-      label: "Collisions Worsen with Reactive LiDAR Shield",
-      detail: "5 → 9 falls",
+      label: "Shield Collisions",
+      detail: "Reactive LiDAR shield · 5 → 9 falls",
       accent: "violet"
     }
   ],
@@ -188,7 +187,7 @@ window.PAPER_DATA = {
     envTabs: [
       {
         id: "robots",
-        label: "Robots in Real2Sim",
+        label: "Robots & Simulators",
         layout: "two",
         items: [
           {
@@ -208,7 +207,7 @@ window.PAPER_DATA = {
       },
       {
         id: "buildings",
-        label: "Building Cutaways & Corridors",
+        label: "Building Cutaways",
         layout: "grid4",
         items: [
           {
@@ -241,7 +240,7 @@ window.PAPER_DATA = {
       },
       {
         id: "routes",
-        label: "Route Overlays (M1–M3, H1–H3)",
+        label: "Route Overlays",
         layout: "two-uneven",
         items: [
           {
@@ -330,8 +329,8 @@ window.PAPER_DATA = {
     ],
     chart: {
       series: [
-        { key: "nav2", name: "Nav2", color: "#1D4ED8" },
-        { key: "alpamayo", name: "Alpamayo 2.6B", color: "#DC2626" }
+        { key: "nav2", name: "Nav2", color: "#0071e3" },
+        { key: "alpamayo", name: "Alpamayo Zero-Shot", color: "#d93829" }
       ],
       categories: [
         {
@@ -392,15 +391,20 @@ window.PAPER_DATA = {
       { approach: "Alpamayo", role: "alpamayo", robot: "Go2", pass: "5.0 (3)", passPct: 5.0, arr: "6.7 (4)", arrPct: 6.7, coll: "58.3 (35)", collPct: 58.3, falls: "2 (3.3)", spl: 0.05, err: "13.95 / 13.80", timePace: "53.4 / 7.54", jerk: 3.03, osc: 1.53 }
     ],
     chart: {
-      categories: ["Unitree G1", "Unitree Go2"],
       series: [
-        { name: "Nav2", color: "#1D4ED8", values: [70.0, 83.3], display: ["70.0%", "83.3%"] },
-        { name: "Alpamayo 2.6B", color: "#DC2626", values: [8.3, 5.0], display: ["8.3%", "5.0%"] }
+        { key: "nav2", name: "Nav2", color: "#0071e3" },
+        { key: "alpamayo", name: "Alpamayo Zero-Shot", color: "#d93829" }
+      ],
+      categories: [
+        { label: "G1 PASS %", sub: "60 cases", values: { nav2: 70.0, alpamayo: 8.3 }, display: { nav2: "70.0%", alpamayo: "8.3%" } },
+        { label: "Go2 PASS %", sub: "60 cases", values: { nav2: 83.3, alpamayo: 5.0 }, display: { nav2: "83.3%", alpamayo: "5.0%" } },
+        { label: "G1 COLL %", sub: "≥1 contact", values: { nav2: 6.7, alpamayo: 83.3 }, display: { nav2: "6.7%", alpamayo: "83.3%" } },
+        { label: "Go2 COLL %", sub: "≥1 contact", values: { nav2: 5.0, alpamayo: 58.3 }, display: { nav2: "5.0%", alpamayo: "58.3%" } }
       ]
     },
     facts: [
       "Nav2's lead widens from 61.7 percentage points on G1 (70.0% vs. 8.3%) to 78.3 pp on Go2 (83.3% vs. 5.0%).",
-      "Go2 Alpamayo raw mean time (53.4 s) is misleading: all 4 arrivals occurred on the shortest route (bleachers → reception, 7.1 m), while Nav2's 52 arrivals average 23.3 m nominal route; pace is 7.54 vs. 3.37 s/m.",
+      "Go2 Alpamayo raw mean time (53.4 s) is misleading: all 4 arrivals occurred on the shortest route (mean nominal route 7.1 m), while Nav2's 52 arrivals average 23.3 m nominal route; pace is 7.54 vs. 3.37 s/m.",
       "Alpamayo Go2 has fewer collisions than G1 (35 vs. 50) but also fewer arrivals (4 vs. 11) and a larger median error (13.80 vs. 9.30 m)."
     ]
   },
@@ -430,16 +434,16 @@ window.PAPER_DATA = {
       title: "PASS % by simulator",
       categories: ["MuJoCo", "IsaacSim"],
       series: [
-        { name: "Nav2", color: "#1D4ED8", values: [73.3, 80.0], display: ["73.3%", "80.0%"] },
-        { name: "Alpamayo 2.6B", color: "#DC2626", values: [6.7, 6.7], display: ["6.7%", "6.7%"] }
+        { name: "Nav2", color: "#0071e3", values: [73.3, 80.0], display: ["73.3%", "80.0%"] },
+        { name: "Alpamayo Zero-Shot", color: "#d93829", values: [6.7, 6.7], display: ["6.7%", "6.7%"] }
       ]
     },
     chartColl: {
       title: "COLL % by simulator",
       categories: ["MuJoCo", "IsaacSim"],
       series: [
-        { name: "Nav2", color: "#1D4ED8", values: [6.7, 5.0], display: ["6.7%", "5.0%"] },
-        { name: "Alpamayo 2.6B", color: "#DC2626", values: [66.7, 75.0], display: ["66.7%", "75.0%"] }
+        { name: "Nav2", color: "#0071e3", values: [6.7, 5.0], display: ["6.7%", "5.0%"] },
+        { name: "Alpamayo Zero-Shot", color: "#d93829", values: [66.7, 75.0], display: ["66.7%", "75.0%"] }
       ]
     },
     facts: [
@@ -451,6 +455,17 @@ window.PAPER_DATA = {
 
   shield: {
     caption: "Effect of enabling the reactive LiDAR safety shield on Alpamayo across the 120 default-camera test cases (RQ2).",
+    chart: {
+      series: [
+        { key: "alpamayo", name: "Alpamayo Zero-Shot", color: "#d93829" },
+        { key: "shield", name: "Alpamayo + Shield", color: "#6e44ff" }
+      ],
+      categories: [
+        { label: "PASS %", sub: "Collision-free success", values: { alpamayo: 6.7, shield: 4.2 }, display: { alpamayo: "6.7%", shield: "4.2%" } },
+        { label: "ARR %", sub: "Arrival rate", values: { alpamayo: 12.5, shield: 7.5 }, display: { alpamayo: "12.5%", shield: "7.5%" } },
+        { label: "COLL %", sub: "≥1 physical contact", values: { alpamayo: 70.8, shield: 75.8 }, display: { alpamayo: "70.8%", shield: "75.8%" } }
+      ]
+    },
     columns: [
       "Approach",
       "Runs",
@@ -525,7 +540,7 @@ window.PAPER_DATA = {
         contact: 11.47,
         jerk: 3.69,
         osc: 1.81,
-        color: "#DC2626",
+        color: "#d93829",
         note: "Baseline head-mounted RGB camera on the Unitree G1."
       },
       {
@@ -549,7 +564,7 @@ window.PAPER_DATA = {
         contact: 16.6,
         jerk: 3.69,
         osc: 1.76,
-        color: "#DC2626",
+        color: "#d93829",
         note: "Level optical axis and wider 16:9 frame; still 4/60 passes."
       },
       {
@@ -573,7 +588,7 @@ window.PAPER_DATA = {
         contact: 4.92,
         jerk: 3.79,
         osc: 2.2,
-        color: "#DC2626",
+        color: "#d93829",
         note: "Downward-tilted D455 geometry; low contact time but 0 overlapping passes with Normal."
       },
       {
@@ -597,7 +612,7 @@ window.PAPER_DATA = {
         contact: 7.05,
         jerk: 3.46,
         osc: 1.2,
-        color: "#059669",
+        color: "#16894b",
         note: "Matched to Alpamayo's benchmark setup: PASS jumps 8.3% → 43.3% (5 → 26)."
       }
     ],
@@ -618,9 +633,9 @@ window.PAPER_DATA = {
       "Sensitivity of PASS, ARR, and OSR rates (%) to relaxing the arrival radius from 0.6 m to 5.0 m across the 360 default-camera executions (RQ4, 120 runs per approach).",
     radii: [0.6, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0],
     approaches: [
-      { key: "Nav2", name: "Nav2", color: "#1D4ED8" },
-      { key: "Alpamayo", name: "Alpamayo 2.6B", color: "#DC2626" },
-      { key: "Alpamayo + shield", name: "Alpamayo + shield", color: "#7C3AED" }
+      { key: "Nav2", name: "Nav2", color: "#0071e3" },
+      { key: "Alpamayo", name: "Alpamayo Zero-Shot", color: "#d93829" },
+      { key: "Alpamayo + shield", name: "Alpamayo + shield", color: "#6e44ff" }
     ],
     metrics: ["PASS", "ARR", "OSR"],
     metricLabels: {
@@ -781,6 +796,139 @@ window.PAPER_DATA = {
       "Every episode logs 10 Hz ground-truth trajectories, metrics, logs and videos",
       "Hardware reference: Ubuntu 24.04.5 · AMD EPYC 7773X (48 logical CPUs) · 251 GiB RAM · 2× NVIDIA RTX A6000 48 GB",
       "ROS 2 Humble · Python 3.12 · PyTorch 2.8.0 · CUDA 12.8 · deterministic seeds"
+    ]
+  },
+
+  /* ------------------------------------------------------------------------
+     Hero clip, interactive showcase videos & controller comparison cards
+     ------------------------------------------------------------------------ */
+  hero: {
+    mp4: "assets/video/g1_comparison.mp4",
+    poster: "assets/video/g1_comparison_poster.webp",
+    tag: "Nav2 (Sim) · Alpamayo Zero-Shot (Sim) · Corridor Context",
+    captionLead: "Same corridor, simulated controllers side by side.",
+    caption:
+      "Unitree G1 under modular Nav2 and zero-shot Alpamayo in our digital twin, shown alongside supplementary real-world corridor footage for visual context (all 540 evaluated study runs are simulated)."
+  },
+
+  methodSteps: [
+    {
+      number: "01",
+      title: "Real2Sim digital twins",
+      text:
+        "Two reconstructed campus buildings: uni_mainfloor (28 routes, ~65 m corridor) and uni_hall (42 routes, multi-zone atrium)."
+    },
+    {
+      number: "02",
+      title: "Stratified routes & S0–S4 obstacles",
+      text:
+        "Six routes (6.9–48.4 m) × five fixed-seed unmapped obstacle scenarios = 30 deterministic cases per robot and simulator. Instructions never mention S1–S4 obstacles."
+    },
+    {
+      number: "03",
+      title: "Multi-robot & dual-simulator execution",
+      text:
+        "Unitree G1 and Go2, each in MuJoCo and NVIDIA IsaacSim, run the same ROS 2 Humble stack with 10 Hz ground-truth logging."
+    },
+    {
+      number: "04",
+      title: "Collision-free & case-level verification",
+      text:
+        "PASS requires zero physical contact, no fall, and a stationary finish within 0.60 m before 300 s; every case is checked across controllers and simulators."
+    }
+  ],
+
+  showcase: {
+    clips: [
+      {
+        id: "go2-corr",
+        label: "Go2 · IsaacSim vs. MuJoCo",
+        mp4: "assets/video/go2_corridors.mp4",
+        poster: "assets/video/go2_corridors_poster.webp",
+        tag: "IsaacSim · MuJoCo · Go2",
+        captionLead: "Two engines, one route.",
+        caption:
+          "Unitree Go2 following the same corridor instruction in NVIDIA IsaacSim (left) and MuJoCo (right)."
+      },
+      {
+        id: "go2-hall",
+        label: "Campus Hall · Multi-Zone",
+        mp4: "assets/video/go2_hall.mp4",
+        poster: "assets/video/go2_hall_poster.webp",
+        tag: "IsaacSim · MuJoCo · Campus Hall",
+        captionLead: "Across the hall.",
+        caption:
+          "Go2 navigating the multi-zone campus hall with lounge seating and corridor transitions in both simulators."
+      },
+      {
+        id: "g1",
+        label: "G1 · Nav2 vs. Alpamayo (Sim)",
+        mp4: "assets/video/g1_comparison.mp4",
+        poster: "assets/video/g1_comparison_poster.webp",
+        tag: "Nav2 (Sim) · Alpamayo Zero-Shot (Sim) · Corridor Context",
+        captionLead: "Simulated G1 controllers alongside corridor context.",
+        caption:
+          "Unitree G1 under simulated Nav2 and zero-shot Alpamayo in our digital twin, paired with supplementary real-world corridor footage (not part of the 540 simulated runs)."
+      }
+    ],
+    controllers: [
+      {
+        id: "nav2",
+        name: "Nav2",
+        subtitle: "Modular ROS 2 baseline",
+        pass: "76.7%",
+        passDetail: "92 / 120 runs",
+        coll: "5.8%",
+        falls: "0",
+        extraLabel: "Pace",
+        extra: "3.66 s/m",
+        win: true,
+        features: [
+          { label: "LiDAR localization & costmap", ok: true },
+          { label: "Global planner + RPP", ok: true },
+          { label: "Reactive collision monitor", ok: true },
+          { label: "RGB VLA policy", ok: false },
+          { label: "Replans after stop", ok: true }
+        ]
+      },
+      {
+        id: "alpamayo",
+        name: "Alpamayo Zero-Shot",
+        subtitle: "2.6B VLA · no LiDAR shield",
+        pass: "6.7%",
+        passDetail: "8 / 120 runs",
+        coll: "70.8%",
+        falls: "5",
+        extraLabel: "Pace",
+        extra: "7.22 s/m",
+        win: false,
+        features: [
+          { label: "LiDAR localization & costmap", ok: false },
+          { label: "Global planner + RPP", ok: false },
+          { label: "Reactive collision monitor", ok: false },
+          { label: "RGB VLA policy", ok: true },
+          { label: "Replans after stop", ok: false }
+        ]
+      },
+      {
+        id: "shield",
+        name: "Alpamayo + Shield",
+        subtitle: "Adds reactive LiDAR monitor",
+        pass: "4.2%",
+        passDetail: "5 / 120 runs",
+        coll: "75.8%",
+        falls: "9",
+        extraLabel: "Contact",
+        extra: "24.10 s",
+        win: false,
+        features: [
+          { label: "LiDAR localization & costmap", ok: false },
+          { label: "Global planner + RPP", ok: false },
+          { label: "Reactive collision monitor", ok: true },
+          { label: "RGB VLA policy", ok: true },
+          { label: "Policy feedback / replanning", ok: false }
+        ]
+      }
     ]
   },
 
