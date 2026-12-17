@@ -28,6 +28,7 @@ data/source/**/videos/
 data/source/**/trajectories/
 data/source/**/logs/
 *.mp4
+!docs/assets/video/*.mp4
 *.mov
 *.avi
 *.mkv
