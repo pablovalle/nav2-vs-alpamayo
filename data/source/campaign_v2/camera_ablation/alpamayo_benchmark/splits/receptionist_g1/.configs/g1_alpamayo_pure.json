@@ -1,0 +1,12 @@
+{
+  "alpamayo_model": "nvidia/Alpamayo2-Edge-Robotics",
+  "alpamayo_url": "http://127.0.0.1:8090",
+  "case_timeout_wall_s": 2400,
+  "controller": "alpamayo",
+  "depth_camera": false,
+  "nlu_backend": "rule",
+  "record_trajectory": true,
+  "robot": "g1",
+  "safety_shield": false,
+  "video": "off"
+}

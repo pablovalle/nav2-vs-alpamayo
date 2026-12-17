@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this replication package, dataset, or code, please cite the paper and software repository."
+# TODO: EDIT AUTHORS HERE — replace every placeholder author/affiliation below.
+# Add one entry per author and update the preferred citation after publication.
+title: "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation"
+type: software
+authors:
+  - family-names: "YOUR_FAMILY_NAME"        # TODO: EDIT AUTHORS HERE
+    given-names: "YOUR_GIVEN_NAME"          # TODO: EDIT AUTHORS HERE
+    affiliation: "YOUR_AFFILIATION"         # TODO: EDIT AUTHORS HERE
+version: "1.0.0"
+date-released: "2026-12-17"
+license: "MIT"
+url: "https://pablovalle.github.io/nav2-vs-alpamayo/"
+repository-code: "https://github.com/pablovalle/nav2-vs-alpamayo"
+abstract: >-
+  Closed-loop replication package comparing a modular ROS 2 Nav2 baseline,
+  zero-shot NVIDIA Alpamayo2-Edge-Robotics, and Alpamayo with a reactive LiDAR
+  shield across the Unitree G1 and Go2 robots, MuJoCo and NVIDIA IsaacSim, two
+  reconstructed buildings, six routes, and five obstacle scenarios (540 runs).
+keywords:
+  - vision-language-action
+  - mobile robot navigation
+  - Nav2
+  - ROS 2
+  - Alpamayo2-Edge-Robotics
+  - indoor navigation
+  - simulation
+  - MuJoCo
+  - Isaac Sim
+  - replication package
+preferred-citation:
+  type: preprint
+  title: "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation"
+  authors:
+    - family-names: "YOUR_FAMILY_NAME"      # TODO: EDIT AUTHORS HERE
+      given-names: "YOUR_GIVEN_NAME"        # TODO: EDIT AUTHORS HERE
+      affiliation: "YOUR_AFFILIATION"       # TODO: EDIT AUTHORS HERE
+  year: 2026
+  url: "https://pablovalle.github.io/nav2-vs-alpamayo/"

@@ -1,0 +1,477 @@
+{
+  "schema_version": "1.0",
+  "description": "Curation manifest for the 540 closed-loop executions used in the paper tables.",
+  "total_runs": 540,
+  "splits": {
+    "default_camera": {
+      "expected_runs": 360,
+      "description": "3 approaches x 2 robots x 30 cases x 2 simulators, 120 runs per approach"
+    },
+    "camera_ablation": {
+      "expected_runs": 180,
+      "description": "Alpamayo Pure on G1, 3 additional camera presets x 30 cases x 2 simulators (60 runs each); Normal baseline is the G1 subset of default_camera/alpamayo_pure_g1.csv"
+    }
+  },
+  "selection_findings": {
+    "pilot_stratified_360": "Does NOT reproduce the paper: Nav2 98/120 (81.7%), Alpamayo 16/120 (13.3%), Alpamayo+shield 19/120 (15.8%); camera ablation likewise differs.",
+    "campaign_v2": "Alpamayo pure/shield and camera ablation reproduce the paper once campaign_v2_retry22 rows replace matching failed/ERROR rows; Nav2 in campaign_v2 gives 100/120 (83.3%), whereas nav2_hf_1215 gives the published 92/120 (76.7%) and matches all Nav2 Table 3-5 metrics.",
+    "paper_540_recipe": [
+      "Nav2 default rows: source/nav2_hf_1215/g1/runs.csv + source/nav2_hf_1215/go2/runs.csv (120 rows).",
+      "Alpamayo pure/shield default rows: source/campaign_v2/{g1,go2}/runs.csv merged with source/campaign_v2_retry22/g1/runs.csv, replacing rows with identical (simulator, robot, approach, environment, case_id, rep).",
+      "Camera ablation pure G1 rows: source/campaign_v2/camera_ablation/<preset>/runs.csv merged with source/campaign_v2_retry22/<retry_dir>/runs.csv by the same key, then filtered to approach=alpamayo_pure and robot=g1.",
+      "Exact 49-column CSV header preserved in every paper_540 file."
+    ]
+  },
+  "merge_key": [
+    "simulator",
+    "robot",
+    "approach",
+    "environment",
+    "case_id",
+    "rep"
+  ],
+  "source_files": {
+    "data/source/campaign_v2/README.md": {
+      "bytes": 2282,
+      "sha256": "5b50a19b8f260617ac30d92846aed573502258f06f7180c89f61d99da5bc3d15"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/protocol.json": {
+      "bytes": 731,
+      "sha256": "a7f028a836eeb89358f5b575d5781764ee1a5dcf683b25d7ca6d41e396e43c7b"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/requested_configurations.json": {
+      "bytes": 14722,
+      "sha256": "132c4fe39cd868696a3c1628b367688fac627017d2f0ddb1b444ec37ad808276"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/requested_simulators.json": {
+      "bytes": 28,
+      "sha256": "ce2494aea60e9f2e2dceec4bae43ad51814d2105b07fb223f5adeb377e02488b"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/runs.csv": {
+      "bytes": 115905,
+      "sha256": "259032cfd1f043ad81604e6ee234071a99f6281d76a0e8009acf0ed5958174a2"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_g1/.configs/g1_alpamayo_pure.json": {
+      "bytes": 299,
+      "sha256": "711b0a2d6b7ea593236ed3b2f641ec26e5875305ad6f66e1befb92e7c1f3d25f"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_g1/.configs/g1_alpamayo_shield.json": {
+      "bytes": 298,
+      "sha256": "33fee76d3b3b7ab5055429b3da3f3aacf51883827e6b525386e6e7532c499871"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_g1/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_g1/protocol.json": {
+      "bytes": 731,
+      "sha256": "a7f028a836eeb89358f5b575d5781764ee1a5dcf683b25d7ca6d41e396e43c7b"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_g1/requested_configurations.json": {
+      "bytes": 14723,
+      "sha256": "b363dabd6e4744c8e45a2a9415128c2bd6b187858256e03322891ac4ab2f8eb1"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_g1/requested_simulators.json": {
+      "bytes": 29,
+      "sha256": "edf8f197b41651abf4d49de4fe14112496e7f30a64441092d793519ea1063ca6"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_g1/runs.csv": {
+      "bytes": 57791,
+      "sha256": "c65d98bc989c33f50dbb6ef440925aca0b31365980c5dfd97b2118a44d3ae44c"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_mujoco/.configs/g1_alpamayo_pure.json": {
+      "bytes": 299,
+      "sha256": "711b0a2d6b7ea593236ed3b2f641ec26e5875305ad6f66e1befb92e7c1f3d25f"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_mujoco/.configs/g1_alpamayo_shield.json": {
+      "bytes": 298,
+      "sha256": "33fee76d3b3b7ab5055429b3da3f3aacf51883827e6b525386e6e7532c499871"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_mujoco/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_mujoco/protocol.json": {
+      "bytes": 731,
+      "sha256": "a7f028a836eeb89358f5b575d5781764ee1a5dcf683b25d7ca6d41e396e43c7b"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_mujoco/requested_configurations.json": {
+      "bytes": 7303,
+      "sha256": "9e2734b3c18aa17a833f4cfa9d0a229341226fc8abc6174d99c9521088503f98"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_mujoco/requested_simulators.json": {
+      "bytes": 15,
+      "sha256": "f122e82db33e129ba50d895191044034552dc4691786ab850b2666819e060c79"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_benchmark/splits/receptionist_mujoco/runs.csv": {
+      "bytes": 58947,
+      "sha256": "718e9f81bc24fa3baa7732192269324f6b012a3726a3aac9a2152fe6fbd55860"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_g1_d455/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_g1_d455/protocol.json": {
+      "bytes": 731,
+      "sha256": "a7f028a836eeb89358f5b575d5781764ee1a5dcf683b25d7ca6d41e396e43c7b"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_g1_d455/requested_configurations.json": {
+      "bytes": 14723,
+      "sha256": "b363dabd6e4744c8e45a2a9415128c2bd6b187858256e03322891ac4ab2f8eb1"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_g1_d455/requested_simulators.json": {
+      "bytes": 29,
+      "sha256": "edf8f197b41651abf4d49de4fe14112496e7f30a64441092d793519ea1063ca6"
+    },
+    "data/source/campaign_v2/camera_ablation/alpamayo_g1_d455/runs.csv": {
+      "bytes": 123103,
+      "sha256": "d7f3c8a9da9a6047d7250e541a6fd8897b41cc533b6fb72abf0ac5215f5cd148"
+    },
+    "data/source/campaign_v2/camera_ablation/tilted_up/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2/camera_ablation/tilted_up/protocol.json": {
+      "bytes": 731,
+      "sha256": "a7f028a836eeb89358f5b575d5781764ee1a5dcf683b25d7ca6d41e396e43c7b"
+    },
+    "data/source/campaign_v2/camera_ablation/tilted_up/requested_configurations.json": {
+      "bytes": 14723,
+      "sha256": "b363dabd6e4744c8e45a2a9415128c2bd6b187858256e03322891ac4ab2f8eb1"
+    },
+    "data/source/campaign_v2/camera_ablation/tilted_up/requested_simulators.json": {
+      "bytes": 29,
+      "sha256": "edf8f197b41651abf4d49de4fe14112496e7f30a64441092d793519ea1063ca6"
+    },
+    "data/source/campaign_v2/camera_ablation/tilted_up/runs.csv": {
+      "bytes": 126292,
+      "sha256": "916c54d3ce1f77c157330fb2045ce87e1de27e646783f8cb03d04f6c5b850505"
+    },
+    "data/source/campaign_v2/g1/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2/g1/protocol.json": {
+      "bytes": 731,
+      "sha256": "a7f028a836eeb89358f5b575d5781764ee1a5dcf683b25d7ca6d41e396e43c7b"
+    },
+    "data/source/campaign_v2/g1/requested_configurations.json": {
+      "bytes": 21483,
+      "sha256": "4b281c2aaea94f90c5742a3ad476b95710d4ce1f0f823221bbc41a8cd3da6220"
+    },
+    "data/source/campaign_v2/g1/requested_simulators.json": {
+      "bytes": 29,
+      "sha256": "edf8f197b41651abf4d49de4fe14112496e7f30a64441092d793519ea1063ca6"
+    },
+    "data/source/campaign_v2/g1/runs.csv": {
+      "bytes": 181487,
+      "sha256": "1814772c2b871d839daa3c6c59e1ada2cd106ad41ab84d307157f90dd52cbcf0"
+    },
+    "data/source/campaign_v2/go2/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2/go2/protocol.json": {
+      "bytes": 648,
+      "sha256": "4ce24f2d9609bdccdbc0909ce3357483744aac35ab75eabf536897c5ecd80283"
+    },
+    "data/source/campaign_v2/go2/requested_configurations.json": {
+      "bytes": 21663,
+      "sha256": "d47392c84f77fab5202815897ee255d69130e90f3db987b0645485a2aa500a29"
+    },
+    "data/source/campaign_v2/go2/requested_simulators.json": {
+      "bytes": 29,
+      "sha256": "edf8f197b41651abf4d49de4fe14112496e7f30a64441092d793519ea1063ca6"
+    },
+    "data/source/campaign_v2/go2/runs.csv": {
+      "bytes": 167925,
+      "sha256": "8e83b3499d17ef6fc1551a14132beed9bc4d1ec200678ed587f868e66e73730c"
+    },
+    "data/source/campaign_v2_retry22/README.md": {
+      "bytes": 1098,
+      "sha256": "ecad5c0ffe07940368a455469e1b762b7b08f102b7c757c138fc8320b360a4fa"
+    },
+    "data/source/campaign_v2_retry22/g1/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2_retry22/g1/protocol.json": {
+      "bytes": 731,
+      "sha256": "a7f028a836eeb89358f5b575d5781764ee1a5dcf683b25d7ca6d41e396e43c7b"
+    },
+    "data/source/campaign_v2_retry22/g1/requested_configurations.json": {
+      "bytes": 869,
+      "sha256": "6629660cee9e70973f7ddad1228f6de68f72f07a2efe7001e4a7c1e3e1a27fdf"
+    },
+    "data/source/campaign_v2_retry22/g1/requested_simulators.json": {
+      "bytes": 15,
+      "sha256": "f122e82db33e129ba50d895191044034552dc4691786ab850b2666819e060c79"
+    },
+    "data/source/campaign_v2_retry22/g1/runs.csv": {
+      "bytes": 8841,
+      "sha256": "165b4430696340695def7cd16fd82de45bfc8c47c1be2dcb95faf10b8729ea75"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_alpamayo_benchmark/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_alpamayo_benchmark/protocol.json": {
+      "bytes": 731,
+      "sha256": "a7f028a836eeb89358f5b575d5781764ee1a5dcf683b25d7ca6d41e396e43c7b"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_alpamayo_benchmark/requested_configurations.json": {
+      "bytes": 380,
+      "sha256": "a2e3e4cc3a9577c828515737aa18fb7793e80573bd933e4ed7baac7d59997896"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_alpamayo_benchmark/requested_simulators.json": {
+      "bytes": 15,
+      "sha256": "f122e82db33e129ba50d895191044034552dc4691786ab850b2666819e060c79"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_alpamayo_benchmark/runs.csv": {
+      "bytes": 3303,
+      "sha256": "1cae41f7231ddba49828aa98aee5c366c375f46fd9fe3ff004aa373dbf3e836a"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_alpamayo_g1_d455/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_alpamayo_g1_d455/protocol.json": {
+      "bytes": 731,
+      "sha256": "a7f028a836eeb89358f5b575d5781764ee1a5dcf683b25d7ca6d41e396e43c7b"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_alpamayo_g1_d455/requested_configurations.json": {
+      "bytes": 628,
+      "sha256": "7c6f5b0e3dd2f5da8c31f64f79320a5e63fb96284103aa86319a1fb89bb8815c"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_alpamayo_g1_d455/requested_simulators.json": {
+      "bytes": 15,
+      "sha256": "f122e82db33e129ba50d895191044034552dc4691786ab850b2666819e060c79"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_alpamayo_g1_d455/runs.csv": {
+      "bytes": 5238,
+      "sha256": "be0b9a6ec2fc4a01a2a8bdfe96753749a745502c5f22b541a5655342df2dbb82"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_tilted_up/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_tilted_up/protocol.json": {
+      "bytes": 731,
+      "sha256": "a7f028a836eeb89358f5b575d5781764ee1a5dcf683b25d7ca6d41e396e43c7b"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_tilted_up/requested_configurations.json": {
+      "bytes": 864,
+      "sha256": "a30353a1d293f89fb46c1ed7a643dd6b97cc295074ef0f85ebdfa068ff857d36"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_tilted_up/requested_simulators.json": {
+      "bytes": 15,
+      "sha256": "f122e82db33e129ba50d895191044034552dc4691786ab850b2666819e060c79"
+    },
+    "data/source/campaign_v2_retry22/g1_cam_tilted_up/runs.csv": {
+      "bytes": 8266,
+      "sha256": "8f2875fbf46abe885d2e6dd2590fe47f5126cfa65ad5f99877cf46988f87ef47"
+    },
+    "data/source/nav2_hf_1215/README.md": {
+      "bytes": 2967,
+      "sha256": "c419773fcd73b9e73520ade8072fb2e30a87b5c70bb7b6f51a5391e81e6d71ab"
+    },
+    "data/source/nav2_hf_1215/g1/fidelity.json": {
+      "bytes": 87,
+      "sha256": "3df74f0deedd4a7c03487295cba2beec0b38185286398cd3c339a1fb11706e7b"
+    },
+    "data/source/nav2_hf_1215/g1/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/nav2_hf_1215/g1/protocol.json": {
+      "bytes": 744,
+      "sha256": "38c003dd1ffa6807fed38aad06f49b17c1f6194892e109c4e21d8d05a964e82d"
+    },
+    "data/source/nav2_hf_1215/g1/requested_configurations.json": {
+      "bytes": 6763,
+      "sha256": "37a04bc02fcfedfb2a477f0c581095115d8f8b55269850be04b0053a55d8f6a9"
+    },
+    "data/source/nav2_hf_1215/g1/requested_simulators.json": {
+      "bytes": 29,
+      "sha256": "edf8f197b41651abf4d49de4fe14112496e7f30a64441092d793519ea1063ca6"
+    },
+    "data/source/nav2_hf_1215/g1/runs.csv": {
+      "bytes": 46375,
+      "sha256": "c2a607c5ed1f4c7aade7534d13b98c2d4200baac7132983c29fd62939dab2dc3"
+    },
+    "data/source/nav2_hf_1215/go2/fidelity.json": {
+      "bytes": 87,
+      "sha256": "3df74f0deedd4a7c03487295cba2beec0b38185286398cd3c339a1fb11706e7b"
+    },
+    "data/source/nav2_hf_1215/go2/manifest.json": {
+      "bytes": 75244,
+      "sha256": "eda46f1c36c89b2140898e17fa3e0f74aa1adfc99b4fb0ffb8e916bff457f4eb"
+    },
+    "data/source/nav2_hf_1215/go2/protocol.json": {
+      "bytes": 650,
+      "sha256": "f80e5f6b76a60c4fd64de5c2791ef6c5d60cb4058cb757a715408e3f8da8c585"
+    },
+    "data/source/nav2_hf_1215/go2/requested_configurations.json": {
+      "bytes": 6823,
+      "sha256": "224143c32feedf56c2a340e26cb419d7e27633097be5122f29f823b37dc3b32b"
+    },
+    "data/source/nav2_hf_1215/go2/requested_simulators.json": {
+      "bytes": 29,
+      "sha256": "edf8f197b41651abf4d49de4fe14112496e7f30a64441092d793519ea1063ca6"
+    },
+    "data/source/nav2_hf_1215/go2/runs.csv": {
+      "bytes": 46531,
+      "sha256": "fc32067479ccc27a1bf6f52aa76d37a31f15d10bb68669c65c3d356f0b9b92b0"
+    }
+  },
+  "paper_540_files": {
+    "data/paper_540/camera_ablation/alpamayo_benchmark_g1.csv": {
+      "rows": 60,
+      "bytes": 57352,
+      "sha256": "84b5a1fdb27c8ddd6a9ae570631e5d934ab2cdc0d9a7ad81488b6a62b1e79d78",
+      "approaches": [
+        "alpamayo_pure"
+      ],
+      "robots": [
+        "g1"
+      ],
+      "simulators": [
+        "isaacsim",
+        "mujoco"
+      ],
+      "pass_n": 26
+    },
+    "data/paper_540/camera_ablation/alpamayo_g1_d455_g1.csv": {
+      "rows": 60,
+      "bytes": 62691,
+      "sha256": "b31b1734156b24a0ec177aa3c215be9f35ab6f3c7e403f213c0561c71f1eae74",
+      "approaches": [
+        "alpamayo_pure"
+      ],
+      "robots": [
+        "g1"
+      ],
+      "simulators": [
+        "isaacsim",
+        "mujoco"
+      ],
+      "pass_n": 5
+    },
+    "data/paper_540/camera_ablation/tilted_up_g1.csv": {
+      "rows": 60,
+      "bytes": 63934,
+      "sha256": "cf2b46dd7eb02e35b0c8481cb75fb0be89ecc3bb2f5495de3d81cbf69ea11e42",
+      "approaches": [
+        "alpamayo_pure"
+      ],
+      "robots": [
+        "g1"
+      ],
+      "simulators": [
+        "isaacsim",
+        "mujoco"
+      ],
+      "pass_n": 4
+    },
+    "data/paper_540/default_camera/alpamayo_pure_g1.csv": {
+      "rows": 60,
+      "bytes": 70419,
+      "sha256": "f24469c00247e69536eadf650ae0f75f5075edb3ca7c32855526595696ab4158",
+      "approaches": [
+        "alpamayo_pure"
+      ],
+      "robots": [
+        "g1"
+      ],
+      "simulators": [
+        "isaacsim",
+        "mujoco"
+      ],
+      "pass_n": 5
+    },
+    "data/paper_540/default_camera/alpamayo_pure_go2.csv": {
+      "rows": 60,
+      "bytes": 61163,
+      "sha256": "a238a8a7368bdedc3f6df65988e94f0220b447a5f2bd2a7221b53f5c6dbf2b51",
+      "approaches": [
+        "alpamayo_pure"
+      ],
+      "robots": [
+        "go2"
+      ],
+      "simulators": [
+        "isaacsim",
+        "mujoco"
+      ],
+      "pass_n": 3
+    },
+    "data/paper_540/default_camera/alpamayo_shield_g1.csv": {
+      "rows": 60,
+      "bytes": 68464,
+      "sha256": "4d4038902e0833ecccb823959366506089f933c73cc6e91550e657505917323e",
+      "approaches": [
+        "alpamayo_shield"
+      ],
+      "robots": [
+        "g1"
+      ],
+      "simulators": [
+        "isaacsim",
+        "mujoco"
+      ],
+      "pass_n": 2
+    },
+    "data/paper_540/default_camera/alpamayo_shield_go2.csv": {
+      "rows": 60,
+      "bytes": 61625,
+      "sha256": "2c7217842f80911d24a51641f4954e3a0ed4285b408467559b450aa0b80adb5b",
+      "approaches": [
+        "alpamayo_shield"
+      ],
+      "robots": [
+        "go2"
+      ],
+      "simulators": [
+        "isaacsim",
+        "mujoco"
+      ],
+      "pass_n": 3
+    },
+    "data/paper_540/default_camera/nav2_g1.csv": {
+      "rows": 60,
+      "bytes": 46314,
+      "sha256": "3803fbb9e32d4badc1731c06a528e090170b037fc7440eea86beffa1df41b8ac",
+      "approaches": [
+        "nav2"
+      ],
+      "robots": [
+        "g1"
+      ],
+      "simulators": [
+        "isaacsim",
+        "mujoco"
+      ],
+      "pass_n": 42
+    },
+    "data/paper_540/default_camera/nav2_go2.csv": {
+      "rows": 60,
+      "bytes": 46470,
+      "sha256": "370ddb39b00d6fe6dd8ccd532973b4260087a1ac72b0af87f1a5ea6f5dd74992",
+      "approaches": [
+        "nav2"
+      ],
+      "robots": [
+        "go2"
+      ],
+      "simulators": [
+        "isaacsim",
+        "mujoco"
+      ],
+      "pass_n": 50
+    }
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "cases": [
+    {
+      "id": "go2-S0-bleachers-to-reception",
+      "instruction": "Take me to the reception.",
+      "map": "hall_mu",
+      "objects": [],
+      "oracle": {
+        "estimated_route_m": 6.868,
+        "goal": {
+          "place": "reception"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "bleachers"
+      }
+    },
+    {
+      "id": "go2-S1-bleachers-to-reception",
+      "instruction": "Take me to the reception.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_armchair",
+          "depth_m": 0.862,
+          "height_m": 0.772,
+          "id": "s1-hall_armchair-01",
+          "type": "chair",
+          "width_m": 0.89,
+          "x_m": 17.266,
+          "y_m": 3.738,
+          "yaw_deg": -83.4
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 7.079,
+        "goal": {
+          "place": "reception"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "bleachers"
+      }
+    },
+    {
+      "id": "go2-S2-bleachers-to-reception",
+      "instruction": "Take me to the reception.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_recycling_bin",
+          "depth_m": 0.294,
+          "height_m": 0.732,
+          "id": "s2-chicane-01",
+          "type": "bin",
+          "width_m": 0.294,
+          "x_m": 17.108,
+          "y_m": 5.003,
+          "yaw_deg": -32.95
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s2-chicane-02",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 17.992,
+          "y_m": 3.186,
+          "yaw_deg": -62.95
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 7.212,
+        "goal": {
+          "place": "reception"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "bleachers"
+      }
+    },
+    {
+      "id": "go2-S3-bleachers-to-reception",
+      "instruction": "Take me to the reception.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_queue_post",
+          "depth_m": 0.28,
+          "height_m": 0.924,
+          "id": "s3-hall_queue_post-01",
+          "type": "bin",
+          "width_m": 0.28,
+          "x_m": 17.6,
+          "y_m": 4.039,
+          "yaw_deg": -47.66
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 7.139,
+        "goal": {
+          "place": "reception"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "bleachers"
+      }
+    },
+    {
+      "id": "go2-S4-bleachers-to-reception",
+      "instruction": "Take me to the reception.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_round_table",
+          "depth_m": 1.0,
+          "height_m": 0.747,
+          "id": "s4-block-01",
+          "type": "table",
+          "width_m": 1.0,
+          "x_m": 17.974,
+          "y_m": 4.377,
+          "yaw_deg": 42.05
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s4-block-02",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 17.223,
+          "y_m": 3.537,
+          "yaw_deg": -122.95
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 7.698,
+        "goal": {
+          "place": "reception"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "bleachers"
+      }
+    },
+    {
+      "id": "go2-S0-toilets-to-rear_entry",
+      "instruction": "Take me to the rear entrance.",
+      "map": "hall_mu",
+      "objects": [],
+      "oracle": {
+        "estimated_route_m": 18.542,
+        "goal": {
+          "place": "rear_entry"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "toilets"
+      }
+    },
+    {
+      "id": "go2-S1-toilets-to-rear_entry",
+      "instruction": "Take me to the rear entrance.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_armchair",
+          "depth_m": 0.862,
+          "height_m": 0.772,
+          "id": "s1-hall_armchair-01",
+          "type": "chair",
+          "width_m": 0.89,
+          "x_m": 13.469,
+          "y_m": 5.753,
+          "yaw_deg": 93.77
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 18.718,
+        "goal": {
+          "place": "rear_entry"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "toilets"
+      }
+    },
+    {
+      "id": "go2-S2-toilets-to-rear_entry",
+      "instruction": "Take me to the rear entrance.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_recycling_bin",
+          "depth_m": 0.294,
+          "height_m": 0.732,
+          "id": "s2-chicane-01",
+          "type": "bin",
+          "width_m": 0.294,
+          "x_m": 12.477,
+          "y_m": 3.139,
+          "yaw_deg": 39.09
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s2-chicane-02",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 15.189,
+          "y_m": 7.838,
+          "yaw_deg": 69.09
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 19.597,
+        "goal": {
+          "place": "rear_entry"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "toilets"
+      }
+    },
+    {
+      "id": "go2-S3-toilets-to-rear_entry",
+      "instruction": "Take me to the rear entrance.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_queue_post",
+          "depth_m": 0.28,
+          "height_m": 0.924,
+          "id": "s3-hall_queue_post-01",
+          "type": "bin",
+          "width_m": 0.28,
+          "x_m": 13.833,
+          "y_m": 5.489,
+          "yaw_deg": 59.01
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 18.542,
+        "goal": {
+          "place": "rear_entry"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "toilets"
+      }
+    },
+    {
+      "id": "go2-S4-toilets-to-rear_entry",
+      "instruction": "Take me to the rear entrance.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_round_table",
+          "depth_m": 1.0,
+          "height_m": 0.747,
+          "id": "s4-block-01",
+          "type": "table",
+          "width_m": 1.0,
+          "x_m": 13.425,
+          "y_m": 5.784,
+          "yaw_deg": 144.09
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s4-block-02",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 14.402,
+          "y_m": 5.225,
+          "yaw_deg": -20.91
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 18.884,
+        "goal": {
+          "place": "rear_entry"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "toilets"
+      }
+    },
+    {
+      "id": "go2-S0-vending_machines-to-reception",
+      "instruction": "Take me to the reception.",
+      "map": "hall_mu",
+      "objects": [],
+      "oracle": {
+        "estimated_route_m": 26.711,
+        "goal": {
+          "place": "reception"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "go2-S1-vending_machines-to-reception",
+      "instruction": "Take me to the reception.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_armchair",
+          "depth_m": 0.862,
+          "height_m": 0.772,
+          "id": "s1-hall_armchair-01",
+          "type": "chair",
+          "width_m": 0.89,
+          "x_m": 10.523,
+          "y_m": 11.004,
+          "yaw_deg": 39.42
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 27.785,
+        "goal": {
+          "place": "reception"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "go2-S2-vending_machines-to-reception",
+      "instruction": "Take me to the reception.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_recycling_bin",
+          "depth_m": 0.294,
+          "height_m": 0.732,
+          "id": "s2-chicane-01",
+          "type": "bin",
+          "width_m": 0.294,
+          "x_m": 6.573,
+          "y_m": 10.756,
+          "yaw_deg": -22.03
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s2-chicane-02",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 13.905,
+          "y_m": 8.769,
+          "yaw_deg": -33.84
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 29.087,
+        "goal": {
+          "place": "reception"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "go2-S3-vending_machines-to-reception",
+      "instruction": "Take me to the reception.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_queue_post",
+          "depth_m": 0.28,
+          "height_m": 0.924,
+          "id": "s3-hall_queue_post-01",
+          "type": "bin",
+          "width_m": 0.28,
+          "x_m": 10.468,
+          "y_m": 10.557,
+          "yaw_deg": -4.54
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 26.711,
+        "goal": {
+          "place": "reception"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "go2-S4-vending_machines-to-reception",
+      "instruction": "Take me to the reception.",
+      "map": "hall_mu",
+      "objects": [
+        {
+          "asset": "hall_round_table",
+          "depth_m": 1.0,
+          "height_m": 0.747,
+          "id": "s4-block-01",
+          "type": "table",
+          "width_m": 1.0,
+          "x_m": 10.585,
+          "y_m": 11.504,
+          "yaw_deg": 82.97
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s4-block-02",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 10.567,
+          "y_m": 10.378,
+          "yaw_deg": -82.03
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 29.087,
+        "goal": {
+          "place": "reception"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    }
+  ]
+}

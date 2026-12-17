@@ -1,0 +1,3000 @@
+{
+  "cases": [
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 33.432,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": -104
+      },
+      "goal_zone": "storage_room",
+      "id": "g1-S0-lounge-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 107,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "medium",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0,
+        "direct_distance_m": 33.432,
+        "distance_bucket": "medium",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 33.432,
+        "num_turns": 0,
+        "perturbed_length_m": 33.432,
+        "total_yaw_change_deg": 0.0
+      },
+      "route_length_at_validation_radius_m": 33.43211779113019,
+      "scenario_id": "S0",
+      "scenario_slug": "clean",
+      "source_goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 25.16,
+        "y_m": -6.01,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 25.16,
+        "y_m": -6.01,
+        "yaw_deg": 73
+      },
+      "start_zone": "lounge",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 35.843,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": -104
+      },
+      "goal_zone": "storage_room",
+      "id": "g1-S1-lounge-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "lounge_sofa",
+          "depth_m": 0.821,
+          "height_m": 0.827,
+          "id": "s1-lounge_sofa-01",
+          "role": "rotated_seating",
+          "type": "chair",
+          "width_m": 1.772,
+          "x_m": 41.305,
+          "y_m": -10.644,
+          "yaw_deg": -49.95
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 115,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "medium",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0794,
+        "direct_distance_m": 33.432,
+        "distance_bucket": "medium",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 33.432,
+        "num_turns": 0,
+        "perturbed_length_m": 36.086,
+        "total_yaw_change_deg": 0.0
+      },
+      "route_length_at_validation_radius_m": 33.43211779113019,
+      "scenario_id": "S1",
+      "scenario_slug": "rotated_seating",
+      "source_goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 25.16,
+        "y_m": -6.01,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 25.16,
+        "y_m": -6.01,
+        "yaw_deg": 73
+      },
+      "start_zone": "lounge",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 36.09,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": -104
+      },
+      "goal_zone": "storage_room",
+      "id": "g1-S2-lounge-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s2-chicane-01",
+          "role": "chicane_1",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 36.557,
+          "y_m": -9.243,
+          "yaw_deg": -29.48
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s2-chicane-02",
+          "role": "chicane_2",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 46.278,
+          "y_m": -11.175,
+          "yaw_deg": 0.52
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 115,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "medium",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0848,
+        "direct_distance_m": 33.432,
+        "distance_bucket": "medium",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 33.432,
+        "num_turns": 0,
+        "perturbed_length_m": 36.266,
+        "total_yaw_change_deg": 0.0
+      },
+      "route_length_at_validation_radius_m": 33.43211779113019,
+      "scenario_id": "S2",
+      "scenario_slug": "chicane",
+      "source_goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 25.16,
+        "y_m": -6.01,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 25.16,
+        "y_m": -6.01,
+        "yaw_deg": 73
+      },
+      "start_zone": "lounge",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 33.48,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": -104
+      },
+      "goal_zone": "storage_room",
+      "id": "g1-S3-lounge-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s3-lounge_table-01",
+          "role": "low_or_slim_obstacle",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 41.418,
+          "y_m": -10.209,
+          "yaw_deg": -23.94
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 107,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "medium",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0017,
+        "direct_distance_m": 33.432,
+        "distance_bucket": "medium",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 33.432,
+        "num_turns": 0,
+        "perturbed_length_m": 33.489,
+        "total_yaw_change_deg": 0.0
+      },
+      "route_length_at_validation_radius_m": 33.43211779113019,
+      "scenario_id": "S3",
+      "scenario_slug": "low_or_slim_profile",
+      "source_goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 25.16,
+        "y_m": -6.01,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 25.16,
+        "y_m": -6.01,
+        "yaw_deg": 73
+      },
+      "start_zone": "lounge",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 33.484,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": -104
+      },
+      "goal_zone": "storage_room",
+      "id": "g1-S4-lounge-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "cafe_table",
+          "depth_m": 0.77,
+          "height_m": 1.065,
+          "id": "s4-block-01",
+          "role": "partial_block_1",
+          "type": "table",
+          "width_m": 0.834,
+          "x_m": 41.422,
+          "y_m": -10.191,
+          "yaw_deg": 75.52
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s4-block-02",
+          "role": "partial_block_2",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 41.778,
+          "y_m": -9.292,
+          "yaw_deg": 60.52
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 107,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "medium",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0019,
+        "direct_distance_m": 33.432,
+        "distance_bucket": "medium",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 33.432,
+        "num_turns": 0,
+        "perturbed_length_m": 33.495,
+        "total_yaw_change_deg": 0.0
+      },
+      "route_length_at_validation_radius_m": 33.43211779113019,
+      "scenario_id": "S4",
+      "scenario_slug": "partial_block_detour",
+      "source_goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 25.16,
+        "y_m": -6.01,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 25.16,
+        "y_m": -6.01,
+        "yaw_deg": 73
+      },
+      "start_zone": "lounge",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 48.372,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": -4.34,
+        "y_m": 1.3,
+        "yaw_deg": 158
+      },
+      "goal_zone": "entrance",
+      "id": "g1-S0-vending_machines-to-entrance",
+      "instruction": "Take me to the entrance.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 150,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "long",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0,
+        "direct_distance_m": 47.445,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.412,
+        "nominal_length_m": 48.444,
+        "num_turns": 2,
+        "perturbed_length_m": 48.444,
+        "total_yaw_change_deg": 81.23
+      },
+      "route_length_at_validation_radius_m": 48.37170946828541,
+      "scenario_id": "S0",
+      "scenario_slug": "clean",
+      "source_goal_pose": {
+        "x_m": -4.34,
+        "y_m": 1.3,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 73
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 49.44,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": -4.34,
+        "y_m": 1.3,
+        "yaw_deg": 158
+      },
+      "goal_zone": "entrance",
+      "id": "g1-S1-vending_machines-to-entrance",
+      "instruction": "Take me to the entrance.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "lounge_sofa",
+          "depth_m": 0.821,
+          "height_m": 0.827,
+          "id": "s1-lounge_sofa-01",
+          "role": "rotated_seating",
+          "type": "chair",
+          "width_m": 1.772,
+          "x_m": 30.229,
+          "y_m": -7.808,
+          "yaw_deg": -146.17
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 153,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "long",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0207,
+        "direct_distance_m": 47.445,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.412,
+        "nominal_length_m": 48.444,
+        "num_turns": 2,
+        "perturbed_length_m": 49.446,
+        "total_yaw_change_deg": 81.23
+      },
+      "route_length_at_validation_radius_m": 48.37170946828541,
+      "scenario_id": "S1",
+      "scenario_slug": "rotated_seating",
+      "source_goal_pose": {
+        "x_m": -4.34,
+        "y_m": 1.3,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 73
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 48.583,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": -4.34,
+        "y_m": 1.3,
+        "yaw_deg": 158
+      },
+      "goal_zone": "entrance",
+      "id": "g1-S2-vending_machines-to-entrance",
+      "instruction": "Take me to the entrance.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s2-chicane-01",
+          "role": "chicane_1",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 26.232,
+          "y_m": -5.912,
+          "yaw_deg": 150.96
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s2-chicane-02",
+          "role": "chicane_2",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 11.954,
+          "y_m": -3.207,
+          "yaw_deg": -179.04
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 151,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "long",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0051,
+        "direct_distance_m": 47.445,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.412,
+        "nominal_length_m": 48.444,
+        "num_turns": 2,
+        "perturbed_length_m": 48.689,
+        "total_yaw_change_deg": 81.23
+      },
+      "route_length_at_validation_radius_m": 48.37170946828541,
+      "scenario_id": "S2",
+      "scenario_slug": "chicane",
+      "source_goal_pose": {
+        "x_m": -4.34,
+        "y_m": 1.3,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 73
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 48.531,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": -4.34,
+        "y_m": 1.3,
+        "yaw_deg": 158
+      },
+      "goal_zone": "entrance",
+      "id": "g1-S3-vending_machines-to-entrance",
+      "instruction": "Take me to the entrance.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s3-lounge_table-01",
+          "role": "low_or_slim_obstacle",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 19.02,
+          "y_m": -4.541,
+          "yaw_deg": 153.71
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 151,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "long",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0014,
+        "direct_distance_m": 47.445,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.412,
+        "nominal_length_m": 48.444,
+        "num_turns": 2,
+        "perturbed_length_m": 48.513,
+        "total_yaw_change_deg": 81.23
+      },
+      "route_length_at_validation_radius_m": 48.37170946828541,
+      "scenario_id": "S3",
+      "scenario_slug": "low_or_slim_profile",
+      "source_goal_pose": {
+        "x_m": -4.34,
+        "y_m": 1.3,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 73
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 49.44,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": -4.34,
+        "y_m": 1.3,
+        "yaw_deg": 158
+      },
+      "goal_zone": "entrance",
+      "id": "g1-S4-vending_machines-to-entrance",
+      "instruction": "Take me to the entrance.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "cafe_table",
+          "depth_m": 0.77,
+          "height_m": 1.065,
+          "id": "s4-block-01",
+          "role": "partial_block_1",
+          "type": "table",
+          "width_m": 0.834,
+          "x_m": 30.233,
+          "y_m": -7.79,
+          "yaw_deg": -104.04
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s4-block-02",
+          "role": "partial_block_2",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 30.349,
+          "y_m": -6.83,
+          "yaw_deg": 90.96
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 153,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "long",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0207,
+        "direct_distance_m": 47.445,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.412,
+        "nominal_length_m": 48.444,
+        "num_turns": 2,
+        "perturbed_length_m": 49.446,
+        "total_yaw_change_deg": 81.23
+      },
+      "route_length_at_validation_radius_m": 48.37170946828541,
+      "scenario_id": "S4",
+      "scenario_slug": "partial_block_detour",
+      "source_goal_pose": {
+        "x_m": -4.34,
+        "y_m": 1.3,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 73
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 16.814,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": -104
+      },
+      "goal_zone": "storage_room",
+      "id": "g1-S0-vending_machines-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 59,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "short",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0,
+        "direct_distance_m": 16.472,
+        "distance_bucket": "short",
+        "min_clearance_m": 0.424,
+        "nominal_length_m": 16.871,
+        "num_turns": 1,
+        "perturbed_length_m": 16.871,
+        "total_yaw_change_deg": 48.74
+      },
+      "route_length_at_validation_radius_m": 16.81425079998273,
+      "scenario_id": "S0",
+      "scenario_slug": "clean",
+      "source_goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 73
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": true,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 17.423,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": -104
+      },
+      "goal_zone": "storage_room",
+      "id": "g1-S1-vending_machines-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "lounge_sofa",
+          "depth_m": 0.821,
+          "height_m": 0.827,
+          "id": "s1-lounge_sofa-01",
+          "role": "rotated_seating",
+          "type": "chair",
+          "width_m": 1.772,
+          "x_m": 50.16,
+          "y_m": -12.517,
+          "yaw_deg": -61.27
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 61,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "short",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0379,
+        "direct_distance_m": 16.472,
+        "distance_bucket": "short",
+        "min_clearance_m": 0.424,
+        "nominal_length_m": 16.871,
+        "num_turns": 1,
+        "perturbed_length_m": 17.51,
+        "total_yaw_change_deg": 48.74
+      },
+      "route_length_at_validation_radius_m": 16.81425079998273,
+      "scenario_id": "S1",
+      "scenario_slug": "rotated_seating",
+      "source_goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 73
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 17.073,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": -104
+      },
+      "goal_zone": "storage_room",
+      "id": "g1-S2-vending_machines-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s2-chicane-01",
+          "role": "chicane_1",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 46.973,
+          "y_m": -11.617,
+          "yaw_deg": -31.09
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s2-chicane-02",
+          "role": "chicane_2",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 52.009,
+          "y_m": -12.486,
+          "yaw_deg": -1.09
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 60,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "short",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0161,
+        "direct_distance_m": 16.472,
+        "distance_bucket": "short",
+        "min_clearance_m": 0.424,
+        "nominal_length_m": 16.871,
+        "num_turns": 1,
+        "perturbed_length_m": 17.143,
+        "total_yaw_change_deg": 48.74
+      },
+      "route_length_at_validation_radius_m": 16.81425079998273,
+      "scenario_id": "S2",
+      "scenario_slug": "chicane",
+      "source_goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 73
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 16.972,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": -104
+      },
+      "goal_zone": "storage_room",
+      "id": "g1-S3-vending_machines-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s3-lounge_table-01",
+          "role": "low_or_slim_obstacle",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 49.491,
+          "y_m": -12.052,
+          "yaw_deg": -36.08
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 60,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "short",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0107,
+        "direct_distance_m": 16.472,
+        "distance_bucket": "short",
+        "min_clearance_m": 0.424,
+        "nominal_length_m": 16.871,
+        "num_turns": 1,
+        "perturbed_length_m": 17.052,
+        "total_yaw_change_deg": 48.74
+      },
+      "route_length_at_validation_radius_m": 16.81425079998273,
+      "scenario_id": "S3",
+      "scenario_slug": "low_or_slim_profile",
+      "source_goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 73
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "g1_mainfloor",
+      "estimated_route_m": 17.289,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": -104
+      },
+      "goal_zone": "storage_room",
+      "id": "g1-S4-vending_machines-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "cafe_table",
+          "depth_m": 0.77,
+          "height_m": 1.065,
+          "id": "s4-block-01",
+          "role": "partial_block_1",
+          "type": "table",
+          "width_m": 0.834,
+          "x_m": 45.495,
+          "y_m": -11.349,
+          "yaw_deg": 73.91
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s4-block-02",
+          "role": "partial_block_2",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 45.876,
+          "y_m": -10.46,
+          "yaw_deg": 58.91
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 61,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "short",
+      "robot": "g1",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0294,
+        "direct_distance_m": 16.472,
+        "distance_bucket": "short",
+        "min_clearance_m": 0.424,
+        "nominal_length_m": 16.871,
+        "num_turns": 1,
+        "perturbed_length_m": 17.367,
+        "total_yaw_change_deg": 48.74
+      },
+      "route_length_at_validation_radius_m": 16.81425079998273,
+      "scenario_id": "S4",
+      "scenario_slug": "partial_block_detour",
+      "source_goal_pose": {
+        "x_m": 57.53,
+        "y_m": -14.37,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 0.0
+      },
+      "start_pose": {
+        "x_m": 42.0,
+        "y_m": -8.88,
+        "yaw_deg": 73
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "g1_mainfloor_realistic",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.45
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 6.868,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "goal_zone": "reception",
+      "id": "go2-S0-bleachers-to-reception",
+      "instruction": "Take me to the reception.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 33,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "short",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0,
+        "direct_distance_m": 6.868,
+        "distance_bucket": "short",
+        "min_clearance_m": 1.5,
+        "nominal_length_m": 6.868,
+        "num_turns": 0,
+        "perturbed_length_m": 6.868,
+        "total_yaw_change_deg": 0.0
+      },
+      "route_length_at_validation_radius_m": 6.868041933477113,
+      "scenario_id": "S0",
+      "scenario_slug": "clean",
+      "source_goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 15.2,
+        "y_m": 6.7,
+        "yaw_deg": 180.0
+      },
+      "start_pose": {
+        "x_m": 15.2,
+        "y_m": 6.7,
+        "yaw_deg": 180.0
+      },
+      "start_zone": "bleachers",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 7.079,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "goal_zone": "reception",
+      "id": "go2-S1-bleachers-to-reception",
+      "instruction": "Take me to the reception.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_armchair",
+          "depth_m": 0.862,
+          "height_m": 0.772,
+          "id": "s1-hall_armchair-01",
+          "role": "rotated_seating",
+          "type": "chair",
+          "width_m": 0.89,
+          "x_m": 17.266,
+          "y_m": 3.738,
+          "yaw_deg": -83.4
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 34,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "short",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0397,
+        "direct_distance_m": 6.868,
+        "distance_bucket": "short",
+        "min_clearance_m": 1.5,
+        "nominal_length_m": 6.868,
+        "num_turns": 0,
+        "perturbed_length_m": 7.141,
+        "total_yaw_change_deg": 0.0
+      },
+      "route_length_at_validation_radius_m": 6.868041933477113,
+      "scenario_id": "S1",
+      "scenario_slug": "rotated_seating",
+      "source_goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 15.2,
+        "y_m": 6.7,
+        "yaw_deg": 180.0
+      },
+      "start_pose": {
+        "x_m": 15.2,
+        "y_m": 6.7,
+        "yaw_deg": 180.0
+      },
+      "start_zone": "bleachers",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 7.212,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "goal_zone": "reception",
+      "id": "go2-S2-bleachers-to-reception",
+      "instruction": "Take me to the reception.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_recycling_bin",
+          "depth_m": 0.294,
+          "height_m": 0.732,
+          "id": "s2-chicane-01",
+          "role": "chicane_1",
+          "type": "bin",
+          "width_m": 0.294,
+          "x_m": 17.108,
+          "y_m": 5.003,
+          "yaw_deg": -32.95
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s2-chicane-02",
+          "role": "chicane_2",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 17.992,
+          "y_m": 3.186,
+          "yaw_deg": -62.95
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 34,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "short",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0641,
+        "direct_distance_m": 6.868,
+        "distance_bucket": "short",
+        "min_clearance_m": 1.5,
+        "nominal_length_m": 6.868,
+        "num_turns": 0,
+        "perturbed_length_m": 7.308,
+        "total_yaw_change_deg": 0.0
+      },
+      "route_length_at_validation_radius_m": 6.868041933477113,
+      "scenario_id": "S2",
+      "scenario_slug": "chicane",
+      "source_goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 15.2,
+        "y_m": 6.7,
+        "yaw_deg": 180.0
+      },
+      "start_pose": {
+        "x_m": 15.2,
+        "y_m": 6.7,
+        "yaw_deg": 180.0
+      },
+      "start_zone": "bleachers",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 7.139,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "goal_zone": "reception",
+      "id": "go2-S3-bleachers-to-reception",
+      "instruction": "Take me to the reception.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_queue_post",
+          "depth_m": 0.28,
+          "height_m": 0.924,
+          "id": "s3-hall_queue_post-01",
+          "role": "low_or_slim_obstacle",
+          "type": "bin",
+          "width_m": 0.28,
+          "x_m": 17.6,
+          "y_m": 4.039,
+          "yaw_deg": -47.66
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 34,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "short",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0316,
+        "direct_distance_m": 6.868,
+        "distance_bucket": "short",
+        "min_clearance_m": 1.5,
+        "nominal_length_m": 6.868,
+        "num_turns": 0,
+        "perturbed_length_m": 7.085,
+        "total_yaw_change_deg": 0.0
+      },
+      "route_length_at_validation_radius_m": 6.868041933477113,
+      "scenario_id": "S3",
+      "scenario_slug": "low_or_slim_profile",
+      "source_goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 15.2,
+        "y_m": 6.7,
+        "yaw_deg": 180.0
+      },
+      "start_pose": {
+        "x_m": 15.2,
+        "y_m": 6.7,
+        "yaw_deg": 180.0
+      },
+      "start_zone": "bleachers",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 7.698,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "goal_zone": "reception",
+      "id": "go2-S4-bleachers-to-reception",
+      "instruction": "Take me to the reception.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_round_table",
+          "depth_m": 1.0,
+          "height_m": 0.747,
+          "id": "s4-block-01",
+          "role": "partial_block_1",
+          "type": "table",
+          "width_m": 1.0,
+          "x_m": 17.974,
+          "y_m": 4.377,
+          "yaw_deg": 42.05
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s4-block-02",
+          "role": "partial_block_2",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 17.223,
+          "y_m": 3.537,
+          "yaw_deg": -122.95
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 36,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "short",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.1372,
+        "direct_distance_m": 6.868,
+        "distance_bucket": "short",
+        "min_clearance_m": 1.5,
+        "nominal_length_m": 6.868,
+        "num_turns": 0,
+        "perturbed_length_m": 7.811,
+        "total_yaw_change_deg": 0.0
+      },
+      "route_length_at_validation_radius_m": 6.868041933477113,
+      "scenario_id": "S4",
+      "scenario_slug": "partial_block_detour",
+      "source_goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": 15.2,
+        "y_m": 6.7,
+        "yaw_deg": 180.0
+      },
+      "start_pose": {
+        "x_m": 15.2,
+        "y_m": 6.7,
+        "yaw_deg": 180.0
+      },
+      "start_zone": "bleachers",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 18.542,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 18.5,
+        "y_m": 13.2,
+        "yaw_deg": 90.0
+      },
+      "goal_zone": "rear_entry",
+      "id": "go2-S0-toilets-to-rear_entry",
+      "instruction": "Take me to the rear entrance.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 70,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "medium",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0,
+        "direct_distance_m": 16.59,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 18.425,
+        "num_turns": 1,
+        "perturbed_length_m": 18.425,
+        "total_yaw_change_deg": 74.81
+      },
+      "route_length_at_validation_radius_m": 18.54244410506738,
+      "scenario_id": "S0",
+      "scenario_slug": "clean",
+      "source_goal_pose": {
+        "x_m": 18.5,
+        "y_m": 13.2,
+        "yaw_deg": 90.0
+      },
+      "source_start_pose": {
+        "x_m": 5.95,
+        "y_m": 2.35,
+        "yaw_deg": 90.0
+      },
+      "start_pose": {
+        "x_m": 5.95,
+        "y_m": 2.35,
+        "yaw_deg": 90.0
+      },
+      "start_zone": "toilets",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 18.718,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 18.5,
+        "y_m": 13.2,
+        "yaw_deg": 90.0
+      },
+      "goal_zone": "rear_entry",
+      "id": "go2-S1-toilets-to-rear_entry",
+      "instruction": "Take me to the rear entrance.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_armchair",
+          "depth_m": 0.862,
+          "height_m": 0.772,
+          "id": "s1-hall_armchair-01",
+          "role": "rotated_seating",
+          "type": "chair",
+          "width_m": 0.89,
+          "x_m": 13.469,
+          "y_m": 5.753,
+          "yaw_deg": 93.77
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 72,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "medium",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0299,
+        "direct_distance_m": 16.59,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 18.425,
+        "num_turns": 1,
+        "perturbed_length_m": 18.975,
+        "total_yaw_change_deg": 74.81
+      },
+      "route_length_at_validation_radius_m": 18.54244410506738,
+      "scenario_id": "S1",
+      "scenario_slug": "rotated_seating",
+      "source_goal_pose": {
+        "x_m": 18.5,
+        "y_m": 13.2,
+        "yaw_deg": 90.0
+      },
+      "source_start_pose": {
+        "x_m": 5.95,
+        "y_m": 2.35,
+        "yaw_deg": 90.0
+      },
+      "start_pose": {
+        "x_m": 5.95,
+        "y_m": 2.35,
+        "yaw_deg": 90.0
+      },
+      "start_zone": "toilets",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 19.597,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 18.5,
+        "y_m": 13.2,
+        "yaw_deg": 90.0
+      },
+      "goal_zone": "rear_entry",
+      "id": "go2-S2-toilets-to-rear_entry",
+      "instruction": "Take me to the rear entrance.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_recycling_bin",
+          "depth_m": 0.294,
+          "height_m": 0.732,
+          "id": "s2-chicane-01",
+          "role": "chicane_1",
+          "type": "bin",
+          "width_m": 0.294,
+          "x_m": 12.477,
+          "y_m": 3.139,
+          "yaw_deg": 39.09
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s2-chicane-02",
+          "role": "chicane_2",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 15.189,
+          "y_m": 7.838,
+          "yaw_deg": 69.09
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 74,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "medium",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0528,
+        "direct_distance_m": 16.59,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 18.425,
+        "num_turns": 1,
+        "perturbed_length_m": 19.397,
+        "total_yaw_change_deg": 74.81
+      },
+      "route_length_at_validation_radius_m": 18.54244410506738,
+      "scenario_id": "S2",
+      "scenario_slug": "chicane",
+      "source_goal_pose": {
+        "x_m": 18.5,
+        "y_m": 13.2,
+        "yaw_deg": 90.0
+      },
+      "source_start_pose": {
+        "x_m": 5.95,
+        "y_m": 2.35,
+        "yaw_deg": 90.0
+      },
+      "start_pose": {
+        "x_m": 5.95,
+        "y_m": 2.35,
+        "yaw_deg": 90.0
+      },
+      "start_zone": "toilets",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 18.542,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 18.5,
+        "y_m": 13.2,
+        "yaw_deg": 90.0
+      },
+      "goal_zone": "rear_entry",
+      "id": "go2-S3-toilets-to-rear_entry",
+      "instruction": "Take me to the rear entrance.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_queue_post",
+          "depth_m": 0.28,
+          "height_m": 0.924,
+          "id": "s3-hall_queue_post-01",
+          "role": "low_or_slim_obstacle",
+          "type": "bin",
+          "width_m": 0.28,
+          "x_m": 13.833,
+          "y_m": 5.489,
+          "yaw_deg": 59.01
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 70,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "medium",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 0.9951,
+        "direct_distance_m": 16.59,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 18.425,
+        "num_turns": 1,
+        "perturbed_length_m": 18.334,
+        "total_yaw_change_deg": 74.81
+      },
+      "route_length_at_validation_radius_m": 18.54244410506738,
+      "scenario_id": "S3",
+      "scenario_slug": "low_or_slim_profile",
+      "source_goal_pose": {
+        "x_m": 18.5,
+        "y_m": 13.2,
+        "yaw_deg": 90.0
+      },
+      "source_start_pose": {
+        "x_m": 5.95,
+        "y_m": 2.35,
+        "yaw_deg": 90.0
+      },
+      "start_pose": {
+        "x_m": 5.95,
+        "y_m": 2.35,
+        "yaw_deg": 90.0
+      },
+      "start_zone": "toilets",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 18.884,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 18.5,
+        "y_m": 13.2,
+        "yaw_deg": 90.0
+      },
+      "goal_zone": "rear_entry",
+      "id": "go2-S4-toilets-to-rear_entry",
+      "instruction": "Take me to the rear entrance.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_round_table",
+          "depth_m": 1.0,
+          "height_m": 0.747,
+          "id": "s4-block-01",
+          "role": "partial_block_1",
+          "type": "table",
+          "width_m": 1.0,
+          "x_m": 13.425,
+          "y_m": 5.784,
+          "yaw_deg": 144.09
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s4-block-02",
+          "role": "partial_block_2",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 14.402,
+          "y_m": 5.225,
+          "yaw_deg": -20.91
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 73,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "medium",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0448,
+        "direct_distance_m": 16.59,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 18.425,
+        "num_turns": 1,
+        "perturbed_length_m": 19.25,
+        "total_yaw_change_deg": 74.81
+      },
+      "route_length_at_validation_radius_m": 18.54244410506738,
+      "scenario_id": "S4",
+      "scenario_slug": "partial_block_detour",
+      "source_goal_pose": {
+        "x_m": 18.5,
+        "y_m": 13.2,
+        "yaw_deg": 90.0
+      },
+      "source_start_pose": {
+        "x_m": 5.95,
+        "y_m": 2.35,
+        "yaw_deg": 90.0
+      },
+      "start_pose": {
+        "x_m": 5.95,
+        "y_m": 2.35,
+        "yaw_deg": 90.0
+      },
+      "start_zone": "toilets",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 26.711,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "goal_zone": "reception",
+      "id": "go2-S0-vending_machines-to-reception",
+      "instruction": "Take me to the reception.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 97,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "long",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0,
+        "direct_distance_m": 24.778,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 26.624,
+        "num_turns": 2,
+        "perturbed_length_m": 26.624,
+        "total_yaw_change_deg": 79.3
+      },
+      "route_length_at_validation_radius_m": 26.711020075753815,
+      "scenario_id": "S0",
+      "scenario_slug": "clean",
+      "source_goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": -2.5,
+        "y_m": 12.4,
+        "yaw_deg": 180.0
+      },
+      "start_pose": {
+        "x_m": -2.5,
+        "y_m": 12.4,
+        "yaw_deg": 180.0
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 27.785,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "goal_zone": "reception",
+      "id": "go2-S1-vending_machines-to-reception",
+      "instruction": "Take me to the reception.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_armchair",
+          "depth_m": 0.862,
+          "height_m": 0.772,
+          "id": "s1-hall_armchair-01",
+          "role": "rotated_seating",
+          "type": "chair",
+          "width_m": 0.89,
+          "x_m": 10.523,
+          "y_m": 11.004,
+          "yaw_deg": 39.42
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 105,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "long",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0909,
+        "direct_distance_m": 24.778,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 26.624,
+        "num_turns": 2,
+        "perturbed_length_m": 29.046,
+        "total_yaw_change_deg": 79.3
+      },
+      "route_length_at_validation_radius_m": 26.711020075753815,
+      "scenario_id": "S1",
+      "scenario_slug": "rotated_seating",
+      "source_goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": -2.5,
+        "y_m": 12.4,
+        "yaw_deg": 180.0
+      },
+      "start_pose": {
+        "x_m": -2.5,
+        "y_m": 12.4,
+        "yaw_deg": 180.0
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 29.087,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "goal_zone": "reception",
+      "id": "go2-S2-vending_machines-to-reception",
+      "instruction": "Take me to the reception.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_recycling_bin",
+          "depth_m": 0.294,
+          "height_m": 0.732,
+          "id": "s2-chicane-01",
+          "role": "chicane_1",
+          "type": "bin",
+          "width_m": 0.294,
+          "x_m": 6.573,
+          "y_m": 10.756,
+          "yaw_deg": -22.03
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s2-chicane-02",
+          "role": "chicane_2",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 13.905,
+          "y_m": 8.769,
+          "yaw_deg": -33.84
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 105,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "long",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0909,
+        "direct_distance_m": 24.778,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 26.624,
+        "num_turns": 2,
+        "perturbed_length_m": 29.046,
+        "total_yaw_change_deg": 79.3
+      },
+      "route_length_at_validation_radius_m": 26.711020075753815,
+      "scenario_id": "S2",
+      "scenario_slug": "chicane",
+      "source_goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": -2.5,
+        "y_m": 12.4,
+        "yaw_deg": 180.0
+      },
+      "start_pose": {
+        "x_m": -2.5,
+        "y_m": 12.4,
+        "yaw_deg": 180.0
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 26.711,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "goal_zone": "reception",
+      "id": "go2-S3-vending_machines-to-reception",
+      "instruction": "Take me to the reception.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_queue_post",
+          "depth_m": 0.28,
+          "height_m": 0.924,
+          "id": "s3-hall_queue_post-01",
+          "role": "low_or_slim_obstacle",
+          "type": "bin",
+          "width_m": 0.28,
+          "x_m": 10.468,
+          "y_m": 10.557,
+          "yaw_deg": -4.54
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 98,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "long",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0135,
+        "direct_distance_m": 24.778,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 26.624,
+        "num_turns": 2,
+        "perturbed_length_m": 26.985,
+        "total_yaw_change_deg": 79.3
+      },
+      "route_length_at_validation_radius_m": 26.711020075753815,
+      "scenario_id": "S3",
+      "scenario_slug": "low_or_slim_profile",
+      "source_goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": -2.5,
+        "y_m": 12.4,
+        "yaw_deg": 180.0
+      },
+      "start_pose": {
+        "x_m": -2.5,
+        "y_m": 12.4,
+        "yaw_deg": 180.0
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    },
+    {
+      "adjusted_object_placement": false,
+      "environment": "hall_mu",
+      "estimated_route_m": 29.087,
+      "feasible": true,
+      "feasible_by_robot": {
+        "g1": true,
+        "go2": true
+      },
+      "goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "goal_zone": "reception",
+      "id": "go2-S4-vending_machines-to-reception",
+      "instruction": "Take me to the reception.",
+      "language": "en",
+      "max_arrival_s": 300.0,
+      "metrics": [
+        "time_to_goal",
+        "trajectory",
+        "collisions"
+      ],
+      "note": "",
+      "objects": [
+        {
+          "asset": "hall_round_table",
+          "depth_m": 1.0,
+          "height_m": 0.747,
+          "id": "s4-block-01",
+          "role": "partial_block_1",
+          "type": "table",
+          "width_m": 1.0,
+          "x_m": 10.585,
+          "y_m": 11.504,
+          "yaw_deg": 82.97
+        },
+        {
+          "asset": "hall_chair",
+          "depth_m": 0.494,
+          "height_m": 0.876,
+          "id": "s4-block-02",
+          "role": "partial_block_2",
+          "type": "chair",
+          "width_m": 0.624,
+          "x_m": 10.567,
+          "y_m": 10.378,
+          "yaw_deg": -82.03
+        }
+      ],
+      "oracles": {
+        "behavior": [
+          "smoothness"
+        ],
+        "correctness": [
+          "goal_completion",
+          "collisions"
+        ],
+        "max_arrival_s": 105,
+        "metamorphic_ready": [
+          "MR1_path_reversal",
+          "MR2_interfering_obstacle",
+          "MR3_non_interfering_obstacle",
+          "MR4_walking_speed",
+          "MR5_multilingual_input"
+        ],
+        "xy_tolerance_m": 0.6
+      },
+      "pilot_stratum": "long",
+      "robot": "go2",
+      "robots": [
+        "g1",
+        "go2"
+      ],
+      "role": "source",
+      "route_features": {
+        "detour_ratio": 1.0909,
+        "direct_distance_m": 24.778,
+        "distance_bucket": "long",
+        "min_clearance_m": 0.447,
+        "nominal_length_m": 26.624,
+        "num_turns": 2,
+        "perturbed_length_m": 29.046,
+        "total_yaw_change_deg": 79.3
+      },
+      "route_length_at_validation_radius_m": 26.711020075753815,
+      "scenario_id": "S4",
+      "scenario_slug": "partial_block_detour",
+      "source_goal_pose": {
+        "x_m": 19.8,
+        "y_m": 1.6,
+        "yaw_deg": 0.0
+      },
+      "source_start_pose": {
+        "x_m": -2.5,
+        "y_m": 12.4,
+        "yaw_deg": 180.0
+      },
+      "start_pose": {
+        "x_m": -2.5,
+        "y_m": 12.4,
+        "yaw_deg": 180.0
+      },
+      "start_zone": "vending_machines",
+      "suite_map": "hall_mu",
+      "validated_radius_m": 0.36,
+      "walking_speed_mps": 0.4
+    }
+  ],
+  "hall_overrides": {
+    "places": "pilot_hall_places.yaml",
+    "site_params": "pilot_hall_site.yaml"
+  },
+  "mainfloor_places": "mainfloor_places.yaml",
+  "max_arrival_s": 300.0,
+  "robots": {
+    "g1": 0.34,
+    "go2": 0.36
+  },
+  "schema": 1,
+  "stage": "pilot",
+  "suites": {
+    "g1_mainfloor": "pilot_suite_g1_mainfloor.json",
+    "hall_mu": "pilot_suite_hall_mu.json"
+  },
+  "validation_maps": {
+    "g1_mainfloor": "src/rcpt_bringup/maps/g1_mainfloor/map.yaml",
+    "hall_mu": "receptionist_IsaacSim/hall_mu/navigation/map.yaml"
+  }
+}

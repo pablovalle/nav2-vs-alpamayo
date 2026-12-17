@@ -1,0 +1,15 @@
+{
+  "adaptive_max_reps": null,
+  "alpamayo_model": "nvidia/Alpamayo2-Edge-Robotics",
+  "alpamayo_url": "http://127.0.0.1:8090",
+  "hall_hash": "1030b32a233ada544bc15852fd5f0afc886e733d9af08dbd9443e581c175d9c1",
+  "mainfloor_places_hash": "7c02ba3ea79d18c5e2552ad7e90a934fab5ea0f6e9808757a8b91d5008517040",
+  "manifest_hash": "52b6e0caede06649ca83787828e6811be8147ceeade2767ba1b8451c0624c931",
+  "reps": 1,
+  "suite_hashes": {
+    "g1_mainfloor": "e8d7a0cebbee6e957ba536e5dfb6d1e24a20e9fc1a07b593e841d71216d6ebb1",
+    "hall_mu": "ae2b93852640a7a5d7af590c63ada527fe0372cf95a0b43528925e78ebf81ddd"
+  },
+  "timeout_s": 2400,
+  "video_mode": "first"
+}

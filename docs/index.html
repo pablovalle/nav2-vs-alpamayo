@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? · Empirical Robotics Study</title>
+  <meta name="description" content="Empirical comparison of zero-shot NVIDIA Alpamayo2-Edge-Robotics, Alpamayo with a reactive LiDAR safety shield, and modular ROS 2 Nav2 across 540 closed-loop indoor navigation simulations." />
+  <meta property="og:title" content="Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2?" />
+  <meta property="og:description" content="Lessons from testing a Vision-Language-Action model for indoor navigation across 540 closed-loop simulations." />
+  <meta property="og:type" content="article" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M14 42 L26 18 L38 42' stroke='%231D4ED8' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='24' r='8' fill='%23DC2626'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><div id="reading-progress-bar"></div></div>
+
+  <header class="site-nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#overview" aria-label="Nav2 vs. Alpamayo — top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A"/>
+            <path d="M8 24 L14.5 11 L21 24" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="13" r="4.2" fill="#F87171"/>
+          </svg>
+        </span>
+        <span class="brand-text">Nav2 <em>vs.</em> Alpamayo</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary sections">
+        <a href="#overview">Overview</a>
+        <a href="#setup">Setup</a>
+        <a href="#results">RQ1–RQ2</a>
+        <a href="#cameras">Cameras</a>
+        <a href="#oracle">Oracle</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#replicate">Replicate</a>
+        <a href="#cite">Cite</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-github" id="nav-github-link" href="https://github.com/pablovalle/nav2-vs-alpamayo" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         HERO / OVERVIEW
+         ================================================================ -->
+    <section class="hero" id="overview">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="hero-pill" id="hero-pill">
+            <span class="pill-dot"></span>
+            <span>Empirical Robotics Study · 540 Simulation Runs · Unitree G1 &amp; Go2</span>
+          </div>
+          <h1 class="hero-title">
+            Can NVIDIA Alpamayo2-Edge-Robotics <span class="title-accent">Replace Nav2?</span>
+          </h1>
+          <p class="hero-subtitle">
+            Lessons from Testing a Vision-Language-Action Model for Indoor Navigation
+          </p>
+          <div class="authors-block" id="authors-block" aria-live="polite"></div>
+          <div class="hero-actions" id="hero-actions"></div>
+          <div class="hero-meta" id="hero-meta"></div>
+        </div>
+
+        <figure class="hero-figure zoomable" tabindex="0" role="button"
+          data-zoom-src="assets/img/fig1_architecture.png"
+          data-zoom-title="Fig. 1 · Closed-loop architecture of the three evaluated navigation approaches"
+          data-zoom-caption="Closed-loop architecture of the three evaluated navigation approaches.">
+          <div class="hero-figure-top">
+            <span class="fig-kicker">Fig. 1 · System Architecture</span>
+            <span class="zoom-hint">
+              <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5 L17 17M8.5 6v5M6 8.5h5" stroke-linecap="round"/></svg>
+              Click to zoom
+            </span>
+          </div>
+          <div class="hero-figure-img">
+            <img src="assets/img/fig1_architecture.png" width="1600" height="784" alt="Closed-loop architecture of Nav2, zero-shot Alpamayo2-Edge, and Alpamayo with reactive LiDAR safety shield." />
+          </div>
+          <figcaption>
+            Closed-loop architecture of the three evaluated navigation approaches.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="container">
+        <div class="kpi-strip" aria-label="At a glance key results">
+          <article class="kpi-card kpi-dual">
+            <div class="kpi-top">
+              <span class="kpi-dot blue"></span><span class="kpi-dot red"></span>
+              <span class="kpi-tag">Overall PASS Rate</span>
+            </div>
+            <div class="kpi-value">76.7<span class="unit">%</span> <span class="kpi-vs">vs.</span> 6.7<span class="unit">%</span></div>
+            <p class="kpi-label">Nav2 vs. Alpamayo Zero-Shot</p>
+            <p class="kpi-detail">120 runs each · 0.60 m collision-free criterion</p>
+          </article>
+          <article class="kpi-card kpi-slate">
+            <div class="kpi-top">
+              <span class="kpi-tag">Full Closed-Loop Protocol</span>
+            </div>
+            <div class="kpi-value">540 <span class="unit-sm">Controlled Runs</span></div>
+            <p class="kpi-label">2 Robots × 2 Simulators × 2 Real2Sim Buildings × 5 Scenarios</p>
+            <p class="kpi-detail">6 routes · 3 controllers · 360 default + 180 camera runs</p>
+          </article>
+          <article class="kpi-card kpi-emerald">
+            <div class="kpi-top">
+              <span class="kpi-tag">G1 Camera Alignment</span>
+            </div>
+            <div class="kpi-value">8.3<span class="unit">%</span> <span class="kpi-arrow">→</span> 43.3<span class="unit">%</span></div>
+            <p class="kpi-label">G1 PASS Jump with Benchmark Camera</p>
+            <p class="kpi-detail">Still below Nav2's 70.0% on the same 60 cases</p>
+          </article>
+          <article class="kpi-card kpi-violet">
+            <div class="kpi-top">
+              <span class="kpi-tag">Reactive LiDAR Shield</span>
+            </div>
+            <div class="kpi-value">70.8<span class="unit">%</span> <span class="kpi-arrow">→</span> 75.8<span class="unit">%</span></div>
+            <p class="kpi-label">Collisions Worsen with Reactive Shield</p>
+            <p class="kpi-detail">5 → 9 falls · PASS 8 → 5 runs</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TL;DR & ABSTRACT
+         ================================================================ -->
+    <section class="section section-band" id="tldr">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Executive Summary</span>
+          <h2 class="section-title">TL;DR &amp; Abstract</h2>
+        </div>
+        <div class="tldr-grid">
+          <aside class="takeaway-card">
+            <div class="takeaway-head">
+              <span class="takeaway-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>
+              </span>
+              <h3>Key Takeaway</h3>
+            </div>
+            <ul class="takeaway-list" id="takeaways-list"></ul>
+          </aside>
+          <div class="abstract-card">
+            <div class="abstract-head">
+              <span class="eyebrow eyebrow-tight">Abstract</span>
+              <span class="badge badge-neutral">24 pages · v1.0</span>
+            </div>
+            <p class="abstract-text" id="abstract-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SETUP
+         ================================================================ -->
+    <section class="section" id="setup">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Experimental Setup</span>
+          <h2 class="section-title">Real2Sim Digital Twins &amp; Controlled Protocol</h2>
+          <p class="section-lead">
+            Three navigation approaches are evaluated closed-loop across two legged embodiments, two physics simulators,
+            two reconstructed campus buildings, six stratified routes and five unmapped-obstacle scenarios.
+          </p>
+        </div>
+
+        <div class="matrix-grid" id="setup-axes"></div>
+
+        <div class="protocol-strip" id="protocol-strip" aria-label="Run budget protocol"></div>
+
+        <div class="viewer-block">
+          <div class="viewer-head">
+            <div>
+              <span class="eyebrow eyebrow-tight">Interactive Gallery</span>
+              <h3 class="subheading">Environments &amp; Embodiments</h3>
+            </div>
+            <div class="segmented" id="env-tabs" role="tablist" aria-label="Environment gallery tabs"></div>
+          </div>
+          <div class="env-panel" id="env-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         RESULTS EXPLORER — RQ1 & RQ2
+         ================================================================ -->
+    <section class="section section-band" id="results">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Results Explorer</span>
+          <h2 class="section-title">RQ1–RQ2 · Navigation Performance &amp; Reactive Shield</h2>
+          <p class="section-lead">
+            Explore overall performance, embodiment effects, sim-to-sim transfer, and the effect of wrapping
+            zero-shot Alpamayo with Nav2's reactive LiDAR collision monitor.
+          </p>
+        </div>
+
+        <div class="rq-tabs" id="rq-tabs" role="tablist" aria-label="Results explorer tabs">
+          <button class="rq-tab active" role="tab" aria-selected="true" data-rq-tab="rq11">
+            <span class="rq-tab-code">RQ1.1</span>
+            <span class="rq-tab-label">Overall</span>
+          </button>
+          <button class="rq-tab" role="tab" aria-selected="false" data-rq-tab="rq12">
+            <span class="rq-tab-code">RQ1.2</span>
+            <span class="rq-tab-label">Embodiment · G1 vs. Go2</span>
+          </button>
+          <button class="rq-tab" role="tab" aria-selected="false" data-rq-tab="rq13">
+            <span class="rq-tab-code">RQ1.3</span>
+            <span class="rq-tab-label">Sim-to-Sim · MuJoCo vs. IsaacSim</span>
+          </button>
+          <button class="rq-tab" role="tab" aria-selected="false" data-rq-tab="rq2">
+            <span class="rq-tab-code">RQ2</span>
+            <span class="rq-tab-label">Reactive LiDAR Shield</span>
+          </button>
+        </div>
+
+        <!-- RQ1.1 -->
+        <div class="rq-panel active" id="panel-rq11" role="tabpanel">
+          <div class="panel-grid">
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3>Overall comparison · 120 runs per approach</h3>
+                  <p class="card-sub">Default cameras · 0.60 m arrival radius · 300 s episode limit · SPL shown ×100</p>
+                </div>
+                <div class="legend" id="rq11-legend"></div>
+              </div>
+              <div class="chart-wrap" id="rq11-chart"></div>
+            </div>
+            <div class="card insight-card">
+              <h3>Headline findings</h3>
+              <ul class="fact-list" id="rq11-facts"></ul>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="card-head">
+              <div>
+                <h3>Table 3 · Overall navigation performance</h3>
+                <p class="card-sub">Across the 120 default-camera test cases per approach. Tabular numerals throughout.</p>
+              </div>
+            </div>
+            <div class="table-scroll" id="rq11-table"></div>
+          </div>
+        </div>
+
+        <!-- RQ1.2 -->
+        <div class="rq-panel" id="panel-rq12" role="tabpanel" hidden>
+          <div class="panel-grid">
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3>PASS rate by embodiment</h3>
+                  <p class="card-sub">60 test cases per robot per approach (30 routes × scenarios × 2 simulators)</p>
+                </div>
+                <div class="legend" id="rq12-legend"></div>
+              </div>
+              <div class="chart-wrap" id="rq12-chart"></div>
+              <div class="inline-callout callout-blue">
+                Nav2 leads by <strong>61.7 pp</strong> on the G1 humanoid and <strong>78.3 pp</strong> on the Go2 quadruped.
+                The reactive shield is evaluated in aggregate only (RQ2), not per embodiment in the paper.
+              </div>
+            </div>
+            <div class="card insight-card">
+              <h3>Embodiment findings</h3>
+              <ul class="fact-list" id="rq12-facts"></ul>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="card-head">
+              <div>
+                <h3>Table 4 · Navigation performance by robotic embodiment</h3>
+                <p class="card-sub">Across the 60 test cases per platform (RQ1.2).</p>
+              </div>
+            </div>
+            <div class="table-scroll" id="rq12-table"></div>
+          </div>
+        </div>
+
+        <!-- RQ1.3 -->
+        <div class="rq-panel" id="panel-rq13" role="tabpanel" hidden>
+          <div class="panel-grid panel-grid-2">
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3>PASS % by simulator</h3>
+                  <p class="card-sub">60 test cases per simulator per approach</p>
+                </div>
+                <div class="legend" id="rq13-pass-legend"></div>
+              </div>
+              <div class="chart-wrap" id="rq13-pass-chart"></div>
+            </div>
+            <div class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <h3>COLL % by simulator</h3>
+                  <p class="card-sub">Collision verdicts disagree in 19/60 Alpamayo cases (vs. 1/60 Nav2)</p>
+                </div>
+                <div class="legend" id="rq13-coll-legend"></div>
+              </div>
+              <div class="chart-wrap" id="rq13-coll-chart"></div>
+            </div>
+          </div>
+          <div class="discovery-callout">
+            <div class="discovery-badge">Key Discovery</div>
+            <div class="discovery-body">
+              <h3>Identical 6.7% aggregate PASS hides a 19/60 collision-verdict disagreement</h3>
+              <p>
+                Alpamayo scores <strong>6.7% PASS (4/60)</strong> in both MuJoCo and IsaacSim — yet the two simulators share only
+                <strong>1 common passing case</strong> (3 MuJoCo-only, 3 IsaacSim-only). Collision verdicts disagree on
+                <strong>19/60</strong> cases for Alpamayo versus just <strong>1/60</strong> for Nav2. Photorealism did not improve success;
+                multi-fidelity, case-level testing is essential.
+              </p>
+              <div class="discovery-stats">
+                <div><span class="dstat-val">1</span><span class="dstat-label">common passing case</span></div>
+                <div><span class="dstat-val">19 / 60</span><span class="dstat-label">Alpamayo collision disagreements</span></div>
+                <div><span class="dstat-val">1 / 60</span><span class="dstat-label">Nav2 collision disagreements</span></div>
+                <div><span class="dstat-val">52 / 60</span><span class="dstat-label">Nav2 pass/fail agreement</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="card-head">
+              <div>
+                <h3>Table 5 · Navigation performance by simulation engine</h3>
+                <p class="card-sub">Across the 60 test cases per simulator (RQ1.3).</p>
+              </div>
+            </div>
+            <div class="table-scroll" id="rq13-table"></div>
+          </div>
+          <div class="card insight-card insight-wide">
+            <h3>Simulator fidelity findings</h3>
+            <ul class="fact-list fact-list-columns" id="rq13-facts"></ul>
+          </div>
+        </div>
+
+        <!-- RQ2 -->
+        <div class="rq-panel" id="panel-rq2" role="tabpanel" hidden>
+          <div class="delta-grid" id="rq2-deltas"></div>
+          <div class="inline-callout callout-violet">
+            <strong>Why the shield backfires:</strong> the reactive collision monitor only filters stop commands — it does not replan
+            or feed state back to the VLA policy. It repaired 2 previously colliding runs but broke <strong>5 of 8 original passes</strong>;
+            matched 5 cases slowed from 99.7 s to 120.0 s.
+          </div>
+          <div class="panel-grid">
+            <div class="card figure-card lightbox-figure">
+              <figure class="zoomable" tabindex="0" role="button"
+                data-zoom-src="assets/img/fig6_trajectories_s0_s1.webp"
+                data-zoom-title="Fig. 6 · Top-down trajectories, toilets → rear_entry in uni_hall (S0 vs S1)"
+                data-zoom-caption="Top-down trajectories on the toilets → rear_entry route in &quot;uni_hall&quot; for the Unitree G1 in IsaacSim under S0 (clean, top row) and S1 (rotated seat shown in red, bottom row). Concentric circles around the goal denote the 0.6 m, 3.0 m, and 5.0 m arrival radii; black dots mark the final recorded pose, white diamonds mark the closest approach when the robot subsequently drifted away, and red crosses mark the first physical contact.">
+                <div class="fig-topbar">
+                  <span class="fig-kicker">Fig. 6 · Trajectory Comparison</span>
+                  <span class="zoom-hint">Click to zoom</span>
+                </div>
+                <img src="assets/img/fig6_trajectories_s0_s1.webp" width="1600" height="1153" alt="Top-down trajectories on the toilets to rear_entry route in uni_hall under S0 and S1 for Nav2, Alpamayo and Alpamayo with shield." loading="lazy" />
+                <figcaption>
+                  Top-down trajectories on the toilets → rear_entry route in "uni_hall" for the Unitree G1 in IsaacSim under S0 (clean, top row) and S1 (rotated seat shown in red, bottom row). Concentric circles around the goal denote the 0.6 m, 3.0 m, and 5.0 m arrival radii; black dots mark the final recorded pose, white diamonds mark the closest approach when the robot subsequently drifted away, and red crosses mark the first physical contact.
+                </figcaption>
+              </figure>
+            </div>
+            <div class="card insight-card">
+              <h3>Shield findings</h3>
+              <ul class="fact-list" id="rq2-facts"></ul>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="card-head">
+              <div>
+                <h3>Table 6 · Effect of the reactive LiDAR safety shield</h3>
+                <p class="card-sub">Across the 120 default-camera test cases (RQ2).</p>
+              </div>
+            </div>
+            <div class="table-scroll" id="rq2-table"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         RQ3 — CAMERAS
+         ================================================================ -->
+    <section class="section" id="cameras">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">RQ3 · Camera Viewpoint Sensitivity</span>
+          <h2 class="section-title">Camera Configuration Reshapes Zero-Shot Performance</h2>
+          <p class="section-lead">
+            Four G1 head-camera presets evaluated across 60 G1 test cases each (30 cases × 2 simulators).
+            Click any camera card to inspect its geometry, its bar in the chart and its full metric row.
+          </p>
+        </div>
+
+        <div class="camera-cards" id="camera-cards"></div>
+
+        <div class="panel-grid panel-grid-6-4">
+          <div class="card chart-card">
+            <div class="card-head">
+              <div>
+                <h3>PASS % by G1 camera preset</h3>
+                <p class="card-sub">Collision-free success (0.60 m radius) · dashed reference = Nav2 G1 70.0%</p>
+              </div>
+              <div class="legend" id="camera-legend"></div>
+            </div>
+            <div class="chart-wrap" id="camera-chart"></div>
+          </div>
+          <aside class="card camera-detail" id="camera-detail" aria-live="polite"></aside>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-head">
+            <div>
+              <h3>Table 7 · Camera configuration sensitivity on the Unitree G1</h3>
+              <p class="card-sub">Across the 60 G1 test cases per preset. Active preset row is highlighted.</p>
+            </div>
+            <div class="legend" id="camera-table-legend"></div>
+          </div>
+          <div class="table-scroll" id="camera-table"></div>
+        </div>
+
+        <div class="card insight-card insight-wide">
+          <h3>Camera findings</h3>
+          <ul class="fact-list fact-list-columns" id="camera-facts"></ul>
+        </div>
+
+        <div class="figure-caption-box">
+          <span class="fig-kicker">Fig. 4 · Side-view camera mounting geometries</span>
+          <p id="fig4-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         RQ4 — ORACLE
+         ================================================================ -->
+    <section class="section section-band" id="oracle">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">RQ4 · Arrival Oracle Sensitivity</span>
+          <h2 class="section-title">Relaxing the Arrival Radius Does Not Rescue Alpamayo</h2>
+          <p class="section-lead">
+            PASS, ARR and OSR as the arrival radius R relaxes from 0.60 m to 5.0 m across the 360 default-camera runs.
+            Nav2 stays flat around ~77.5% PASS, while Alpamayo's near-misses inflate OSR to 53.3% at 5.0 m but only 13.3% PASS.
+          </p>
+        </div>
+
+        <div class="card figure-card lightbox-figure">
+          <figure class="zoomable" tabindex="0" role="button"
+            data-zoom-src="assets/img/fig5_arrival_sensitivity.png"
+            data-zoom-title="Fig. 5 · Sensitivity to relaxing the arrival radius R (PASS, ARR, OSR)"
+            data-zoom-caption="Sensitivity of (a) Collision-Free Success (PASS), (b) Arrival Rate (ARR), and (c) Oracle Success Rate (OSR) to relaxing the arrival radius R from 0.6 m to 5.0 m across the 120 default-camera executions per approach. Each step marks an observed closest or final distance to the goal, and right-hand labels report the percentages at 5.0 m.">
+            <div class="fig-topbar">
+              <span class="fig-kicker">Fig. 5 · Original Paper Plot</span>
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <img src="assets/img/fig5_arrival_sensitivity.png" width="1600" height="588" alt="Sensitivity of PASS, ARR and OSR to relaxing the arrival radius from 0.6 m to 5.0 m for Nav2, Alpamayo and Alpamayo with shield." loading="lazy" />
+            <figcaption>
+              Sensitivity of (a) Collision-Free Success (PASS), (b) Arrival Rate (ARR), and (c) Oracle Success Rate (OSR) to relaxing the arrival radius R from 0.6 m to 5.0 m across the 120 default-camera executions per approach. Each step marks an observed closest or final distance to the goal, and right-hand labels report the percentages at 5.0 m.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="card chart-card oracle-explorer">
+          <div class="card-head card-head-wrap">
+            <div>
+              <h3>Interactive oracle explorer · 0.6 m → 5.0 m</h3>
+              <p class="card-sub">Switch metric to update both the SVG chart and the table. Hover points for exact values.</p>
+            </div>
+            <div class="segmented segmented-sm" id="oracle-metric-tabs" role="tablist" aria-label="Oracle metric"></div>
+          </div>
+          <div class="oracle-grid">
+            <div class="chart-wrap" id="oracle-chart"></div>
+            <div class="oracle-side">
+              <div class="oracle-callout">
+                <div class="oc-row"><span class="oc-dot blue"></span><span>Nav2</span><strong id="oracle-nav2-pill">77.5% PASS at 5.0 m</strong></div>
+                <div class="oc-row"><span class="oc-dot red"></span><span>Alpamayo</span><strong id="oracle-alp-pill">13.3% PASS at 5.0 m</strong></div>
+                <div class="oc-row"><span class="oc-dot violet"></span><span>Alpamayo + shield</span><strong id="oracle-shield-pill">13.3% PASS at 5.0 m</strong></div>
+              </div>
+              <div class="table-scroll" id="oracle-table"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card insight-card insight-wide">
+          <h3>Oracle sensitivity findings</h3>
+          <ul class="fact-list fact-list-columns" id="oracle-facts"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENARIO GALLERY
+         ================================================================ -->
+    <section class="section" id="scenarios">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Scenario Suite · S0 to S4</span>
+          <h2 class="section-title">Unmapped Obstacle Scenarios in Both Buildings</h2>
+          <p class="section-lead">
+            Toggle between the two Real2Sim buildings and five obstacle scenarios. Natural-language instructions never mention the
+            S1–S4 obstacles; obstacle poses are fixed-seed and validated against robot footprint clearance.
+          </p>
+        </div>
+        <div class="scenario-toolbar">
+          <div class="segmented" id="scenario-env-toggle" role="tablist" aria-label="Building toggle"></div>
+          <div class="scenario-selector" id="scenario-selector" role="tablist" aria-label="Scenario selector"></div>
+        </div>
+        <div class="scenario-stage" id="scenario-stage"></div>
+        <div class="routes-table-wrap">
+          <div class="card routes-card">
+            <div class="card-head">
+              <div>
+                <h3>Stratified evaluation routes</h3>
+                <p class="card-sub">6 routes selected by obstacle-free A* length from 70 available routes (Fig. 7).</p>
+              </div>
+            </div>
+            <div class="routes-grid" id="routes-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         REPLICATION
+         ================================================================ -->
+    <section class="section section-band" id="replicate">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Replication Package</span>
+          <h2 class="section-title">Reproduce the 540-Run Study</h2>
+          <p class="section-lead">
+            Deterministic 10 Hz ground-truth logs, metrics, configurations and containerized simulators are archived alongside the paper.
+            Start with three commands.
+          </p>
+        </div>
+        <div class="quickstart-grid" id="quickstart-steps"></div>
+        <div class="replicate-meta">
+          <div class="card replicate-facts-card">
+            <h3>Replication package at a glance</h3>
+            <ul class="check-list" id="replication-facts"></ul>
+          </div>
+          <div class="card replicate-repo-card">
+            <span class="eyebrow eyebrow-tight">Replication Package</span>
+            <h3>pablovalle / nav2-vs-alpamayo</h3>
+            <p>Archived 540-run CSV datasets, S0–S4 scenario suites, table verification script and Docker Compose stack.</p>
+            <a class="btn btn-primary" id="replicate-repo-link" href="https://github.com/pablovalle/nav2-vs-alpamayo" target="_blank" rel="noopener">
+              Open Replication Package
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 15 L15 5M8 5h7v7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CITATION
+         ================================================================ -->
+    <section class="section" id="cite">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Citation</span>
+          <h2 class="section-title">Cite This Work</h2>
+          <p class="section-lead">
+            Citation metadata is generated live from <code>docs/site-config.js</code>. Update authors, affiliations, venue or paste a custom
+            BibTeX entry in one place.
+          </p>
+        </div>
+        <div class="citation-grid">
+          <div class="card bibtex-card">
+            <div class="card-head">
+              <div>
+                <h3>BibTeX</h3>
+                <p class="card-sub" id="citation-key-label">@misc{alpamayo_nav2_2026, …}</p>
+              </div>
+              <button class="copy-btn" id="copy-bibtex" type="button">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+                <span>Copy BibTeX</span>
+              </button>
+            </div>
+            <pre class="bibtex-code"><code id="bibtex-code"></code></pre>
+          </div>
+          <aside class="card cite-info-card">
+            <h3>Update in 30 seconds</h3>
+            <p>
+              All author names, affiliations, venue, PDF/arXiv links and BibTeX live in a single self-documented file:
+            </p>
+            <div class="file-pill">docs/site-config.js</div>
+            <ol class="cite-steps">
+              <li>Open <code>docs/site-config.js</code>.</li>
+              <li>Fill in <code>authors</code>, <code>affiliations</code>, <code>paper.venue</code> and <code>links</code>.</li>
+              <li>Reload the page — hero, buttons and citation update automatically.</li>
+            </ol>
+            <a class="text-link" href="HOW_TO_EDIT_METADATA.md">Read the metadata guide →</a>
+          </aside>
+        </div>
+
+        <div class="glossary-card">
+          <h3>Metric glossary</h3>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Nav2 vs. Alpamayo</strong>
+        <span>Empirical robotics study · 540 closed-loop simulations</span>
+      </div>
+      <div class="footer-links">
+        <a href="#overview">Overview</a>
+        <a href="#results">Results</a>
+        <a href="#replicate">Replication</a>
+        <a href="#cite">Citation</a>
+        <a href="site-config.js">docs/site-config.js</a>
+      </div>
+      <p class="footer-note">
+        Authors, affiliations, venue, PDF/arXiv links and BibTeX are configurable in <code>docs/site-config.js</code>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full-resolution figure viewer">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close figure viewer">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+      <div class="lightbox-head">
+        <span id="lightbox-title"></span>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <div class="chart-tooltip" id="chart-tooltip" role="status" aria-live="polite"></div>
+
+  <script src="site-config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

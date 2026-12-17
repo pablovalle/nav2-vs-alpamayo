@@ -1,0 +1,102 @@
+name: receptionist-nav-study
+
+services:
+  alpamayo:
+    image: receptionist-nav-study-alpamayo:experimental_setup
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: alpamayo
+      args:
+        SOURCE_STAGE: "${SOURCE_STAGE:-remote_checkout}"
+        HOST_UID: "${HOST_UID:-1000}"
+        HOST_GID: "${HOST_GID:-1000}"
+      secrets:
+        - github_token
+    init: true
+    environment:
+      HF_TOKEN: "${HF_TOKEN:-}"
+      HF_HUB_DISABLE_XET: "${HF_HUB_DISABLE_XET:-1}"
+      TQDM_POSITION: "${TQDM_POSITION:--1}"
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    volumes:
+      - huggingface:/home/experiment/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${ALPAMAYO_GPU:-0}"]
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "/opt/conda/envs/alpamayo/bin/python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8090/health', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20m
+      retries: 5
+
+  experiment:
+    image: receptionist-nav-study-experiment:experimental_setup
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: experiment
+      args:
+        SOURCE_STAGE: "${SOURCE_STAGE:-remote_checkout}"
+        HOST_UID: "${HOST_UID:-1000}"
+        HOST_GID: "${HOST_GID:-1000}"
+      secrets:
+        - github_token
+    init: true
+    shm_size: "4gb"
+    stop_signal: SIGINT
+    stop_grace_period: 60s
+    depends_on:
+      alpamayo:
+        condition: service_healthy
+    environment:
+      ISAAC_EULA_ACCEPTED: "${ISAAC_EULA_ACCEPTED:-NO}"
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics
+    volumes:
+      - type: bind
+        source: "${RESULTS_DIR:-./results}"
+        target: /results
+      - isaac_cache:/home/experiment/.cache
+      - shader_cache:/home/experiment/.nv/ComputeCache
+      - omniverse_data:/home/experiment/.local/share/ov
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${SIM_GPU:-0}"]
+              capabilities: [gpu]
+    command:
+      - run
+      - --stage
+      - pilot
+      - --simulators
+      - mujoco
+      - isaacsim
+      - --reps
+      - "${PILOT_REPS:-1}"
+      - --timeout-s
+      - "${PILOT_TIMEOUT:-2400}"
+      - --jobs
+      - "${JOBS:-auto}"
+      - --isaacsim-jobs
+      - "${ISAACSIM_JOBS:-1}"
+      - --alpamayo-jobs
+      - "${ALPAMAYO_JOBS:-1}"
+      - --video-mode
+      - first
+
+secrets:
+  github_token:
+    environment: GITHUB_TOKEN
+
+volumes:
+  huggingface:
+  isaac_cache:
+  shader_cache:
+  omniverse_data:

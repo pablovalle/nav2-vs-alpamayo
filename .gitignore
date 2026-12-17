@@ -1,0 +1,42 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environment and secrets (never commit real tokens or credentials)
+.env
+.env.*
+!.env.example
+docker/.env
+docker/.env.*
+!.env.example
+*.pem
+*.key
+github_token.txt
+
+# Campaign outputs and large media
+results/
+output_runs/
+docker/results/
+data/source/**/videos/
+data/source/**/trajectories/
+data/source/**/logs/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

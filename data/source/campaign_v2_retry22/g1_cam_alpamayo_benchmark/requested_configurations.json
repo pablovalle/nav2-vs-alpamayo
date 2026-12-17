@@ -1,0 +1,26 @@
+[
+  [
+    "mujoco",
+    "g1",
+    "alpamayo_pure",
+    "g1_mainfloor",
+    "S2",
+    "g1-S2-vending_machines-to-entrance"
+  ],
+  [
+    "mujoco",
+    "g1",
+    "alpamayo_shield",
+    "g1_mainfloor",
+    "S0",
+    "g1-S0-vending_machines-to-storage_room"
+  ],
+  [
+    "mujoco",
+    "g1",
+    "alpamayo_shield",
+    "g1_mainfloor",
+    "S4",
+    "g1-S4-lounge-to-storage_room"
+  ]
+]

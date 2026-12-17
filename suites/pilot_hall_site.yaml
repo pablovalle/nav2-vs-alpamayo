@@ -1,0 +1,36 @@
+safety:
+  ros__parameters:
+    escort_places:
+    - start
+    - reception
+    - bleachers
+    - toilets
+    - cafe
+    - vending_machines
+    - lounge
+    - rear_entry
+dialogue:
+  ros__parameters:
+    origin: start
+    default_language: es
+    conversation: false
+knowledge:
+  ros__parameters:
+    backend: none
+people_tracker:
+  ros__parameters:
+    cruise_mps: 0.4
+    clear_m: 0.85
+    scan_timeout_s: 0.5
+nav2_escort:
+  ros__parameters:
+    arrive_max_m: 0.45
+    face_places:
+    - reception
+    - bleachers
+    - toilets
+    - cafe
+    - vending_machines
+    - lounge
+    - rear_entry
+    face_tolerance_rad: 0.35
