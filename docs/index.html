@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nav2 vs. Alpamayo · Empirical Robotics Study</title>
+  <title>Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation</title>
   <meta id="meta-description" name="description" content="Empirical comparison of zero-shot NVIDIA Alpamayo2-Edge-Robotics, Alpamayo with a reactive LiDAR safety shield, and modular ROS 2 Nav2 across 540 closed-loop indoor navigation simulations." />
-  <meta property="og:title" id="meta-og-title" content="Nav2 vs. Alpamayo · Empirical Robotics Study" />
+  <meta property="og:title" id="meta-og-title" content="Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation" />
   <meta property="og:description" content="Lessons from testing a Vision-Language-Action model for indoor navigation across 540 closed-loop simulations." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,8 +60,8 @@
     <section class="hero" id="top">
       <div class="wrap">
         <div class="hero-copy">
-          <h1 class="hero-title">Nav2 vs. Alpamayo</h1>
-          <p class="hero-sub" id="hero-sub"></p>
+          <h1 class="hero-title" id="hero-title">Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2?</h1>
+          <p class="hero-sub" id="hero-sub">Lessons from Testing a Vision-Language-Action Model for Indoor Navigation</p>
           <div class="authors-block" id="authors-block" aria-live="polite"></div>
           <div class="hero-actions" id="hero-actions"></div>
         </div>
@@ -73,14 +73,17 @@
               aria-label="Side-by-side simulation: Unitree G1 in IsaacSim, Nav2 PASS versus Alpamayo zero-shot collision on S4 Partial Blockage Detour">
               <source src="assets/video/g1_isaac_nav2_vs_alpamayo.mp4" type="video/mp4" />
             </video>
-            <span class="glass-tag" id="hero-video-tag">IsaacSim · uni_hall · S4 Partial Blockage Detour · G1 · 4× speed</span>
-            <button class="video-toggle" id="hero-toggle" type="button" aria-label="Pause video">
-              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
-              <span>Pause</span>
-            </button>
+            <span class="glass-tag" id="hero-video-tag">IsaacSim · uni_hall · S4 Partial Blockage Detour · G1</span>
+            <div class="video-controls">
+              <span class="video-speed-pill" id="hero-speed" aria-label="Playback speed">4×</span>
+              <button class="video-toggle" id="hero-toggle" type="button" aria-label="Pause video">
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
+                <span>Pause</span>
+              </button>
+            </div>
           </div>
           <figcaption class="media-cap" id="hero-caption">
-            <b>Left: Nav2, PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (s4-block-02, 7.21 m err).</b> <span class="video-speed-note">Sped up 4×.</span> Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs.
+            <b>Left: Nav2, PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (s4-block-02, 7.21 m err).</b> Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs.
           </figcaption>
         </figure>
 
@@ -106,11 +109,14 @@
             <video id="showcase-video" autoplay muted loop playsinline preload="auto"
               poster="assets/video/go2_isaac_nav2_vs_alpamayo_poster.webp"
               aria-label="Showcase clip"></video>
-            <span class="glass-tag glass-tag-dark" id="showcase-tag">IsaacSim · uni_hall · S2 Chicane · Go2 · 3× speed</span>
-            <button class="video-toggle" id="showcase-toggle" type="button" aria-label="Pause video">
-              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
-              <span>Pause</span>
-            </button>
+            <span class="glass-tag glass-tag-dark" id="showcase-tag">IsaacSim · uni_hall · S2 Chicane · Go2</span>
+            <div class="video-controls">
+              <span class="video-speed-pill" id="showcase-speed" aria-label="Playback speed">3×</span>
+              <button class="video-toggle" id="showcase-toggle" type="button" aria-label="Pause video">
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.4" height="12" rx="1"/><rect x="9.6" y="2" width="3.4" height="12" rx="1"/></svg>
+                <span>Pause</span>
+              </button>
+            </div>
           </div>
           <figcaption class="media-cap media-cap-dark" id="showcase-caption"></figcaption>
         </figure>

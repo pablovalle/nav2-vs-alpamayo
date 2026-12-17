@@ -43,27 +43,21 @@
     return Number(v).toFixed(2);
   }
 
-  function speedTag(tag, speed) {
-    var base = tag ? String(tag).trim() : "";
-    var sp = speed ? String(speed).trim() : "";
-    if (!sp) return base;
-    if (base.indexOf(sp) !== -1) return base;
-    return base ? base + " · " + sp : sp;
-  }
-
-  function speedCaption(speed) {
+  function speedLabel(speed) {
     if (!speed) return "";
     var m = String(speed).match(/(\d+(?:\.\d+)?)\s*[×x]/i);
-    var factor = m ? m[1] : "4";
-    return "Sped up " + factor + "×.";
+    return m ? m[1] + "×" : String(speed).trim();
   }
 
-  function composeCaption(captionLead, speed, caption) {
+  function setSpeedPill(selector, speed) {
+    var pill = $(selector);
+    if (pill) pill.textContent = speedLabel(speed);
+  }
+
+  function composeCaption(captionLead, caption) {
     var lead = captionLead ? "<b>" + esc(captionLead) + "</b>" : "";
-    var sp = speedCaption(speed);
     var body = caption ? esc(caption) : "";
-    return [lead, sp ? "<span class=\"video-speed-note\">" + esc(sp) + "</span>" : "", body]
-      .filter(Boolean).join(" ");
+    return [lead, body].filter(Boolean).join(" ");
   }
 
   function dotHtml(color) {
@@ -197,12 +191,15 @@
     var paper = CONFIG.paper || {};
     var links = CONFIG.links || {};
 
-    if (paper.fullTitle) {
-      document.title = paper.fullTitle + " · Empirical Robotics Study";
+    var pageTitle = paper.fullTitle || paper.title || "";
+    if (pageTitle) {
+      document.title = pageTitle;
       var ogTitle = $("#meta-og-title");
-      if (ogTitle) ogTitle.setAttribute("content", paper.fullTitle);
+      if (ogTitle) ogTitle.setAttribute("content", pageTitle);
     }
 
+    var heroTitle = $("#hero-title");
+    if (heroTitle && paper.title) heroTitle.textContent = paper.title;
     var heroSub = $("#hero-sub");
     if (heroSub) {
       heroSub.textContent = paper.subtitle || paper.title || "";
@@ -220,10 +217,11 @@
       loadVideoClip(heroVideo, hero.mp4, hero.poster, hero.tag);
     }
     var heroTag = $("#hero-video-tag");
-    if (heroTag && hero.tag) heroTag.textContent = speedTag(hero.tag, hero.speed);
+    if (heroTag && hero.tag) heroTag.textContent = hero.tag;
+    setSpeedPill("#hero-speed", hero.speed);
     var heroCap = $("#hero-caption");
     if (heroCap && hero.caption) {
-      heroCap.innerHTML = composeCaption(hero.captionLead, hero.speed, hero.caption);
+      heroCap.innerHTML = composeCaption(hero.captionLead, hero.caption);
     }
 
     // GitHub nav link and replication CTA
@@ -449,9 +447,10 @@
       loadVideoClip(video, clip.mp4, clip.poster, clip.label + ", " + clip.caption);
     }
     var tag = $("#showcase-tag");
-    if (tag) tag.textContent = speedTag(clip.tag, clip.speed);
+    if (tag) tag.textContent = clip.tag || "";
+    setSpeedPill("#showcase-speed", clip.speed);
     var cap = $("#showcase-caption");
-    if (cap) cap.innerHTML = composeCaption(clip.captionLead, clip.speed, clip.caption);
+    if (cap) cap.innerHTML = composeCaption(clip.captionLead, clip.caption);
 
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (autoplay !== false && !reduced && !showcaseState.userPaused && video) {

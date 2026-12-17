@@ -878,7 +878,7 @@ window.PAPER_DATA = {
     mp4: "assets/video/g1_isaac_nav2_vs_alpamayo.mp4",
     poster: "assets/video/g1_isaac_nav2_vs_alpamayo_poster.webp",
     tag: "IsaacSim · uni_hall · S4 Partial Blockage Detour · G1",
-    speed: "4× speed",
+    speed: "4×",
     captionLead: "Left: Nav2, PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (s4-block-02, 7.21 m err).",
     caption:
       "Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs."
@@ -892,7 +892,7 @@ window.PAPER_DATA = {
         mp4: "assets/video/go2_isaac_nav2_vs_alpamayo.mp4",
         poster: "assets/video/go2_isaac_nav2_vs_alpamayo_poster.webp",
         tag: "IsaacSim · uni_hall · S2 Chicane · Go2",
-        speed: "3× speed",
+        speed: "3×",
         captionLead: "Left: Nav2, PASS (31.8 s, 0.06 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (7.85 m err).",
         caption:
           "Unitree Go2 · IsaacSim · uni_hall · S2 Chicane (bleachers → reception), recorded directly from the paper's 540 closed-loop runs."
@@ -903,7 +903,7 @@ window.PAPER_DATA = {
         mp4: "assets/video/go2_mujoco_nav2_vs_alpamayo.mp4",
         poster: "assets/video/go2_mujoco_nav2_vs_alpamayo_poster.webp",
         tag: "MuJoCo · uni_mainfloor · S4 Partial Blockage Detour · Go2",
-        speed: "5× speed",
+        speed: "5×",
         captionLead: "Left: Nav2, PASS (53.4 s, 0.43 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (15.62 m err).",
         caption:
           "Unitree Go2 · MuJoCo · uni_mainfloor · S4 Partial Blockage Detour (vending_machines → storage_room), recorded directly from the paper's 540 closed-loop runs."
@@ -914,7 +914,7 @@ window.PAPER_DATA = {
         mp4: "assets/video/g1_isaac_nav2_vs_alpamayo.mp4",
         poster: "assets/video/g1_isaac_nav2_vs_alpamayo_poster.webp",
         tag: "IsaacSim · uni_hall · S4 Partial Blockage Detour · G1",
-        speed: "4× speed",
+        speed: "4×",
         captionLead: "Left: Nav2, PASS (39.7 s, 0.25 m err, 0 collisions). Right: Alpamayo Zero-Shot, COLLISION (s4-block-02, 7.21 m err).",
         caption:
           "Unitree G1 · IsaacSim · uni_hall · S4 Partial Blockage Detour (bleachers → reception), recorded directly from the paper's 540 closed-loop runs."
@@ -925,7 +925,7 @@ window.PAPER_DATA = {
         mp4: "assets/video/g1_camera_normal_vs_benchmark.mp4",
         poster: "assets/video/g1_camera_normal_vs_benchmark_poster.webp",
         tag: "Alpamayo Normal Camera vs. Benchmark Camera · RQ3 · G1",
-        speed: "5× speed",
+        speed: "5×",
         captionLead: "Left: Alpamayo Normal Camera, COLLISION (18.68 m err). Right: Alpamayo Benchmark Camera, PASS (57.7 s, 0.47 m err).",
         caption:
           "Unitree G1 · IsaacSim · uni_hall · S2 Chicane (toilets → rear_entry), RQ3 camera sensitivity: matching the benchmark camera changes the outcome from collision to collision-free success."
