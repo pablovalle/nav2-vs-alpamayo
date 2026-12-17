@@ -43,46 +43,63 @@
     return Number(v).toFixed(2);
   }
 
-  function parseBaseSpeed(value) {
-    if (typeof value === "number" && isFinite(value) && value > 0) return value;
-    var m = String(value == null ? "" : value).match(/(\d+(?:\.\d+)?)/);
-    var n = m ? parseFloat(m[1]) : NaN;
-    return isFinite(n) && n > 0 ? n : 1;
+  var SPEED_OPTIONS = [1, 2, 4];
+  var speedState = {};
+
+  function normalizeRate(value, fallback) {
+    var n = Number(value);
+    if (SPEED_OPTIONS.indexOf(n) !== -1) return n;
+    var f = Number(fallback);
+    return SPEED_OPTIONS.indexOf(f) !== -1 ? f : 2;
   }
 
-  function renderSpeedGroup(selector, baseSpeed, video) {
+  function applyPlaybackRate(video, rate) {
+    if (!video || !isFinite(rate) || rate <= 0) return;
+    try {
+      video.defaultPlaybackRate = rate;
+      video.playbackRate = rate;
+    } catch (err) {}
+  }
+
+  function bindRatePersistence(video, key) {
+    if (!video) return;
+    if (!video.__speedBindings) video.__speedBindings = {};
+    if (video.__speedBindings[key]) return;
+    video.__speedBindings[key] = true;
+    ["loadedmetadata", "loadeddata", "canplay", "play", "playing"].forEach(function (evt) {
+      video.addEventListener(evt, function () {
+        applyPlaybackRate(video, speedState[key]);
+      });
+    });
+  }
+
+  function renderSpeedGroup(selector, config, video) {
     var group = $(selector);
     if (!group) return;
-    var base = parseBaseSpeed(baseSpeed);
-    var options = [
-      { mult: 1, rate: 1 / base },
-      { mult: base, rate: 1 },
-      { mult: base * 2, rate: 2 }
-    ];
+    var cfg = config && typeof config === "object" ? config : {};
+    var defaultRate = normalizeRate(cfg.defaultRate, 2);
+    var selected = normalizeRate(speedState[selector], defaultRate);
+    speedState[selector] = selected;
 
-    group.innerHTML = options.map(function (opt) {
-      var label = opt.mult + "×";
-      var title = "Play at " + opt.mult + "× real-time" + (opt.mult === base ? " (default)" : "");
-      var active = opt.mult === base;
-      return '<button type="button" data-rate="' + opt.rate + '" aria-pressed="' + (active ? "true" : "false") +
-        '" title="' + esc(title) + '">' + esc(label) + "</button>";
-    }).join("");
+    group.innerHTML = '<span class="speed-label" aria-hidden="true">Speed</span>' +
+      SPEED_OPTIONS.map(function (rate) {
+        var active = rate === selected;
+        var title = "Play at " + rate + "× speed" + (rate === defaultRate ? " (default)" : "");
+        return '<button type="button" data-rate="' + rate + '" aria-pressed="' + (active ? "true" : "false") +
+          '" title="' + esc(title) + '">' + rate + "×</button>";
+      }).join("");
 
-    function applyRate(rate, btn) {
-      if (video) {
-        try {
-          video.defaultPlaybackRate = rate;
-          video.playbackRate = rate;
-        } catch (err) {}
-      }
-      $$("button", group).forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    function setRate(rate) {
+      rate = normalizeRate(rate, selected);
+      speedState[selector] = rate;
+      applyPlaybackRate(video, rate);
+      $$("button[data-rate]", group).forEach(function (b) {
+        b.setAttribute("aria-pressed", String(parseFloat(b.getAttribute("data-rate")) === rate));
       });
     }
 
-    var buttons = $$("button", group);
-    var activeBtn = buttons.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
-    applyRate(1, activeBtn);
+    setRate(selected);
+    bindRatePersistence(video, selector);
 
     group.onclick = function (ev) {
       var btn = ev.target.closest("button[data-rate]");
@@ -90,7 +107,7 @@
       ev.stopPropagation();
       var rate = parseFloat(btn.getAttribute("data-rate"));
       if (!isFinite(rate)) return;
-      applyRate(rate, btn);
+      setRate(rate);
     };
   }
 
@@ -258,7 +275,7 @@
     }
     var heroTag = $("#hero-video-tag");
     if (heroTag && hero.tag) heroTag.textContent = hero.tag;
-    renderSpeedGroup("#hero-speed", hero.baseSpeed, $("#hero-video"));
+    renderSpeedGroup("#hero-speed", { baseSpeed: hero.baseSpeed, defaultRate: hero.defaultRate }, heroVideo);
     var heroCap = $("#hero-caption");
     if (heroCap && hero.caption) {
       heroCap.innerHTML = composeCaption(hero.captionLead, hero.caption);
@@ -488,7 +505,7 @@
     }
     var tag = $("#showcase-tag");
     if (tag) tag.textContent = clip.tag || "";
-    renderSpeedGroup("#showcase-speed", clip.baseSpeed, video);
+    renderSpeedGroup("#showcase-speed", { baseSpeed: clip.baseSpeed, defaultRate: clip.defaultRate }, video);
     var cap = $("#showcase-caption");
     if (cap) cap.innerHTML = composeCaption(clip.captionLead, clip.caption);
 

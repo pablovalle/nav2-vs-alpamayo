@@ -581,55 +581,70 @@ code {
 }
 .video-speed-group {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: calc(7.4% + 10px);
+  right: 14px;
   z-index: 4;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 2px;
-  height: 28px;
+  gap: 3px;
+  height: 32px;
+  padding: 3px 4px 3px 10px;
   border-radius: 980px;
-  background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.20);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   user-select: none;
 }
+.video-speed-group .speed-label {
+  font: 600 10.5px/1 var(--text);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #6e6e73;
+  margin-right: 4px;
+}
 .video-speed-group button {
-  height: 22px;
-  padding: 0 7px;
+  height: 24px;
+  padding: 0 8px;
   border-radius: 980px;
   border: 0;
   background: transparent;
-  color: rgba(245, 245, 247, 0.72);
-  font: 600 11px/1 var(--mono);
+  color: #1d1d1f;
+  font: 600 11.5px/1 var(--text);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background .15s, color .15s;
+  transition: background .15s, color .15s, box-shadow .15s;
 }
 .video-speed-group button:hover {
-  color: #f5f5f7;
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(0, 0, 0, 0.06);
 }
 .video-speed-group button[aria-pressed="true"] {
-  background: #f5f5f7;
-  color: #0b0b0c;
+  background: #0071e3;
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 113, 227, 0.35);
+}
+.video-speed-group button[aria-pressed="true"]:hover {
+  background: #0077ed;
 }
 .video-speed-group button:focus-visible {
-  outline: 2px solid #f5f5f7;
+  outline: 2px solid #0071e3;
   outline-offset: 1px;
 }
-@media (max-width: 760px) {
+@media (max-width: 640px) {
   .video-speed-group {
-    top: calc(7.2% + 6px);
+    top: calc(7.4% + 6px);
     right: 8px;
-    height: 24px;
-    background: rgba(15, 15, 17, 0.72);
+    height: 26px;
+    padding: 2px;
+  }
+  .video-speed-group .speed-label {
+    display: none;
   }
   .video-speed-group button {
-    padding: 0 5px;
-    font-size: 10px;
+    height: 22px;
+    padding: 0 7px;
+    font-size: 11px;
   }
 }
 .video-toggle {
