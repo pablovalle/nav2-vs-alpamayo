@@ -1,0 +1,86 @@
+# Per-node parameters. Per-site ones (escort places, origin) are in site_*.yaml (launch arg site_params); launch
+# arguments (map_file, nlu_backend, robot) override both.
+audio_in:
+  ros__parameters:
+    sample_rate: 16000
+    source: sounddevice         # sounddevice | g1_multicast (the G1's own mic, on the Orin; launch arg audio_source)
+    multicast_iface: eth0       # g1_multicast: the robot-network NIC
+    device: pulse               # PipeWire/PulseAudio via ALSA (libasound2-plugins in the box); '' = ALSA default
+    vad_threshold: 0.015
+    noise_ratio: 3.0            # voiced = RMS >= max(vad_threshold, noise_ratio * tracked noise floor); 0 = off
+    end_silence_ms: 700
+    wake_backend: none          # none | openwakeword (not implemented yet)
+    mute_while_speaking: true   # drop the mic while the tts node plays (`tts/speaking`): no barge-in, no self-replies
+    mute_tail_s: 0.3
+asr:
+  ros__parameters:
+    backend: none               # none | faster_whisper (pip install faster-whisper) | nemo_server (`make asr`); launch arg asr_backend
+    language: ''                # '' = detect (nemo_server: from the transcript, rcpt_asr/lang_id.py); es|eu|en = force
+    language_memory_s: 30.0     # only without a dialogue node; otherwise dialogue/language says when a language sticks
+    wake_words: robot           # spoken input must contain one (or follow one within wake_window_s); '' = no gate.
+                                # The launch sets "robot,<robot_name>"; matched loosely (rcpt_common/name_match.py)
+    wake_window_s: 10.0
+    model_size: small
+    compute_type: int8
+nlu:
+  ros__parameters:
+    backend: rule               # rule | llama_server (JSON, Gemma) | llama_letters | llama_cached | llama_generic (option letters, Latxa/Tev1; `make demo` uses llama_generic)
+dialogue:
+  ros__parameters:
+    default_language: en        # robot_name (here, nlu, conversation): launch arg robot_name, default Itziar
+    greet_cooldown_s: 30.0      # greeting on perception/presence at most this often
+    pause_s: 8.0                # mid-guide stop for directions (one per guide)
+    stop_timeout_s: 60.0        # stopped without "resume" this long -> abandon the guide
+    repeat_window_s: 20.0       # second unclear request within this window -> "didn't understand"
+    conversation_s: 15.0        # the visitor's language sticks this long after they spoke or arrived, and during a guide
+    conversation: false         # hand greeting/question/request/unknown_place/unclear to the LLM; launch arg, demo /llm
+conversation:                   # LLM backend (rcpt_conversation, docs/conversation_backend.md); used only when the above is on
+  ros__parameters:
+    model: gpt-6-luna
+    api_key_env: CONVERSATION_API_KEY     # the key comes from this variable, else from api_key_file; never from here
+    api_key_file: ~/.openai
+    reasoning_effort: none      # gpt-6-luna accepts tools in chat completions only with 'none'; '' = not sent
+    max_tokens: 300
+    robot_gender: female        # female | male | '': how the LLM refers to itself in Spanish (the voices are female)
+    stream: true                # speak each sentence as soon as it is generated (Say.append queues the rest)
+    timeout_s: 15.0             # any failure: the FSM's fixed phrase
+    max_turns: 8
+    idle_timeout_s: 20.0        # the conversation ends after this long without the visitor speaking
+    resume_s: 30.0              # a hand-over this soon after a tool call ("take me there") continues that conversation
+knowledge:                      # knowledge/ask, the conversation's search_knowledge tool
+  ros__parameters:
+    backend: invent             # none (nothing found) | invent: a cloud LLM writes plausible made-up passages, which the
+                                # conversation LLM takes as real. DEMO ONLY: never with real visitors or in the study.
+    model: gpt-6-luna
+    api_key_env: CONVERSATION_API_KEY
+    api_key_file: ~/.openai
+    timeout_s: 10.0
+tts:
+  ros__parameters:
+    backend: log                # log | tts_server (Piper or aHoTTS voices via `make tts`, separate GPL process; launch arg tts_backend)
+    url: http://127.0.0.1:8083  # tts_server (launch arg tts_url)
+    languages: [eu, es]         # spoken; others (English) only logged
+    output: local               # local (this machine, sounddevice) | g1 (the robot's speaker over DDS, from the laptop; launch arg tts_output)
+    device: pulse               # local: sounddevice output; '' = ALSA default
+    g1_iface: ''                # g1: the robot-network NIC; '' = $ROBOT_IFACE (eth0 on the Orin), enp2s0 for lo/unset
+mock_robot:
+  ros__parameters:
+    walk_speed_mps: 1.0         # walks the grid route from where it is (the example floor's library: 18 m)
+nav2_escort:                    # robot:=nav2; goals are the places' `pose` entries in the map file
+  ros__parameters:
+    map_frame: map
+    nav2_wait_s: 5.0
+people_tracker:                 # robot:=nav2; people from /scan, and when the escort waits for them (yield_rule.py)
+  ros__parameters:
+    enabled: true                # false: track and show (people/markers), never make the escort wait
+    clear_m: 1.0                 # wait when a moving person ahead would come closer than this within horizon_s
+    horizon_s: 3.0
+    resume_s: 1.0
+    max_wait_s: 15.0
+telemetry:
+  ros__parameters:
+    out_dir: telemetry_out
+resource_monitor:
+  ros__parameters:
+    period_s: 5.0                # one `resources` event per period (per-process RAM, swap, CPU)
+    top: 8                       # the watched servers plus this many of the largest other processes

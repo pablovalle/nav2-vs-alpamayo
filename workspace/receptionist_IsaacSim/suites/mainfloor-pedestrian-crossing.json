@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "id": "lounge-to-toilets-pedestrian",
+      "map": "g1_mainfloor_realistic",
+      "start": {"place": "lounge"},
+      "instruction": "Robot llévame al baño",
+      "pedestrians": [
+        {
+          "id": "secretariat-visitor",
+          "trigger": {"x_m": 10.79582, "y_m": -2.78850, "radius_m": 2.05},
+          "waypoints": [
+            {"time_s": 0, "x_m": 10.51740, "y_m": -3.88882},
+            {"time_s": 1.7, "x_m": 10.79582, "y_m": -2.78850},
+            {"time_s": 4.0, "x_m": 10.79582, "y_m": -2.78850},
+            {"time_s": 5.65, "x_m": 11.05462, "y_m": -1.76573}
+          ]
+        }
+      ],
+      "oracle": {
+        "goal": {"place": "toilets"},
+        "xy_tolerance_m": 0.6,
+        "min_arrival_s": 0,
+        "max_arrival_s": 100,
+        "estimated_route_m": 31
+      }
+    }
+  ]
+}

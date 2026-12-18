@@ -1,0 +1,12 @@
+safety:
+  ros__parameters:
+    escort_places: [library]
+dialogue:
+  ros__parameters:
+    origin: entrance
+knowledge:
+  ros__parameters:
+    backend: none
+mujoco_sim:
+  ros__parameters:
+    obstacle_xy: [4.8, 2.5]

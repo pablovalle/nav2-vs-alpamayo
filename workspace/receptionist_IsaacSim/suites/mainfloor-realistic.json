@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "id": "realistic-start-to-vending",
+      "map": "g1_mainfloor_realistic",
+      "start": {"place": "start"},
+      "instruction": "Please take me to the vending machines.",
+      "oracle": {
+        "goal": {"place": "vending_machines"},
+        "xy_tolerance_m": 0.60,
+        "min_arrival_s": 0,
+        "max_arrival_s": 45
+      }
+    },
+    {
+      "id": "realistic-secretariat-to-entrance",
+      "map": "g1_mainfloor_realistic",
+      "start": {"place": "secretariat"},
+      "instruction": "Could you walk me to the main entrance?",
+      "oracle": {
+        "goal": {"place": "entrance"},
+        "xy_tolerance_m": 0.60,
+        "min_arrival_s": 0,
+        "max_arrival_s": 65
+      }
+    }
+  ]
+}

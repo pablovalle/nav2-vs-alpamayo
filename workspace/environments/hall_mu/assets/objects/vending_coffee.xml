@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <body name="vending_coffee">
+    <geom pos="0 0 0.99" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_74c1d8bd4554" name="vending_coffee_vis_00" />
+    <geom type="box" pos="0 0 0.99" size="0.435 0.365 0.985" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="vending_coffee_col_01" />
+    <geom type="mesh" mesh="hm_panel_6c86e7bec8e744" material="hm_coffee_face" group="1" contype="0" conaffinity="0" name="vending_coffee_vis_02" />
+    <geom pos="0.449 -0.37 1" euler="0 0 0" material="hm_metal" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_6b5b366f3529" name="vending_coffee_vis_03" />
+    <geom pos="0.449 0.37 1" euler="0 0 0" material="hm_metal" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_6b5b366f3529" name="vending_coffee_vis_04" />
+  </body>
+</mujocoinclude>

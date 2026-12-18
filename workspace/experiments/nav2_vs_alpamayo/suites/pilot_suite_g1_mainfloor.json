@@ -1,0 +1,499 @@
+{
+  "cases": [
+    {
+      "id": "g1-S0-lounge-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [],
+      "oracle": {
+        "estimated_route_m": 33.432,
+        "goal": {
+          "place": "storage_room"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "lounge"
+      }
+    },
+    {
+      "id": "g1-S1-lounge-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "lounge_sofa",
+          "depth_m": 0.821,
+          "height_m": 0.827,
+          "id": "s1-lounge_sofa-01",
+          "type": "chair",
+          "width_m": 1.772,
+          "x_m": 41.305,
+          "y_m": -10.644,
+          "yaw_deg": -49.95
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 35.843,
+        "goal": {
+          "place": "storage_room"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "lounge"
+      }
+    },
+    {
+      "id": "g1-S2-lounge-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s2-chicane-01",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 36.557,
+          "y_m": -9.243,
+          "yaw_deg": -29.48
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s2-chicane-02",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 46.278,
+          "y_m": -11.175,
+          "yaw_deg": 0.52
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 36.09,
+        "goal": {
+          "place": "storage_room"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "lounge"
+      }
+    },
+    {
+      "id": "g1-S3-lounge-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s3-lounge_table-01",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 41.418,
+          "y_m": -10.209,
+          "yaw_deg": -23.94
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 33.48,
+        "goal": {
+          "place": "storage_room"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "lounge"
+      }
+    },
+    {
+      "id": "g1-S4-lounge-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "cafe_table",
+          "depth_m": 0.77,
+          "height_m": 1.065,
+          "id": "s4-block-01",
+          "type": "table",
+          "width_m": 0.834,
+          "x_m": 41.422,
+          "y_m": -10.191,
+          "yaw_deg": 75.52
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s4-block-02",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 41.778,
+          "y_m": -9.292,
+          "yaw_deg": 60.52
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 33.484,
+        "goal": {
+          "place": "storage_room"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "lounge"
+      }
+    },
+    {
+      "id": "g1-S0-vending_machines-to-entrance",
+      "instruction": "Take me to the entrance.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [],
+      "oracle": {
+        "estimated_route_m": 48.372,
+        "goal": {
+          "place": "entrance"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "g1-S1-vending_machines-to-entrance",
+      "instruction": "Take me to the entrance.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "lounge_sofa",
+          "depth_m": 0.821,
+          "height_m": 0.827,
+          "id": "s1-lounge_sofa-01",
+          "type": "chair",
+          "width_m": 1.772,
+          "x_m": 30.229,
+          "y_m": -7.808,
+          "yaw_deg": -146.17
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 49.44,
+        "goal": {
+          "place": "entrance"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "g1-S2-vending_machines-to-entrance",
+      "instruction": "Take me to the entrance.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s2-chicane-01",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 26.232,
+          "y_m": -5.912,
+          "yaw_deg": 150.96
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s2-chicane-02",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 11.954,
+          "y_m": -3.207,
+          "yaw_deg": -179.04
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 48.583,
+        "goal": {
+          "place": "entrance"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "g1-S3-vending_machines-to-entrance",
+      "instruction": "Take me to the entrance.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s3-lounge_table-01",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 19.02,
+          "y_m": -4.541,
+          "yaw_deg": 153.71
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 48.531,
+        "goal": {
+          "place": "entrance"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "g1-S4-vending_machines-to-entrance",
+      "instruction": "Take me to the entrance.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "cafe_table",
+          "depth_m": 0.77,
+          "height_m": 1.065,
+          "id": "s4-block-01",
+          "type": "table",
+          "width_m": 0.834,
+          "x_m": 30.233,
+          "y_m": -7.79,
+          "yaw_deg": -104.04
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s4-block-02",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 30.349,
+          "y_m": -6.83,
+          "yaw_deg": 90.96
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 49.44,
+        "goal": {
+          "place": "entrance"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "g1-S0-vending_machines-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [],
+      "oracle": {
+        "estimated_route_m": 16.814,
+        "goal": {
+          "place": "storage_room"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "g1-S1-vending_machines-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "lounge_sofa",
+          "depth_m": 0.821,
+          "height_m": 0.827,
+          "id": "s1-lounge_sofa-01",
+          "type": "chair",
+          "width_m": 1.772,
+          "x_m": 50.16,
+          "y_m": -12.517,
+          "yaw_deg": -61.27
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 17.423,
+        "goal": {
+          "place": "storage_room"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "g1-S2-vending_machines-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s2-chicane-01",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 46.973,
+          "y_m": -11.617,
+          "yaw_deg": -31.09
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s2-chicane-02",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 52.009,
+          "y_m": -12.486,
+          "yaw_deg": -1.09
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 17.073,
+        "goal": {
+          "place": "storage_room"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "g1-S3-vending_machines-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "lounge_table",
+          "depth_m": 0.542,
+          "height_m": 0.426,
+          "id": "s3-lounge_table-01",
+          "type": "table",
+          "width_m": 1.02,
+          "x_m": 49.491,
+          "y_m": -12.052,
+          "yaw_deg": -36.08
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 16.972,
+        "goal": {
+          "place": "storage_room"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    },
+    {
+      "id": "g1-S4-vending_machines-to-storage_room",
+      "instruction": "Take me to the storage room.",
+      "map": "g1_mainfloor_realistic",
+      "objects": [
+        {
+          "asset": "cafe_table",
+          "depth_m": 0.77,
+          "height_m": 1.065,
+          "id": "s4-block-01",
+          "type": "table",
+          "width_m": 0.834,
+          "x_m": 45.495,
+          "y_m": -11.349,
+          "yaw_deg": 73.91
+        },
+        {
+          "asset": "cafe_stool",
+          "depth_m": 0.453,
+          "height_m": 0.759,
+          "id": "s4-block-02",
+          "type": "chair",
+          "width_m": 0.453,
+          "x_m": 45.876,
+          "y_m": -10.46,
+          "yaw_deg": 58.91
+        }
+      ],
+      "oracle": {
+        "estimated_route_m": 17.289,
+        "goal": {
+          "place": "storage_room"
+        },
+        "max_arrival_s": 300.0,
+        "max_contact_steps": 0,
+        "min_arrival_s": 0,
+        "xy_tolerance_m": 0.6
+      },
+      "start": {
+        "place": "vending_machines"
+      }
+    }
+  ]
+}

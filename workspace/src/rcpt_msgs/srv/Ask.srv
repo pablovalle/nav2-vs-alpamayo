@@ -1,0 +1,6 @@
+string question
+string language
+---
+bool success
+string answer
+string error

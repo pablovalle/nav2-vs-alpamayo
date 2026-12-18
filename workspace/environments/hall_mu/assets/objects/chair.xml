@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <body name="chair">
+    <geom type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" name="chair_vis_00" />
+    <geom type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="chair_col_01" />
+    <geom type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="chair_col_02" />
+    <geom type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="chair_col_03" />
+    <geom type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="chair_col_04" />
+    <geom type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="chair_col_05" />
+    <geom type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="chair_col_06" />
+    <geom type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" name="chair_vis_07" />
+    <geom type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" name="chair_vis_08" />
+  </body>
+</mujocoinclude>

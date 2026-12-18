@@ -1,0 +1,7 @@
+# Site parameters for maps/example_floor.yaml (pipeline.launch.py site_params).
+safety:
+  ros__parameters:
+    escort_places: ["2.14", "2.15", "library"]   # escorting only along the supervised route; others get directions
+dialogue:
+  ros__parameters:
+    origin: entrance                  # where spoken directions start when the robot reports no cell (Nav2, for now)

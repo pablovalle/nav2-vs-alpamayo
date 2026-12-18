@@ -1,0 +1,48 @@
+# Odometry + scan from FAST-LIO for Nav2 (lio.launch.py). Frames: odom -> camera_init -> body (FAST-LIO),
+# odom -> base_footprint (lio_odom, 2D).
+lio_odom:
+  ros__parameters:
+    # Pose of FAST-LIO's IMU (the MID-360's built-in IMU) in base_footprint: [x, y, z, roll, pitch, yaw], m and rad.
+    # g1_control's working Nav2 setup used base_link -> livox_frame = (0, 0, 0.65), no rotation, but also negated y in
+    # the cloud ("Y points right"), which no rotation explains (an upside-down mount, roll = pi, flips y AND z).
+    # Measured 2026-10-28 on the G1 standing (eval/g1/calibrate_mount.py on standing_142834, docs/g1_robot_day_2026-10-28.md):
+    # the MID-360 is mounted UPSIDE DOWN (roll -179.1 deg; g1_control's "y negated"), pitch 5.45 deg from IMU gravity
+    # (3.4 deg from the floor plane), 1.30 m above the floor. x/y offset and yaw not measured (yaw: loop_drift.py).
+    # 2026-11-12 (standing_110535, eval/g1/calibrate_mount.py, gravity tilt; height lowered 5 cm to put the cloud's floor peak at
+    # z = 0, checked offline): pitch 8.31 deg, not 5.45 as on 2026-10-28 (the robot stood leaning ~3 deg more). With the old
+    # values the floor sank/rose with range (peak z -0.03 at 1-2 m, -0.17 at 4-6 m) and the far floor leaked into /scan as
+    # a wall (2574 of 2976 far points in the 0.15-1.4 m band; 328 now). Posture dependent: re-run it if the robot stands differently.
+    # 2026-11-16 (4 runs' still windows, eval/g1/calibrate_mount.py): levelled on the FLOOR plane in the cloud, not IMU gravity, since
+    # base_footprint is the floor and gravity reads ~2 deg more pitch (IMU-LiDAR misalignment or the robot leaning). Per stand-up the
+    # floor tilt varied: roll 179.1-180.9, pitch 6.0-8.0 deg, height 1.292-1.300 m; these are the mid-range values. Floor in base vs
+    # the old values (1.245, 179.78, 8.31; replayed on the same windows): at the robot -0.05 -> 0.00 m, 5 m ahead -0.08..-0.25 ->
+    # -0.11..+0.05 m. The rest is posture, so auto_level re-measures height, roll and pitch on the floor at start-up; these values
+    # are its starting point and the fallback (no floor found, or > auto_level_max_dev_deg / 0.15 m away).
+    # 2026-11-19: pitch 7.0 -> 2.8 deg. Every floor level on 2026-11-18/19 (5, runs 102107 and 103629 + a /level) found pitch
+    # 2.3-3.5 deg (roll 178.7-180.6, height 1.295-1.320 m), as the floor plane on 2026-10-28 (3.4); 4 of them were 4.0-4.8 deg from
+    # the old 7.0 and rejected by the 4 deg gate, so lio_odom ran ~4 deg off. The robot's stance varies by day, hence the 6 deg gate.
+    imu_in_base: [0.0, 0.0, 1.297, 3.1416, 0.0489, 0.0]
+    # Re-measures height, roll and pitch on the floor in the first 10 raw scans (~1 s; the robot on a clear floor): cloud_topic is
+    # set by lio.launch.py (RKO-LIO's relay output only), cloud_in_imu = the LiDAR origin in the IMU frame (FAST-LIO's mid360.yaml).
+    auto_level: true
+    auto_level_max_dev_deg: 6.0   # a floor further from imu_in_base than this is rejected (keep imu_in_base); 4.0 until 2026-11-19
+    auto_level_max_dz_m: 0.15
+    cloud_in_imu: [-0.011, -0.02329, 0.04412]
+    odom_frame: odom
+    base_frame: base_footprint
+    velocity_smoothing: 0.5
+    reset_log: /tmp/lio_resets.log   # one line per LIO restart: time, last pose, gap since the previous message
+cloud_to_scan:
+  ros__parameters:
+    target_frame: base_footprint   # scan plane = floor plane, points projected onto it
+    transform_tolerance: 0.05
+    min_height: 0.25               # 0.15 until 2026-11-12, when the LIO's z drift (+0.18 m) lifted the floor into the scan: stopgap margin
+    #                                kept on top of lio_odom's level_z (the real fix); back to 0.15-0.2 once the floor stays clean on the robot
+    max_height: 1.4                # a bit above the G1's head
+    angle_min: -3.14159
+    angle_max: 3.14159
+    angle_increment: 0.0087        # 0.5 deg
+    scan_time: 0.1
+    range_min: 0.4                 # drops returns from the robot's own body
+    range_max: 20.0
+    use_inf: true

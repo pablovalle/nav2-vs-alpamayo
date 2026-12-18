@@ -2,21 +2,19 @@
 
 Este apéndice conserva la guía de despliegue original. Las referencias a
 `deploy/nav2_vs_alpamayo` corresponden al directorio `docker/` de este paquete, y
-`experiments/nav2_vs_alpamayo` corresponde al checkout upstream que puebla el build de Docker
-o a `scripts/` + `suites/` en este paquete. Para la guía operativa actual en inglés, véase
-[`README.md`](README.md).
+`experiments/nav2_vs_alpamayo` corresponde al árbol `workspace/experiments/nav2_vs_alpamayo`
+incluido en el paquete (o a `scripts/` + `suites/`). Para la guía operativa actual en inglés,
+véase [`README.md`](README.md).
 
 ## Un Dockerfile y un volumen de trabajo
 
-El build descarga el commit fijado de `isibek04/receptionist` dentro de la imagen. Como ese
-repositorio upstream es privado actualmente, es obligatorio exportar un `GITHUB_TOKEN` con
-permiso de lectura antes del build (deja de ser necesario si el repo se hace público); el
-`SOURCE_STAGE=local_checkout` solo aplica si partes de un checkout upstream completo. El código y
-las dependencias se quedan en la imagen.
+El build es 100% autocontenido: copia el árbol local `workspace/` incluido en el repositorio
+(`src/`, `receptionist_mujoco/`, `receptionist_IsaacSim/`, `environments/`, `experiments/`,
+`deploy/`, más `scripts/`, `suites/` y los archivos de `docker/`). No hace falta ningún token de
+GitHub ni repositorio privado. El código y las dependencias se quedan en la imagen.
 
 ```bash
-export GITHUB_TOKEN=ghp_...
-docker build --secret id=github_token,env=GITHUB_TOKEN \
+docker build \
   --build-arg HOST_UID=$(id -u) --build-arg HOST_GID=$(id -g) \
   -t receptionist-study -f docker/Dockerfile .
 docker run --init -it --gpus all --shm-size=4g --name receptionist-study \
@@ -24,18 +22,18 @@ docker run --init -it --gpus all --shm-size=4g --name receptionist-study \
   -v TU_VOLUMEN:/workspace receptionist-study bash
 ```
 
-Para actualizar la copia de la rama en un build posterior, cambia `--build-arg RECEPTIONIST_COMMIT=<sha>`
-o fuerza la capa con `--build-arg SOURCE_REFRESH=<nuevo-valor>`. Usa `ISAAC_EULA_ACCEPTED=YES`
-si aceptaste la licencia de NVIDIA.
+Para actualizar el código en un build posterior, basta con editar los archivos en `workspace/`
+y reconstruir la imagen. Usa `ISAAC_EULA_ACCEPTED=YES` si aceptaste la licencia de NVIDIA.
 [Licencia de NVIDIA](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement/)
 
 Sustituye `TU_VOLUMEN` por el volumen que ya usas o por la ruta absoluta de un montaje existente
 con permiso de escritura. Si necesitas ajustar el propietario que usa la imagen, pasa
-`--build-arg HOST_UID=...` y `--build-arg HOST_GID=...` al build. Dentro de Bash, exporta
-`HF_TOKEN` (token de lectura con acceso a `nvidia/Alpamayo2-Edge-Robotics`) y ejecuta:
+`--build-arg HOST_UID=...` y `--build-arg HOST_GID=...` al build. Dentro de Bash, opcionalmente
+exporta `HF_TOKEN` (token de lectura para `nvidia/Alpamayo2-Edge-Robotics`; el modelo es público,
+así que no es obligatorio, pero evita límites de tasa de Hugging Face) y ejecuta:
 
 ```bash
-read -rsp 'Token de Hugging Face: ' HF_TOKEN; printf '\n'
+read -rsp 'Token de Hugging Face (opcional): ' HF_TOKEN; printf '\n'
 export HF_TOKEN
 receptionist check-isaac
 receptionist pilot

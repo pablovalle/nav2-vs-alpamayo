@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <body name="vending_snack">
+    <geom pos="0 0 0.99" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_c25d3abaf097" name="vending_snack_vis_00" />
+    <geom type="box" pos="0 0 0.99" size="0.465 0.475 0.985" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="vending_snack_col_01" />
+    <geom type="mesh" mesh="hm_panel_3f44238eaeb32f" material="hm_snack_stock" group="1" contype="0" conaffinity="0" name="vending_snack_vis_02" />
+    <geom type="mesh" mesh="hm_panel_f462faeddd7b77" material="hm_snack_controls" group="1" contype="0" conaffinity="0" name="vending_snack_vis_03" />
+    <geom pos="0.499 -0.11 0.28" euler="0 0 0" material="hm_black" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_c219f07e13c8" name="vending_snack_vis_04" />
+    <geom pos="0.479 -0.48 1" euler="0 0 0" material="hm_metal" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_6b5b366f3529" name="vending_snack_vis_05" />
+    <geom pos="0.479 0.48 1" euler="0 0 0" material="hm_metal" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_6b5b366f3529" name="vending_snack_vis_06" />
+  </body>
+</mujocoinclude>

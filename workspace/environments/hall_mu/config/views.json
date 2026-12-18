@@ -1,0 +1,272 @@
+[
+  {
+    "name": "hall_overview",
+    "eye": [
+      26,
+      -9,
+      18
+    ],
+    "target": [
+      8,
+      7,
+      1.6
+    ],
+    "fovy": 52,
+    "calibrated": false
+  },
+  {
+    "name": "hall_front",
+    "eye": [
+      18,
+      10,
+      1.6
+    ],
+    "target": [
+      17,
+      -1,
+      2.2
+    ],
+    "fovy": 70,
+    "calibrated": false
+  },
+  {
+    "name": "hall_lounge",
+    "eye": [
+      13.5,
+      12,
+      1.6
+    ],
+    "target": [
+      5.8,
+      13.5,
+      1.2
+    ],
+    "fovy": 68,
+    "calibrated": false
+  },
+  {
+    "name": "hall_bleachers",
+    "eye": [
+      16,
+      7,
+      1.6
+    ],
+    "target": [
+      8,
+      5.5,
+      1.5
+    ],
+    "fovy": 70,
+    "calibrated": false
+  },
+  {
+    "name": "hall_reception",
+    "eye": [
+      17,
+      7.5,
+      1.6
+    ],
+    "target": [
+      21.8,
+      3.6,
+      1.5
+    ],
+    "fovy": 62,
+    "calibrated": false
+  },
+  {
+    "name": "hall_cafe",
+    "eye": [
+      -1.5,
+      8,
+      1.6
+    ],
+    "target": [
+      3.65,
+      7.7,
+      1.5
+    ],
+    "fovy": 68,
+    "calibrated": false
+  },
+  {
+    "name": "hall_glazing",
+    "eye": [
+      8.0,
+      10.6,
+      1.6
+    ],
+    "target": [
+      11,
+      15.4,
+      2.5
+    ],
+    "fovy": 70,
+    "calibrated": false
+  },
+  {
+    "name": "hall_ceiling",
+    "eye": [
+      9,
+      9,
+      1.6
+    ],
+    "target": [
+      6,
+      6,
+      5
+    ],
+    "fovy": 90,
+    "calibrated": false
+  },
+  {
+    "name": "hall_noticeboard",
+    "eye": [
+      18.75,
+      14.55,
+      1.62
+    ],
+    "target": [
+      21.5,
+      13.3,
+      1.35
+    ],
+    "fovy": 58,
+    "calibrated": false
+  },
+  {
+    "name": "hall_pasillo_1_parking",
+    "eye": [
+      17.6,
+      14.65,
+      1.65
+    ],
+    "target": [
+      -4.06,
+      12.45,
+      1.5
+    ],
+    "fovy": 52,
+    "calibrated": false
+  },
+  {
+    "name": "hall_pasillo_2_recepcion",
+    "eye": [
+      20.45,
+      1.72,
+      1.65
+    ],
+    "target": [
+      7.6,
+      1.25,
+      1.0
+    ],
+    "fovy": 57,
+    "calibrated": false
+  },
+  {
+    "name": "hall_pasillo_2_entrada",
+    "eye": [
+      18.3,
+      -0.75,
+      1.65
+    ],
+    "target": [
+      8.6,
+      1.5,
+      1.0
+    ],
+    "fovy": 59,
+    "calibrated": false
+  },
+  {
+    "name": "hall_cafe_approach",
+    "eye": [
+      1.35,
+      11.6,
+      1.6
+    ],
+    "target": [
+      3.75,
+      8.8,
+      1.28
+    ],
+    "fovy": 58,
+    "calibrated": false
+  },
+  {
+    "name": "hall_sofas_pasillo_1",
+    "eye": [
+      10.9,
+      10.95,
+      2.45
+    ],
+    "target": [
+      7.4,
+      13.45,
+      0.55
+    ],
+    "fovy": 52,
+    "calibrated": false
+  },
+  {
+    "name": "hall_sofas_pasillo_2",
+    "eye": [
+      4.5,
+      3.14,
+      1.51
+    ],
+    "target": [
+      9.01,
+      1.07,
+      0.88
+    ],
+    "fovy": 51,
+    "calibrated": false
+  },
+  {
+    "name": "hall_reception_seats",
+    "eye": [
+      19.25,
+      6.85,
+      1.6
+    ],
+    "target": [
+      22.7,
+      8.55,
+      0.85
+    ],
+    "fovy": 52,
+    "calibrated": false
+  },
+  {
+    "name": "hall_parking_extinguisher",
+    "eye": [
+      18.75,
+      12.35,
+      1.65
+    ],
+    "target": [
+      20.9,
+      15.26,
+      1.0
+    ],
+    "fovy": 55,
+    "calibrated": false
+  },
+  {
+    "name": "hall_stair_landing",
+    "eye": [
+      15.5,
+      6.7,
+      1.6
+    ],
+    "target": [
+      11.4,
+      6.7,
+      0.65
+    ],
+    "fovy": 58,
+    "calibrated": false
+  }
+]

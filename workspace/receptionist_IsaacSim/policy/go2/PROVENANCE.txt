@@ -1,0 +1,5 @@
+Walk checkpoint from https://github.com/saifahmadgit/go2-sim2real-deploy
+Commit 92b847b2f4e5b5974846d99f3ce2a494c242c121
+Original path: example/go2/low_level/final/walk.pt
+SHA-256: 65367faebe875faddd8513e12fc3211b9185857e59b3e5cabbef454d46976dfc
+See LICENSE in this directory. Adapted simulation code is experimental.

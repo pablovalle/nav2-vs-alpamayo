@@ -1,0 +1,29 @@
+# Example floor plan (placeholder until the real building map exists).
+# 4-connected grid; '#' = wall, '.' = free. Origin is the top-left cell, x grows right, y grows down.
+# The grid is the topological map for spoken directions (routing). `pose` is the metric goal for Nav2 escorting:
+# metres in the `map` frame, yaw in degrees (0 = +x, counter-clockwise). On the robot, read poses off the SLAM map in
+# RViz. Here they are the cell centres of a map whose origin is the grid's bottom-left corner, which is how the
+# simulator world is built from this grid (rcpt_bringup/floor_sim.py).
+# `aliases` are what people may call a place (recognition); `names` are what the robot says: English as said, Spanish
+# without its article (given as `es_art`: el/la/los/las), Basque as the bare noun (liburutegi, not liburutegia); the
+# code adds articles and "to" forms (rcpt_dialogue/strings.py). Numbers spelled out, as they are read. Basque unreviewed.
+resolution_m: 2.0
+start: entrance
+places:
+  entrance:    {x: 1,  y: 4, pose: {x: 3.0,  y: 3.0, yaw: 0},   aliases: [entrada, sarrera, "front door", "main entrance"],
+                names: {en: the entrance, es: entrada, es_art: la, eu: sarrera}}
+  secretariat: {x: 1,  y: 1, pose: {x: 3.0,  y: 9.0, yaw: 90},  aliases: [secretaría, idazkaritza, "front desk", office],
+                names: {en: the secretariat, es: secretaría, es_art: la, eu: idazkaritza}}
+  "2.14":      {x: 12, y: 2, pose: {x: 25.0, y: 7.0, yaw: 90},  aliases: ["214", "room 2.14", "aula 2.14", classroom],
+                names: {en: room two point fourteen, es: aula dos punto catorce, es_art: el, eu: bi puntu hamalau gela}}
+  "2.15":      {x: 4,  y: 3, pose: {x: 9.0,  y: 5.0, yaw: 90},  aliases: ["215", "room 2.15", "aula 2.15"],
+                names: {en: room two point fifteen, es: aula dos punto quince, es_art: el, eu: bi puntu hamabost gela}}
+  library:     {x: 9,  y: 3, pose: {x: 19.0, y: 5.0, yaw: 90},  aliases: [biblioteca, liburutegia],
+                names: {en: the library, es: biblioteca, es_art: la, eu: liburutegi}}
+grid: |
+  ##############
+  #............#
+  #.##.####.##.#
+  #.##.####.##.#
+  #............#
+  ##############

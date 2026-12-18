@@ -1,0 +1,965 @@
+[
+  {
+    "texture": "osb_photo",
+    "file": "assets/textures/osb_photo.png",
+    "size_wh": [
+      512,
+      640
+    ],
+    "source_quad_pixels": [
+      [
+        650,
+        620
+      ],
+      [
+        1040,
+        548
+      ],
+      [
+        1040,
+        974
+      ],
+      [
+        638,
+        1001
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface; approximate low-frequency illumination/color normalization",
+    "sha256": "b23386385804d3ec8f45c5195daf90c88a7c535cc5a46ae3283501dd3483cbc7",
+    "photometric_calibration": false,
+    "source_id": "M001",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "1513128becc92288849cab39fde9d592c45711aaf88b00d877a5d4a6a272f0bb",
+    "source_media_file": "mobile/photos/M001.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "table_oak",
+    "file": "assets/textures/table_oak.png",
+    "size_wh": [
+      768,
+      256
+    ],
+    "source_quad_pixels": [
+      [
+        786,
+        244
+      ],
+      [
+        1030,
+        264
+      ],
+      [
+        1040,
+        311
+      ],
+      [
+        778,
+        299
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface; approximate low-frequency illumination/color normalization",
+    "sha256": "ada3efca7f46ab0a7f33100fd3b098fc2d83cea78a5a5f84b48c1ae15008bc48",
+    "photometric_calibration": false,
+    "source_id": "M081",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "fcedfda06c4411eb730240e4629b340033b3a35a9b59535f1f28beabcf93b64f",
+    "source_media_file": "mobile/photos/M081.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "reception_sign",
+    "file": "assets/textures/reception_sign.png",
+    "size_wh": [
+      512,
+      220
+    ],
+    "source_quad_pixels": [
+      [
+        972,
+        544
+      ],
+      [
+        1150,
+        552
+      ],
+      [
+        1150,
+        628
+      ],
+      [
+        970,
+        620
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "7449f98fbc97efc7b3bbda956853c04fb6796a93963c758f523c6e7c8a4c5d40",
+    "photometric_calibration": false,
+    "source_id": "M005",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "b61607e558a3246b36606b4e49ee82cb615350a64c0969747037394da7d7f925",
+    "source_media_file": "mobile/photos/M005.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "news_screen",
+    "file": "assets/textures/news_screen.png",
+    "size_wh": [
+      1024,
+      576
+    ],
+    "source_quad_pixels": [
+      [
+        626,
+        590
+      ],
+      [
+        1219,
+        745
+      ],
+      [
+        1221,
+        1107
+      ],
+      [
+        549,
+        1065
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "fa4690c3db321dd0f51c0bc6c7ac4b9e48815a2404cf983a34106bb0f67fff2a",
+    "photometric_calibration": false,
+    "source_id": "M006",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "6f97d6497e0590e2c02d67ad53628f2a3944c0f53eca367863149203940a8e11",
+    "source_media_file": "mobile/photos/M006.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "campus_banner",
+    "file": "assets/textures/campus_banner.png",
+    "size_wh": [
+      512,
+      640
+    ],
+    "source_quad_pixels": [
+      [
+        731,
+        141
+      ],
+      [
+        876,
+        137
+      ],
+      [
+        875,
+        318
+      ],
+      [
+        727,
+        320
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "7a17b5b165466d371fd07bdc5cde118444a390a044cbe3af00e0fa9fddbc31e6",
+    "photometric_calibration": false,
+    "source_id": "G02_000001",
+    "source_kind": "go2_camera_crop",
+    "source_media_shared": false,
+    "source_sha256": "14b0fe0f7fbaffdba379e9c2f7a04cafb08d1364868573014eee91024d0b7904",
+    "source_media_file": "go2/photos/mapping02/000001.jpg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "floor_tiles",
+    "file": "assets/textures/floor_tiles.png",
+    "size_wh": [
+      1024,
+      1024
+    ],
+    "source_quad_pixels": null,
+    "method": "Photographic stone patch varied and laid out as 0.6 m tile grid; grout/tile scale visually estimated",
+    "sha256": "a9e1769b19eee6661228295b3ac9d6de955901c434d8ab156746e48cd25b09ee",
+    "photometric_calibration": false,
+    "source_id": "M007",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "c0a8177ce814a9b56921b94c91947be9cdcb43f030b48b6b8f4a0cd1919ae06f",
+    "source_media_file": "mobile/photos/M007.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "oak_planks",
+    "file": "assets/textures/oak_planks.png",
+    "size_wh": [
+      1024,
+      1024
+    ],
+    "source_quad_pixels": null,
+    "method": "Real oak grain arranged as individually varied horizontal boards; board lengths estimated",
+    "sha256": "7550da95ece6bee54258e0683b9fe41c78604b6d7ad09296d32a50fcf4357de9",
+    "photometric_calibration": false,
+    "source_id": "M045",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "9b7e185e22fe65f3db42c451d3fe826b9cf49c2877cb259464d62cf1d80ab634",
+    "source_media_file": "mobile/photos/M045.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "acoustic_oak",
+    "file": "assets/textures/acoustic_oak.png",
+    "size_wh": [
+      1024,
+      1024
+    ],
+    "source_quad_pixels": null,
+    "method": "Procedural perforated acoustic timber pattern matched to ceiling photograph; estimated pitch",
+    "sha256": "758ee19a3c46984db6ea7924f24ed508a1999de750889a0a9fa1ae509c1db57c",
+    "photometric_calibration": false,
+    "source_id": "M073",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "7467404bb9be549028b87254cb13f10bc930be243ffbbdb77490b26afba6267d",
+    "source_media_file": "mobile/photos/M073.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "plaster",
+    "file": "assets/textures/plaster.png",
+    "size_wh": [
+      512,
+      512
+    ],
+    "source_quad_pixels": null,
+    "method": "procedural approximation matched to reviewed photographs",
+    "sha256": "ac3c77b0993b122e0a9edb9d3259b145b97dedd74f5f54bb08e4a21003ceff76",
+    "photometric_calibration": false,
+    "source_id": null,
+    "source_kind": "procedural",
+    "source_media_shared": false
+  },
+  {
+    "texture": "concrete",
+    "file": "assets/textures/concrete.png",
+    "size_wh": [
+      512,
+      512
+    ],
+    "source_quad_pixels": null,
+    "method": "procedural approximation matched to reviewed photographs",
+    "sha256": "ea2becde63151100131948c42806b5eaba1aac1f4d2e50f5606bcf1290580e8d",
+    "photometric_calibration": false,
+    "source_id": null,
+    "source_kind": "procedural",
+    "source_media_shared": false
+  },
+  {
+    "texture": "carpet",
+    "file": "assets/textures/carpet.png",
+    "size_wh": [
+      512,
+      512
+    ],
+    "source_quad_pixels": null,
+    "method": "procedural approximation matched to reviewed photographs",
+    "sha256": "c2968d8a6a90c8b23cb0dc9c33a202c90e5ea2ecc18fc656ceb6615365fe1fb2",
+    "photometric_calibration": false,
+    "source_id": null,
+    "source_kind": "procedural",
+    "source_media_shared": false
+  },
+  {
+    "texture": "brushed_metal",
+    "file": "assets/textures/brushed_metal.png",
+    "size_wh": [
+      512,
+      512
+    ],
+    "source_quad_pixels": null,
+    "method": "procedural approximation matched to reviewed photographs",
+    "sha256": "4f29e674ee10ace2da652c6d3fc25445c347b6513631cd7d752337fe23a55023",
+    "photometric_calibration": false,
+    "source_id": null,
+    "source_kind": "procedural",
+    "source_media_shared": false
+  },
+  {
+    "texture": "cork",
+    "file": "assets/textures/cork.png",
+    "size_wh": [
+      512,
+      512
+    ],
+    "source_quad_pixels": null,
+    "method": "procedural approximation matched to reviewed photographs",
+    "sha256": "7f8eaded9cf3d78b3393e1429dc7fa840b3803fca02bf548e6275d74708119d8",
+    "photometric_calibration": false,
+    "source_id": null,
+    "source_kind": "procedural",
+    "source_media_shared": false
+  },
+  {
+    "texture": "courtyard",
+    "file": "assets/textures/courtyard.png",
+    "size_wh": [
+      512,
+      512
+    ],
+    "source_quad_pixels": null,
+    "method": "procedural approximation matched to reviewed photographs",
+    "sha256": "d3a1391f4fa80bc1eeaeaef90ed9004a77169e78cdca6431a08a607b32142662",
+    "photometric_calibration": false,
+    "source_id": null,
+    "source_kind": "procedural",
+    "source_media_shared": false
+  },
+  {
+    "texture": "exit",
+    "file": "assets/textures/exit.png",
+    "size_wh": [
+      768,
+      384
+    ],
+    "source_quad_pixels": null,
+    "method": "Procedural legible recreation of observed bilingual signage; exact glyph/panel size estimated",
+    "sha256": "089205d66135b884f844e6d558cdca339110f05eebd52adb4ffc38a6198eb32d",
+    "photometric_calibration": false,
+    "source_id": null,
+    "source_kind": "procedural",
+    "source_media_shared": false
+  },
+  {
+    "texture": "aed",
+    "file": "assets/textures/aed.png",
+    "size_wh": [
+      768,
+      384
+    ],
+    "source_quad_pixels": null,
+    "method": "Procedural legible recreation of observed bilingual signage; exact glyph/panel size estimated",
+    "sha256": "4d9c191a9c1197fc278e1ddf8232edb57511e2268b36efededd2de297f6983b5",
+    "photometric_calibration": false,
+    "source_id": null,
+    "source_kind": "procedural",
+    "source_media_shared": false
+  },
+  {
+    "texture": "ceiling_panel",
+    "file": "assets/textures/ceiling_panel.png",
+    "size_wh": [
+      768,
+      512
+    ],
+    "source_quad_pixels": [
+      [
+        200,
+        212
+      ],
+      [
+        520,
+        212
+      ],
+      [
+        520,
+        330
+      ],
+      [
+        200,
+        330
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface; approximate low-frequency illumination/color normalization",
+    "sha256": "6c59cad7e618c4c52beb4f2f876ab2c084e0b332e04b03188c68b800f427209d",
+    "photometric_calibration": false,
+    "source_id": "N002",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "63cb565387c7c89380013edbb4db1c3bfb7c327bcb968b3d5f5402b188cc8875",
+    "source_media_file": "mobile/photos/N002.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "wc_timber",
+    "file": "assets/textures/wc_timber.png",
+    "size_wh": [
+      512,
+      1536
+    ],
+    "source_quad_pixels": [
+      [
+        100,
+        300
+      ],
+      [
+        430,
+        300
+      ],
+      [
+        430,
+        1430
+      ],
+      [
+        100,
+        1430
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface; approximate low-frequency illumination/color normalization",
+    "sha256": "a528a4a792a532010823d34ec571286e84b06b0bd0cd0730b4f94d16a32a5923",
+    "photometric_calibration": false,
+    "source_id": "N038",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "96313eaf3f9e881863f01831d6909124fd4bcb2a097680d019fc914329f5bd6d",
+    "source_media_file": "mobile/photos/N038.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "wc_flag",
+    "file": "assets/textures/wc_flag.png",
+    "size_wh": [
+      512,
+      512
+    ],
+    "source_quad_pixels": [
+      [
+        947,
+        389
+      ],
+      [
+        1088,
+        358
+      ],
+      [
+        1085,
+        511
+      ],
+      [
+        945,
+        553
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "52a9abde0096ba91f81b83aaf23dd66116eec82dcc0a973817e6e56c77c900c7",
+    "photometric_calibration": false,
+    "source_id": "N038",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "96313eaf3f9e881863f01831d6909124fd4bcb2a097680d019fc914329f5bd6d",
+    "source_media_file": "mobile/photos/N038.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "fire_sign_strip",
+    "file": "assets/textures/fire_sign_strip.png",
+    "size_wh": [
+      960,
+      320
+    ],
+    "source_quad_pixels": [
+      [
+        330,
+        229
+      ],
+      [
+        682,
+        352
+      ],
+      [
+        682,
+        532
+      ],
+      [
+        327,
+        424
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "a6c456aa7a9a2171523eaec48add71138f89a844747bb8fb84ba2b3200c9baa3",
+    "photometric_calibration": false,
+    "source_id": "N007",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "e62bec22820a122f166ff8b67984d629d347494a38bd63135f427c04fde54392",
+    "source_media_file": "mobile/photos/N007.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "recess_display",
+    "file": "assets/textures/recess_display.png",
+    "size_wh": [
+      384,
+      640
+    ],
+    "source_quad_pixels": [
+      [
+        119,
+        1415
+      ],
+      [
+        207,
+        1430
+      ],
+      [
+        180,
+        1542
+      ],
+      [
+        95,
+        1532
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "fe84922568959e580da9f82e84a04ab015b77bbcf9ffc0b31678ae3fa843b2d0",
+    "photometric_calibration": false,
+    "source_id": "N005",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "b88d81a528f9c1d332a122b2e0d21fd195fda8fa3dd25c50382f93874ca91c29",
+    "source_media_file": "mobile/photos/N005.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "recess_directory",
+    "file": "assets/textures/recess_directory.png",
+    "size_wh": [
+      256,
+      1408
+    ],
+    "source_quad_pixels": [
+      [
+        215,
+        1507
+      ],
+      [
+        262,
+        1512
+      ],
+      [
+        231,
+        1745
+      ],
+      [
+        182,
+        1745
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "2776134dcf3dd3caf59257da70a1e3c6daa519e5c4842c3e4a559943b40e5ae6",
+    "photometric_calibration": false,
+    "source_id": "N005",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "b88d81a528f9c1d332a122b2e0d21fd195fda8fa3dd25c50382f93874ca91c29",
+    "source_media_file": "mobile/photos/N005.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "collection_label",
+    "file": "assets/textures/collection_label.png",
+    "size_wh": [
+      384,
+      1152
+    ],
+    "source_quad_pixels": [
+      [
+        974,
+        1246
+      ],
+      [
+        1082,
+        1228
+      ],
+      [
+        1067,
+        1634
+      ],
+      [
+        969,
+        1695
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "814921c58b198f97db74cbe84bb1c2368d9641747381b959d753687f7cfaadef",
+    "photometric_calibration": false,
+    "source_id": "N007",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "e62bec22820a122f166ff8b67984d629d347494a38bd63135f427c04fde54392",
+    "source_media_file": "mobile/photos/N007.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "cabinet_hose_icon",
+    "file": "assets/textures/cabinet_hose_icon.png",
+    "size_wh": [
+      192,
+      256
+    ],
+    "source_quad_pixels": [
+      [
+        721,
+        808
+      ],
+      [
+        757,
+        814
+      ],
+      [
+        757,
+        875
+      ],
+      [
+        720,
+        869
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "80f44e57741672254a8fb8dbe789012d1b71b4576016a349bf66fcc0e0f4e3eb",
+    "photometric_calibration": false,
+    "source_id": "N007",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "e62bec22820a122f166ff8b67984d629d347494a38bd63135f427c04fde54392",
+    "source_media_file": "mobile/photos/N007.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "cabinet_extinguisher_icon",
+    "file": "assets/textures/cabinet_extinguisher_icon.png",
+    "size_wh": [
+      192,
+      256
+    ],
+    "source_quad_pixels": [
+      [
+        541,
+        1313
+      ],
+      [
+        589,
+        1301
+      ],
+      [
+        590,
+        1385
+      ],
+      [
+        539,
+        1403
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "b04dd800817681ac0b1d0b9abc3270a41548094f0a63256f7abec5f4c22c1e39",
+    "photometric_calibration": false,
+    "source_id": "N007",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "e62bec22820a122f166ff8b67984d629d347494a38bd63135f427c04fde54392",
+    "source_media_file": "mobile/photos/N007.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "vending_coffee",
+    "file": "assets/textures/vending_coffee.png",
+    "size_wh": [
+      512,
+      1536
+    ],
+    "source_quad_pixels": [
+      [
+        315,
+        239
+      ],
+      [
+        735,
+        214
+      ],
+      [
+        832,
+        1420
+      ],
+      [
+        443,
+        1428
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "f14a70a0f603d933cb0b762ebee5fe0de8d73bbd668bfae9ec21a51c829e38db",
+    "photometric_calibration": false,
+    "source_id": "N021",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "0da8411292e622c033dd8a385e81234a05592fd0e01a9cccb449b685f4b2eb5f",
+    "source_media_file": "mobile/photos/N021.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "snack_controls",
+    "file": "assets/textures/snack_controls.png",
+    "size_wh": [
+      192,
+      1344
+    ],
+    "source_quad_pixels": [
+      [
+        1553,
+        215
+      ],
+      [
+        1690,
+        196
+      ],
+      [
+        1650,
+        1383
+      ],
+      [
+        1548,
+        1372
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "e494373f8ffbec8f8ab063ef7c2d6e0452c078480084ca8c051a084deb979f13",
+    "photometric_calibration": false,
+    "source_id": "N021",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "0da8411292e622c033dd8a385e81234a05592fd0e01a9cccb449b685f4b2eb5f",
+    "source_media_file": "mobile/photos/N021.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "pastry_display",
+    "file": "assets/textures/pastry_display.png",
+    "size_wh": [
+      768,
+      768
+    ],
+    "source_quad_pixels": [
+      [
+        530,
+        763
+      ],
+      [
+        884,
+        756
+      ],
+      [
+        894,
+        1138
+      ],
+      [
+        513,
+        1140
+      ]
+    ],
+    "method": "Photographic homography; manually selected unoccupied surface",
+    "sha256": "3fff711ab325726530cfc98ba567fec41920cb63824c9c1a0616daa36b1d5ed0",
+    "photometric_calibration": false,
+    "source_id": "N020",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "b39a0af0ab412f280b51f0253a0d4420990671987a1c9a1c50dff0940fff9b31",
+    "source_media_file": "mobile/photos/N020.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "leather_burgundy",
+    "file": "assets/textures/leather_burgundy.png",
+    "size_wh": [
+      1024,
+      1024
+    ],
+    "source_quad_pixels": null,
+    "method": "Procedural fine leather grain and reference-matched color; no photographed seams, shadows or transient reflections tiled",
+    "sha256": "d4882196276fc64694c9bb4badf464a42c71884d9eb31a0fce2dd18f26e9fd1d",
+    "photometric_calibration": false,
+    "source_id": "N040",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "b3f5222f0a076bffc6123292fa5c07e6792dd1debb7cc8348afe0c35125ee239",
+    "source_media_file": "mobile/photos/N040.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "seat_leather_photo",
+    "file": "assets/textures/seat_leather_photo.png",
+    "size_wh": [
+      1024,
+      1024
+    ],
+    "source_quad_pixels": null,
+    "method": "Procedural fine leather grain and reference-matched color; no photographed seams, shadows or transient reflections tiled",
+    "sha256": "2b6dc4ef42dd98bf3ccd65c397b597a2b3636198bd17b9f2e9da7495d8ceb45d",
+    "photometric_calibration": false,
+    "source_id": "N040",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "b3f5222f0a076bffc6123292fa5c07e6792dd1debb7cc8348afe0c35125ee239",
+    "source_media_file": "mobile/photos/N040.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "snack_stock",
+    "file": "assets/textures/snack_stock.png",
+    "size_wh": [
+      640,
+      1024
+    ],
+    "source_quad_pixels": [
+      [
+        1090,
+        280,
+        1190,
+        375
+      ],
+      [
+        1400,
+        300,
+        1495,
+        386
+      ],
+      [
+        1090,
+        535,
+        1190,
+        625
+      ],
+      [
+        1400,
+        560,
+        1495,
+        650
+      ],
+      [
+        1090,
+        795,
+        1185,
+        872
+      ],
+      [
+        1375,
+        805,
+        1470,
+        880
+      ],
+      [
+        1090,
+        895,
+        1180,
+        998
+      ],
+      [
+        1375,
+        900,
+        1470,
+        998
+      ]
+    ],
+    "method": "People/reflections excluded using selected isolated product patches; approximate repeated stock arrangement and shelf rails",
+    "sha256": "6866b043a1b7e52540755a3648d56eeccd3f9fdf30199c866a83273ad2024ebc",
+    "photometric_calibration": false,
+    "source_id": "N021",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "0da8411292e622c033dd8a385e81234a05592fd0e01a9cccb449b685f4b2eb5f",
+    "source_media_file": "mobile/photos/N021.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "table_laminate",
+    "file": "assets/textures/table_laminate.png",
+    "size_wh": [
+      512,
+      512
+    ],
+    "source_quad_pixels": null,
+    "method": "Reference-matched white laminate; rectangular tables are not oak",
+    "sha256": "d5823d5a5ff072fac8a28147bff4f91d99396521543fcf6228e0ce77f65a7228",
+    "photometric_calibration": false,
+    "source_id": "N013",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "46562a05cf97ebd95caaf60d59958a94c6a5269ec7ef2eca50e63d652197e692",
+    "source_media_file": "mobile/photos/N013.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "kitchen_tile",
+    "file": "assets/textures/kitchen_tile.png",
+    "size_wh": [
+      512,
+      512
+    ],
+    "source_quad_pixels": null,
+    "method": "Procedural off-white ceramic backsplash joints matched to observed kitchen",
+    "sha256": "423aa765e29bb5085b3e56b5985a2ceb64629e5d4e37942dc61e6480a03f7890",
+    "photometric_calibration": false,
+    "source_id": "N029",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "59b1e7d0f16d4a283728b9d7c7c218c207d29c6afd9c50eec9c4588c20dd5f2f",
+    "source_media_file": "mobile/photos/N029.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "asphalt",
+    "file": "assets/textures/asphalt.png",
+    "size_wh": [
+      1024,
+      1024
+    ],
+    "source_quad_pixels": null,
+    "method": "Procedural dark asphalt matching actual parking; no invented distant buildings",
+    "sha256": "dee91d7c6334af0df15b74631746344d746b556bb88e8ba9be45e24c549ea4b5",
+    "photometric_calibration": false,
+    "source_id": "U02_000755",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "61bf4ed0624383ab97184b7d668e6f79dac4b25e3147c1f302c2b25acc59bb9e",
+    "source_video_file": "mobile/videos/U02.mp4",
+    "source_media_storage": "external_media",
+    "source_frame_index": 755
+  },
+  {
+    "texture": "shutter_profile",
+    "file": "assets/textures/shutter_profile.png",
+    "size_wh": [
+      1024,
+      512
+    ],
+    "source_quad_pixels": null,
+    "method": "Continuous procedural rolling-shutter profile matched to closed actual shutter; no per-slat coplanar geometry or photographed objects",
+    "sha256": "41bbcb9b87c4a046f758d1b6b85803595ebc23f8df90307358d0e1ac288b82ba",
+    "photometric_calibration": false,
+    "source_id": "N002",
+    "source_kind": "mobile_crop",
+    "source_media_shared": false,
+    "source_sha256": "63cb565387c7c89380013edbb4db1c3bfb7c327bcb968b3d5f5402b188cc8875",
+    "source_media_file": "mobile/photos/N002.jpeg",
+    "source_media_storage": "external_media"
+  },
+  {
+    "texture": "gravel",
+    "file": "assets/textures/gravel.png",
+    "size_wh": [
+      1024,
+      1024
+    ],
+    "source_quad_pixels": null,
+    "method": "Procedural gravel matching observed talus; no invented external building geometry",
+    "sha256": "bd9a25b67828851230b1fa097120f61687b30ca26280cb848b416a8cd0baf1ec",
+    "photometric_calibration": false,
+    "source_id": "N040",
+    "source_kind": "procedural",
+    "source_media_shared": false,
+    "source_sha256": "b3f5222f0a076bffc6123292fa5c07e6792dd1debb7cc8348afe0c35125ee239",
+    "source_media_file": "mobile/photos/N040.jpeg",
+    "source_media_storage": "external_media"
+  }
+]

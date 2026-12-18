@@ -1,0 +1,4 @@
+-r requirements.txt
+scipy==1.15.3
+usd-core==25.11
+pytest==8.4.2

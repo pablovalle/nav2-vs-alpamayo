@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <body name="queue_post">
+    <geom type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="1" material="hm_frame" contype="0" conaffinity="0" name="queue_post_vis_00" />
+    <geom type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="queue_post_col_01" />
+    <geom type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="1" material="hm_frame" contype="0" conaffinity="0" name="queue_post_vis_02" />
+    <geom type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="queue_post_col_03" />
+  </body>
+</mujocoinclude>

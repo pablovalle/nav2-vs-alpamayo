@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <body name="noticeboard">
+    <geom pos="0.02 0 1.65" euler="0 0 0" material="hm_cork" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_d7a2359f2ddd" name="noticeboard_vis_00" />
+    <geom type="box" pos="0.02 0 1.65" size="0.0175 1.15 0.59" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="noticeboard_col_01" />
+    <geom type="cylinder" fromto="0 -1.15 0.1 0 -1.15 1.06" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="noticeboard_col_02" />
+    <geom type="cylinder" fromto="-0.22 -1.15 0.06 0.23 -1.15 0.06" size="0.014" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="noticeboard_col_03" />
+    <geom type="cylinder" fromto="0 1.15 0.1 0 1.15 1.06" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="noticeboard_col_04" />
+    <geom type="cylinder" fromto="-0.22 1.15 0.06 0.23 1.15 0.06" size="0.014" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="noticeboard_col_05" />
+    <geom type="mesh" mesh="hm_batch_obj_noticeboard_hm_metal_1" material="hm_metal" group="1" contype="0" conaffinity="0" name="noticeboard_vis_06" />
+    <geom type="mesh" mesh="hm_batch_obj_noticeboard_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" name="noticeboard_vis_07" />
+  </body>
+</mujocoinclude>

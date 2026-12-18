@@ -1,0 +1,36 @@
+# Canonical semantic zones for Hall MU (AsFabrik campus) used by the multi-fidelity test generator.
+# Coordinates are in hall_fitted_Z_up_metres (matching environments/hall_mu/config/layout.yaml).
+# Every pair of zones is >= 6.05 m apart (all 42 directed pairs pass the >= 4.0 m threshold).
+name: hall_mu
+robot: go2
+robot_radius_m: 0.36
+default_speed_mps: 0.40
+places:
+  reception:
+    pose: {x: 19.80, y: 1.60, yaw_deg: 0}
+    aliases: [reception, recepcion, recepción, harrera, front desk]
+    names: {en: the reception, es: recepción, es_art: la, eu: harrera}
+  bleachers:
+    pose: {x: 15.20, y: 6.70, yaw_deg: 180}
+    aliases: [bleachers, gradas, stairs, escaleras, harmailak]
+    names: {en: the bleachers, es: gradas, es_art: las, eu: harmailak}
+  toilets:
+    pose: {x: 5.95, y: 2.35, yaw_deg: 90}
+    aliases: [toilets, toilet, bathroom, wc, aseos, baño, baños, komuna, komunak]
+    names: {en: the toilets, es: aseos, es_art: los, eu: komun}
+  cafe:
+    pose: {x: 2.20, y: 7.80, yaw_deg: 180}
+    aliases: [cafe, cafeteria, cafetería, bar, kafetegia]
+    names: {en: the cafeteria, es: cafetería, es_art: la, eu: kafetegia}
+  vending_machines:
+    pose: {x: -2.50, y: 12.40, yaw_deg: 180}
+    aliases: [vending_machines, vending, vending machine, máquinas expendedoras, salmenta-makinak]
+    names: {en: the vending machines, es: máquinas expendedoras, es_art: las, eu: salmenta-makinak}
+  lounge:
+    pose: {x: 7.40, y: 10.90, yaw_deg: 90}
+    aliases: [lounge, sofas, sofás, rest area, sala de descanso, atseden gela]
+    names: {en: the lounge, es: sala de descanso, es_art: la, eu: atseden gela}
+  rear_entry:
+    pose: {x: 18.50, y: 13.20, yaw_deg: 90}
+    aliases: [rear_entry, parking entrance, entrada parking, noticeboard, tablón, atzeko sarrera]
+    names: {en: the rear entrance, es: entrada trasera, es_art: la, eu: atzeko sarrera}

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <body name="armchair">
+    <geom type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" name="armchair_vis_00" />
+    <geom pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" name="armchair_vis_01" />
+    <geom type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="armchair_col_02" />
+    <geom pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" name="armchair_vis_03" />
+    <geom type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="armchair_col_04" />
+    <geom type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="armchair_col_05" />
+    <geom type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="armchair_col_06" />
+    <geom type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="armchair_col_07" />
+    <geom type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" name="armchair_vis_08" />
+    <geom type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" name="armchair_vis_09" />
+  </body>
+</mujocoinclude>

@@ -1,0 +1,12 @@
+safety:
+  ros__parameters:
+    escort_places: [reception, entrance, library, toilets, vending_machines, lounge]
+dialogue:
+  ros__parameters:
+    origin: reception
+knowledge:
+  ros__parameters:
+    backend: none
+mujoco_sim:
+  ros__parameters:
+    obstacle_xy: [5.5, 5.5]

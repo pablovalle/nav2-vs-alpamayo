@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <worldbody>
+    <geom name="hm_floor_service_cover_0004" pos="13 8 0.004" euler="0 0 0" material="hm_floor" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_19fef54ccf82" />
+    <geom name="hm_floor_service_cover_0006" pos="9 10.7 0.004" euler="0 0 0" material="hm_floor" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_19fef54ccf82" />
+    <geom name="hm_floor_service_cover_0008" pos="6 1.9 0.004" euler="0 0 0" material="hm_floor" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_19fef54ccf82" />
+    <geom name="hm_floor_service_cover_0010" pos="2.3 4.1 0.004" euler="0 0 0" material="hm_floor" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_19fef54ccf82" />
+    <geom name="hm_main_entry_mat_0011" pos="17.75 -1.5 0.005" euler="0 0 0" material="hm_carpet" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_4be29a28e5da" />
+    <geom name="hm_rear_entry_mat_0226" pos="17.3 14.3 0.005" euler="0 0 0" material="hm_carpet" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_1d6016fe95d1" />
+    <geom name="hm_cafe_entry_mat_0427" pos="-0.55 -1.5 0.005" euler="0 0 0" material="hm_carpet" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_0593cfe5128c" />
+    <geom name="hm_exit_sign_0652" pos="17.75 -2.53 3.03" euler="0 0 0" material="hm_exit" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_1831d10af801" />
+    <geom name="hm_campus_banner_0653" type="mesh" mesh="hm_panel_4a2b1ede2d6687" material="hm_campus_banner" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_exit_sign_0670" pos="-0.55 -2.53 3.03" euler="0 0 0" material="hm_exit" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_1831d10af801" />
+    <geom name="hm_campus_banner_0671" type="mesh" mesh="hm_panel_183ed006735bdc" material="hm_campus_banner" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_exit_sign_0776" pos="17.3 15.33 3.03" euler="0 0 0" material="hm_exit" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_1831d10af801" />
+    <geom name="hm_service_door_porthole_1208" type="cylinder" fromto="-4.459 4.1 1.64 -4.45 4.1 1.64" size="0.112" group="1" material="hm_glass" contype="0" conaffinity="0" />
+    <geom name="hm_reception_text_1220" type="mesh" mesh="hm_panel_77e1142ebdd80d" material="hm_reception_sign" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_shutter_continuous_finish_1224" type="mesh" mesh="hm_panel_e7cdcb3a80191e" material="hm_shutter_metal" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_recess_door_handle_1257" pos="24.14 4.28 1.01" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="box" size="0.025 0.05 0.009" />
+    <geom name="hm_recess_directory_frame_1258" pos="24.165 7.75 1.12" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="box" size="0.0225 0.1825 1.0075" />
+    <geom name="hm_recess_directory_1259" type="mesh" mesh="hm_panel_ede95c16406980" material="hm_recess_directory" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_recess_purple_display_frame_1260" pos="24.165 8.3 2.3" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="box" size="0.0225 0.2825 0.4675" />
+    <geom name="hm_recess_purple_display_1261" type="mesh" mesh="hm_panel_bf692dd4c50732" material="hm_recess_display" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_wc_horizontal_lintel_finish_1311" type="mesh" mesh="hm_panel_21d2e6d7cef704" material="hm_wc_timber" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_rear_wc_horizontal_lintel_finish_1318" type="mesh" mesh="hm_panel_9bed463446c910" material="hm_wc_timber" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_wc_recess_floor_1322" type="mesh" mesh="hm_panel_479f085fdc6692" material="hm_wc_tile" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_basin_shaded_well_1328" type="ellipsoid" pos="5.8 4.6 0.827" size=".16 .115 .012" material="hm_chair" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_basin_shaded_well_1334" type="ellipsoid" pos="6.48 4.6 0.827" size=".16 .115 .012" material="hm_chair" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_real_wc_flag_1340" type="mesh" mesh="hm_panel_2151c1565eb2c3" material="hm_wc" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_real_wc_flag_1341" type="mesh" mesh="hm_panel_38b0a9afdbfccf" material="hm_wc" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_wc_recess_floor_1346" type="mesh" mesh="hm_panel_539f8634f09865" material="hm_wc_tile" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_basin_shaded_well_1352" type="ellipsoid" pos="5.8 8.85 0.827" size=".16 .115 .012" material="hm_chair" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_basin_shaded_well_1358" type="ellipsoid" pos="6.48 8.85 0.827" size=".16 .115 .012" material="hm_chair" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_real_wc_flag_1364" type="mesh" mesh="hm_panel_907e56487124fa" material="hm_wc" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_real_wc_flag_1365" type="mesh" mesh="hm_panel_57245b3c0ea7f0" material="hm_wc" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_orange_handrail_1471" type="cylinder" fromto="11.75 3.55 0.7 6.85 3.55 3" size="0.024" group="1" material="hm_orange" contype="0" conaffinity="0" />
+    <geom name="hm_orange_handrail_1474" type="cylinder" fromto="11.75 9.9 0.7 6.85 9.9 3" size="0.024" group="1" material="hm_orange" contype="0" conaffinity="0" />
+    <geom name="hm_bar_panel_joint_2173" pos="3.535 4.15 0.49" euler="0 0 0" material="hm_plaster" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8f5f63896673" />
+    <geom name="hm_bar_panel_joint_2174" pos="3.535 5 0.49" euler="0 0 0" material="hm_plaster" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8f5f63896673" />
+    <geom name="hm_bar_panel_joint_2175" pos="3.535 5.85 0.49" euler="0 0 0" material="hm_plaster" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8f5f63896673" />
+    <geom name="hm_bar_panel_joint_2176" pos="3.535 6.7 0.49" euler="0 0 0" material="hm_plaster" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8f5f63896673" />
+    <geom name="hm_bar_panel_joint_2177" pos="3.535 7.55 0.49" euler="0 0 0" material="hm_plaster" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8f5f63896673" />
+    <geom name="hm_bar_panel_joint_2178" pos="3.535 8.4 0.49" euler="0 0 0" material="hm_plaster" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8f5f63896673" />
+    <geom name="hm_actual_pastries_2229" type="mesh" mesh="hm_panel_0f61d76cf1f5ef" material="hm_pastry" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_pastry_glazing_2230" pos="3.493 8.5 1.38" euler="0 0 0" material="hm_glass" group="1" contype="0" conaffinity="0" type="box" size="0.004 0.7 0.31" />
+    <geom name="hm_register_display_2235" pos="3.7 7.35 1.38" euler="0 0 0" material="hm_monitor_blue" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_0075a3c9c683" />
+    <geom name="hm_small_red_drinks_fridge_2238" pos="4.97 5.8 1.4" euler="0 0 0" material="hm_red" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_d628089813a7" />
+    <geom name="hm_red_fridge_window_2239" pos="4.73 5.8 1.45" euler="0 0 0" material="hm_external_window" group="1" contype="0" conaffinity="0" type="box" size="0.006 0.25 0.31" />
+    <geom name="hm_bar_pendant_2355" type="mesh" mesh="hm_tapered_pendant" pos="3.6 5.3 2.62" material="hm_chair" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_bar_pendant_2358" type="mesh" mesh="hm_tapered_pendant" pos="3.6 6.9 2.62" material="hm_chair" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_bar_pendant_2361" type="mesh" mesh="hm_tapered_pendant" pos="3.6 8.5 2.62" material="hm_chair" group="1" contype="0" conaffinity="0" />
+    <body name="hm_information_screen_12.46" pos="-4.495 12.46 2.95" euler="0 0 1.5707963">
+      <geom name="hm_screen_frame_2427" pos="0 0 0" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_c9a0b324b76c" />
+      <geom name="hm_screen_content_2428" type="mesh" mesh="hm_panel_16c30efc8b88de" material="hm_screen" group="1" contype="0" conaffinity="0" />
+    </body>
+    <geom name="hm_parking_fire_cabinet_handle_2430" pos="21.04 15.266 0.71" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="box" size="0.0225 0.008 0.0375" />
+    <geom name="hm_parking_fire_cabinet_handle_2432" pos="21.04 15.266 1.28" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="box" size="0.0225 0.008 0.0375" />
+    <geom name="hm_parking_fire_sign_2433" type="mesh" mesh="hm_panel_8b6eb1795ab7c5" material="hm_fire_sign" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_parking_extinguisher_2436" type="cylinder" fromto="20.74 15.205 0.18 20.74 15.205 0.63" size="0.064" group="1" material="hm_red" contype="0" conaffinity="0" />
+    <geom name="hm_extinguisher_neck_2437" type="cylinder" fromto="20.74 15.205 0.63 20.74 15.205 0.69" size="0.026" group="1" material="hm_red" contype="0" conaffinity="0" />
+    <geom name="hm_aed_box_2443" pos="21.6 -0.15 1.1" euler="0 0 0" material="hm_green" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_392b2d0ff1f9" />
+    <geom name="hm_aed_label_2444" type="mesh" mesh="hm_panel_add02ab8a1d966" material="hm_aed" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_cabinet_real_icon_2457" type="mesh" mesh="hm_panel_942023cc6ab4a7" material="hm_cabinet_hose_icon" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_cabinet_real_icon_2458" type="mesh" mesh="hm_panel_5e1708f8217586" material="hm_cabinet_extinguisher_icon" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_cabinet_red_alarm_2459" pos="8.35 3.222 0.62" euler="0 0 0" material="hm_red" group="1" contype="0" conaffinity="0" type="box" size="0.045 0.0275 0.05" />
+    <geom name="hm_station_red_riser_2460" type="cylinder" fromto="8.588 3.25 0.82 8.588 3.25 4.45" size="0.021" group="1" material="hm_pipe_red" contype="0" conaffinity="0" />
+    <geom name="hm_station_fire_sign_2464" type="mesh" mesh="hm_panel_7a10254cbbe6b5" material="hm_fire_sign" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_batch_details_root_hm_metal_1" type="mesh" mesh="hm_batch_details_root_hm_metal_1" material="hm_metal" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_batch_details_root_hm_white_1" type="mesh" mesh="hm_batch_details_root_hm_white_1" material="hm_white" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_batch_details_root_hm_black_1" type="mesh" mesh="hm_batch_details_root_hm_black_1" material="hm_black" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_batch_details_root_hm_oak_1" type="mesh" mesh="hm_batch_details_root_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_batch_details_root_hm_lamp_1" type="mesh" mesh="hm_batch_details_root_hm_lamp_1" material="hm_lamp" group="1" contype="0" conaffinity="0" />
+  </worldbody>
+</mujocoinclude>

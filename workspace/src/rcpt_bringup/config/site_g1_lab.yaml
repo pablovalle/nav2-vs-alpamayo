@@ -1,0 +1,7 @@
+# Site parameters for maps/g1_lab.yaml (the robotics lab; g1_robot.launch.py uses it by default).
+safety:
+  ros__parameters:
+    escort_places: [entrance, secretariat, library, classroom, cafeteria]   # the whole lab is cleared for rehearsals
+dialogue:
+  ros__parameters:
+    origin: entrance

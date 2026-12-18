@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <worldbody>
+    <camera name="hall_overview" pos="26 -9 18" xyaxes="0.66436384 0.74740932 -0 -0.42068666 0.3739437 0.82655238" fovy="52" />
+    <camera name="hall_front" pos="18 10 1.6" xyaxes="-0.99589321 0.090535746 0 0.0049107927 0.05401872 0.99852785" fovy="70" />
+    <camera name="hall_lounge" pos="13.5 12 1.6" xyaxes="0.19121084 0.98154899 -0 -0.049983814 0.0097371066 0.99870256" fovy="68" />
+    <camera name="hall_bleachers" pos="16 7 1.6" xyaxes="-0.18428854 0.98287219 0 -0.01207456 -0.0022639801 0.99992454" fovy="70" />
+    <camera name="hall_reception" pos="17 7.5 1.6" xyaxes="-0.63059263 -0.776114 0 0.01254738 -0.010194746 0.99986931" fovy="62" />
+    <camera name="hall_cafe" pos="-1.5 8 1.6" xyaxes="-0.058153843 -0.99830763 0 0.019348174 -0.0011270781 0.99981217" fovy="68" />
+    <camera name="hall_glazing" pos="8 10.6 1.6" xyaxes="0.8479983 -0.52999894 0 -0.083224237 -0.13315878 0.98759428" fovy="70" />
+    <camera name="hall_ceiling" pos="9 9 1.6" xyaxes="-0.70710678 0.70710678 0 0.44219284 0.44219284 0.7803403" fovy="90" />
+    <camera name="hall_noticeboard" pos="18.75 14.55 1.62" xyaxes="-0.41380294 -0.91036648 0 0.081046764 -0.036839438 0.99602926" fovy="58" />
+    <camera name="hall_pasillo_1_parking" pos="17.6 14.65 1.65" xyaxes="-0.10104982 0.99488137 0 -0.0068543313 -0.00069619247 0.99997627" fovy="52" />
+    <camera name="hall_pasillo_2_recepcion" pos="20.45 1.72 1.65" xyaxes="-0.036551435 0.99933177 0 -0.050451659 -0.0018453136 0.9987248" fovy="57" />
+    <camera name="hall_pasillo_2_entrada" pos="18.3 -0.75 1.65" xyaxes="0.22595954 0.97413669 -0 -0.063453868 0.014718681 0.99787623" fovy="59" />
+    <camera name="hall_cafe_approach" pos="1.35 11.6 1.6" xyaxes="-0.7592566 -0.65079137 0 0.056259186 -0.065635717 0.99625642" fovy="58" />
+    <camera name="hall_sofas_pasillo_1" pos="10.9 10.95 2.45" xyaxes="0.58123819 0.81373347 -0 -0.32880727 0.23486233 0.91472699" fovy="52" />
+    <camera name="hall_sofas_pasillo_2" pos="4.5 3.14 1.51" xyaxes="-0.41714037 -0.90884207 0 0.11446398 -0.052536681 0.99203724" fovy="51" />
+    <camera name="hall_reception_seats" pos="19.25 6.85 1.6" xyaxes="0.44200597 -0.89701211 0 0.17168591 0.084598855 0.9815126" fovy="52" />
+    <camera name="hall_parking_extinguisher" pos="18.75 12.35 1.65" xyaxes="0.80429101 -0.59423562 0 0.10507383 0.1422162 0.98424288" fovy="55" />
+    <camera name="hall_stair_landing" pos="15.5 6.7 1.6" xyaxes="0 1 0 -0.22572709 0 0.97419058" fovy="58" />
+  </worldbody>
+</mujocoinclude>

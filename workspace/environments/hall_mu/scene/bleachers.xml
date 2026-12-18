@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <worldbody>
+    <geom name="hm_oak_tier_1367" pos="11.425 6.725 0.17" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_d9888d3f1591" />
+    <geom name="hm_tier_grain_1368" type="mesh" mesh="hm_panel_e377b568a03e1e" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_tier_riser_1369" type="mesh" mesh="hm_panel_f8c65dc88ad5d8" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_aisle_half_step_1378" pos="11.6375 3.78 0.255" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_aisle_half_step_1381" pos="11.6375 9.67 0.255" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_oak_tier_1384" pos="10.575 6.725 0.34" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_f9d73baeb2ce" />
+    <geom name="hm_tier_grain_1385" type="mesh" mesh="hm_panel_8e429f8021c6e5" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_tier_riser_1386" type="mesh" mesh="hm_panel_df660b5ca138e4" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_aisle_half_step_1395" pos="10.7875 3.78 0.595" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_aisle_half_step_1398" pos="10.7875 9.67 0.595" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_oak_tier_1401" pos="9.725 6.725 0.51" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_f3410a578341" />
+    <geom name="hm_tier_grain_1402" type="mesh" mesh="hm_panel_74f23c025aa67d" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_tier_riser_1403" type="mesh" mesh="hm_panel_9c3f001d213310" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_aisle_half_step_1412" pos="9.9375 3.78 0.935" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_aisle_half_step_1415" pos="9.9375 9.67 0.935" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_oak_tier_1418" pos="8.875 6.725 0.68" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_d8bd958af5d7" />
+    <geom name="hm_tier_grain_1419" type="mesh" mesh="hm_panel_4748afd6451abe" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_tier_riser_1420" type="mesh" mesh="hm_panel_ecd4262c15ada8" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_aisle_half_step_1429" pos="9.0875 3.78 1.275" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_aisle_half_step_1432" pos="9.0875 9.67 1.275" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_oak_tier_1435" pos="8.025 6.725 0.85" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8158d8a3abc1" />
+    <geom name="hm_tier_grain_1436" type="mesh" mesh="hm_panel_3b79cbcc9170ca" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_tier_riser_1437" type="mesh" mesh="hm_panel_cd23555f48d5fe" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_aisle_half_step_1446" pos="8.2375 3.78 1.615" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_aisle_half_step_1449" pos="8.2375 9.67 1.615" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_oak_tier_1452" pos="7.175 6.725 1.02" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_4fbc9369cd3b" />
+    <geom name="hm_tier_grain_1453" type="mesh" mesh="hm_panel_bd5417d9a27a79" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_tier_riser_1454" type="mesh" mesh="hm_panel_e954cd7fd1e11c" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_aisle_half_step_1463" pos="7.3875 3.78 1.955" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_aisle_half_step_1466" pos="7.3875 9.67 1.955" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b3bf40abb04a" />
+    <geom name="hm_bleacher_side_1469" type="mesh" mesh="hm_bleacher_side_3_55" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_bleacher_side_1472" type="mesh" mesh="hm_bleacher_side_9_9" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_bleacher_back_1475" pos="6.715 6.725 1.525" euler="0 0 0" material="hm_oak" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_4b1376647754" />
+  </worldbody>
+</mujocoinclude>

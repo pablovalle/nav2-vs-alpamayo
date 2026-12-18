@@ -1,0 +1,6 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+mujoco==3.3.7
+numpy==2.2.6
+PyYAML==6.0.2
+Pillow==13.0.0
+torch==2.7.1+cpu

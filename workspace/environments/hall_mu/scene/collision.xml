@@ -1,0 +1,356 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <worldbody>
+    <geom name="floor" type="box" pos="8.625 6.4 -0.05" size="13.225 9 0.05" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0544_col" type="box" pos="-3.925 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0545_col" type="box" pos="-4.6 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0546_col" type="box" pos="-3.925 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0547_col" type="box" pos="-2.575 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0548_col" type="box" pos="-3.25 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0549_col" type="box" pos="-2.575 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0550_col" type="box" pos="-1.825 -2.6 2.41" size="0.045 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0551_col" type="box" pos="-1.9 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0552_col" type="box" pos="-1.825 -2.6 0.055" size="0.075 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0553_col" type="box" pos="-1.15 -2.6 3.8" size="0.57 0.0125 0.9" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0554_col" type="box" pos="-1.75 -2.6 3.8" size="0.0325 0.0475 0.9" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0555_col" type="box" pos="-1.15 -2.6 0.055" size="0.6 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0556_col" type="box" pos="0.05 -2.6 3.8" size="0.57 0.0125 0.9" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0557_col" type="box" pos="-0.55 -2.6 3.8" size="0.0325 0.0475 0.9" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0558_col" type="box" pos="0.05 -2.6 0.055" size="0.6 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0559_col" type="box" pos="0.725 -2.6 2.41" size="0.045 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0560_col" type="box" pos="0.65 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0561_col" type="box" pos="0.725 -2.6 0.055" size="0.075 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0562_col" type="box" pos="1.475 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0563_col" type="box" pos="0.8 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0564_col" type="box" pos="1.475 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0565_col" type="box" pos="2.825 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0566_col" type="box" pos="2.15 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0567_col" type="box" pos="2.825 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0568_col" type="box" pos="4.175 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0569_col" type="box" pos="3.5 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0570_col" type="box" pos="4.175 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0571_col" type="box" pos="5.525 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0572_col" type="box" pos="4.85 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0573_col" type="box" pos="5.525 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0574_col" type="box" pos="6.875 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0575_col" type="box" pos="6.2 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0576_col" type="box" pos="6.875 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0577_col" type="box" pos="8.225 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0578_col" type="box" pos="7.55 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0579_col" type="box" pos="8.225 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0580_col" type="box" pos="9.575 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0581_col" type="box" pos="8.9 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0582_col" type="box" pos="9.575 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0583_col" type="box" pos="10.925 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0584_col" type="box" pos="10.25 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0585_col" type="box" pos="10.925 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0586_col" type="box" pos="12.275 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0587_col" type="box" pos="11.6 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0588_col" type="box" pos="12.275 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0589_col" type="box" pos="13.625 -2.6 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0590_col" type="box" pos="12.95 -2.6 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0591_col" type="box" pos="13.625 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0592_col" type="box" pos="14.875 -2.6 5.385" size="0.545 0.0125 5.265" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0593_col" type="box" pos="14.3 -2.6 5.325" size="0.0325 0.0475 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0594_col" type="box" pos="14.875 -2.6 0.055" size="0.575 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0595_col" type="box" pos="15.55 -2.6 6.775" size="0.07 0.0125 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0596_col" type="box" pos="15.45 -2.6 6.775" size="0.0325 0.0475 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0597_col" type="box" pos="15.55 -2.6 0.055" size="0.1 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0598_col" type="box" pos="16.325 -2.6 6.775" size="0.645 0.0125 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0599_col" type="box" pos="15.65 -2.6 6.775" size="0.0325 0.0475 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0600_col" type="box" pos="16.325 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0601_col" type="box" pos="17.675 -2.6 6.775" size="0.645 0.0125 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0602_col" type="box" pos="17 -2.6 6.775" size="0.0325 0.0475 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0603_col" type="box" pos="17.675 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0604_col" type="box" pos="19.025 -2.6 6.775" size="0.645 0.0125 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0605_col" type="box" pos="18.35 -2.6 6.775" size="0.0325 0.0475 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0606_col" type="box" pos="19.025 -2.6 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0607_col" type="box" pos="19.875 -2.6 6.775" size="0.145 0.0125 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0608_col" type="box" pos="19.7 -2.6 6.775" size="0.0325 0.0475 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0609_col" type="box" pos="19.875 -2.6 0.055" size="0.175 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0610_col" type="box" pos="20.55 -2.6 5.385" size="0.47 0.0125 5.265" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0611_col" type="box" pos="20.05 -2.6 5.325" size="0.0325 0.0475 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0612_col" type="box" pos="20.55 -2.6 0.055" size="0.5 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0613_col" type="box" pos="21.45 -2.6 5.385" size="0.37 0.0125 5.265" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0614_col" type="box" pos="21.05 -2.6 5.325" size="0.0325 0.0475 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0615_col" type="box" pos="21.45 -2.6 0.055" size="0.4 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_main_entry_door_glass_0620_col" type="box" pos="16.025 -2.6 1.375" size="0.54 0.0175 1.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0621_col" type="box" pos="15.45 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0622_col" type="box" pos="16.6 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0623_col" type="box" pos="16.025 -2.6 0.06" size="0.575 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0624_col" type="box" pos="16.025 -2.6 2.75" size="0.575 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_pull_0625_col" type="cylinder" fromto="16.37 -2.5 0.85 16.37 -2.5 1.48" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_main_entry_door_glass_0628_col" type="box" pos="17.175 -2.6 1.375" size="0.54 0.0175 1.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0629_col" type="box" pos="16.6 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0630_col" type="box" pos="17.75 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0631_col" type="box" pos="17.175 -2.6 0.06" size="0.575 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0632_col" type="box" pos="17.175 -2.6 2.75" size="0.575 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_pull_0633_col" type="cylinder" fromto="17.52 -2.5 0.85 17.52 -2.5 1.48" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_main_entry_door_glass_0636_col" type="box" pos="18.325 -2.6 1.375" size="0.54 0.0175 1.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0637_col" type="box" pos="17.75 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0638_col" type="box" pos="18.9 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0639_col" type="box" pos="18.325 -2.6 0.06" size="0.575 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0640_col" type="box" pos="18.325 -2.6 2.75" size="0.575 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_pull_0641_col" type="cylinder" fromto="18.67 -2.5 0.85 18.67 -2.5 1.48" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_main_entry_door_glass_0644_col" type="box" pos="19.475 -2.6 1.375" size="0.54 0.0175 1.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0645_col" type="box" pos="18.9 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0646_col" type="box" pos="20.05 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0647_col" type="box" pos="19.475 -2.6 0.06" size="0.575 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0648_col" type="box" pos="19.475 -2.6 2.75" size="0.575 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_pull_0649_col" type="cylinder" fromto="19.82 -2.5 0.85 19.82 -2.5 1.48" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_cafe_entry_door_glass_0654_col" type="box" pos="-1.15 -2.6 1.375" size="0.565 0.0175 1.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0655_col" type="box" pos="-1.75 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0656_col" type="box" pos="-0.55 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0657_col" type="box" pos="-1.15 -2.6 0.06" size="0.6 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0658_col" type="box" pos="-1.15 -2.6 2.75" size="0.6 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_pull_0659_col" type="cylinder" fromto="-0.79 -2.5 0.85 -0.79 -2.5 1.48" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_cafe_entry_door_glass_0662_col" type="box" pos="0.05 -2.6 1.375" size="0.565 0.0175 1.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0663_col" type="box" pos="-0.55 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0664_col" type="box" pos="0.65 -2.6 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0665_col" type="box" pos="0.05 -2.6 0.06" size="0.6 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0666_col" type="box" pos="0.05 -2.6 2.75" size="0.6 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_pull_0667_col" type="cylinder" fromto="0.41 -2.5 0.85 0.41 -2.5 1.48" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_parking_fire_pier_0672_col" type="box" pos="21.165 15.4 1.675" size="0.685 0.09 1.675" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0673_col" type="box" pos="-3.925 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0674_col" type="box" pos="-4.6 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0675_col" type="box" pos="-3.925 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0676_col" type="box" pos="-2.575 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0677_col" type="box" pos="-3.25 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0678_col" type="box" pos="-2.575 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0679_col" type="box" pos="-1.225 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0680_col" type="box" pos="-1.9 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0681_col" type="box" pos="-1.225 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0682_col" type="box" pos="0.125 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0683_col" type="box" pos="-0.55 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0684_col" type="box" pos="0.125 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0685_col" type="box" pos="1.475 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0686_col" type="box" pos="0.8 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0687_col" type="box" pos="1.475 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0688_col" type="box" pos="2.825 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0689_col" type="box" pos="2.15 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0690_col" type="box" pos="2.825 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0691_col" type="box" pos="4.175 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0692_col" type="box" pos="3.5 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0693_col" type="box" pos="4.175 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0694_col" type="box" pos="5.525 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0695_col" type="box" pos="4.85 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0696_col" type="box" pos="5.525 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0697_col" type="box" pos="6.875 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0698_col" type="box" pos="6.2 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0699_col" type="box" pos="6.875 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0700_col" type="box" pos="8.225 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0701_col" type="box" pos="7.55 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0702_col" type="box" pos="8.225 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0703_col" type="box" pos="9.575 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0704_col" type="box" pos="8.9 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0705_col" type="box" pos="9.575 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0706_col" type="box" pos="10.925 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0707_col" type="box" pos="10.25 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0708_col" type="box" pos="10.925 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0709_col" type="box" pos="12.275 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0710_col" type="box" pos="11.6 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0711_col" type="box" pos="12.275 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0712_col" type="box" pos="13.625 15.4 2.41" size="0.645 0.0125 2.29" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0713_col" type="box" pos="12.95 15.4 2.35" size="0.0325 0.0475 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0714_col" type="box" pos="13.625 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0715_col" type="box" pos="14.725 15.4 5.385" size="0.395 0.0125 5.265" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0716_col" type="box" pos="14.3 15.4 5.325" size="0.0325 0.0475 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0717_col" type="box" pos="14.725 15.4 0.055" size="0.425 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0718_col" type="box" pos="15.4 15.4 6.775" size="0.22 0.0125 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0719_col" type="box" pos="15.15 15.4 6.775" size="0.0325 0.0475 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0720_col" type="box" pos="15.4 15.4 0.055" size="0.25 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0721_col" type="box" pos="16.325 15.4 6.775" size="0.645 0.0125 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0722_col" type="box" pos="15.65 15.4 6.775" size="0.0325 0.0475 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0723_col" type="box" pos="16.325 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0724_col" type="box" pos="17.675 15.4 6.775" size="0.645 0.0125 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0725_col" type="box" pos="17 15.4 6.775" size="0.0325 0.0475 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0726_col" type="box" pos="17.675 15.4 0.055" size="0.675 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0727_col" type="box" pos="18.9 15.4 6.775" size="0.52 0.0125 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0728_col" type="box" pos="18.35 15.4 6.775" size="0.0325 0.0475 3.875" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0729_col" type="box" pos="18.9 15.4 0.055" size="0.55 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0730_col" type="box" pos="19.575 15.4 5.385" size="0.095 0.0125 5.265" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0731_col" type="box" pos="19.45 15.4 5.325" size="0.0325 0.0475 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0732_col" type="box" pos="19.575 15.4 0.055" size="0.125 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0733_col" type="box" pos="20.09 15.4 5.385" size="0.36 0.0125 5.265" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0734_col" type="box" pos="19.7 15.4 5.325" size="0.0325 0.0475 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_base_rail_0735_col" type="box" pos="20.09 15.4 0.055" size="0.39 0.06 0.055" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0736_col" type="box" pos="20.765 15.4 7" size="0.255 0.0125 3.65" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0737_col" type="box" pos="20.48 15.4 7" size="0.0325 0.0475 3.65" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_glass_0738_col" type="box" pos="21.45 15.4 7" size="0.37 0.0125 3.65" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_mullion_0739_col" type="box" pos="21.05 15.4 7" size="0.0325 0.0475 3.65" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_rear_entry_door_glass_0744_col" type="box" pos="15.6875 15.4 1.375" size="0.5025 0.0175 1.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0745_col" type="box" pos="15.15 15.4 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0746_col" type="box" pos="16.225 15.4 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0747_col" type="box" pos="15.6875 15.4 0.06" size="0.5375 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0748_col" type="box" pos="15.6875 15.4 2.75" size="0.5375 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_pull_0749_col" type="cylinder" fromto="16.01 15.3 0.85 16.01 15.3 1.48" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_rear_entry_door_glass_0752_col" type="box" pos="16.7625 15.4 1.375" size="0.5025 0.0175 1.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0753_col" type="box" pos="16.225 15.4 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0754_col" type="box" pos="17.3 15.4 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0755_col" type="box" pos="16.7625 15.4 0.06" size="0.5375 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0756_col" type="box" pos="16.7625 15.4 2.75" size="0.5375 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_pull_0757_col" type="cylinder" fromto="17.085 15.3 0.85 17.085 15.3 1.48" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_rear_entry_door_glass_0760_col" type="box" pos="17.8375 15.4 1.375" size="0.5025 0.0175 1.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0761_col" type="box" pos="17.3 15.4 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0762_col" type="box" pos="18.375 15.4 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0763_col" type="box" pos="17.8375 15.4 0.06" size="0.5375 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0764_col" type="box" pos="17.8375 15.4 2.75" size="0.5375 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_pull_0765_col" type="cylinder" fromto="18.16 15.3 0.85 18.16 15.3 1.48" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_rear_entry_door_glass_0768_col" type="box" pos="18.9125 15.4 1.375" size="0.5025 0.0175 1.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0769_col" type="box" pos="18.375 15.4 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_stile_0770_col" type="box" pos="19.45 15.4 1.375" size="0.0325 0.06 1.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0771_col" type="box" pos="18.9125 15.4 0.06" size="0.5375 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_rail_0772_col" type="box" pos="18.9125 15.4 2.75" size="0.5375 0.06 0.04" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_door_pull_0773_col" type="cylinder" fromto="19.235 15.3 0.85 19.235 15.3 1.48" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <body pos="-4.45 -2.45 0" euler="0 0 0" name="hm_column_-4.45_-2.45_collision">
+      <geom name="hm_column_web_1056_col" type="box" pos="0 0 2.35" size="0.0275 0.1225 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1057_col" type="box" pos="-0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1058_col" type="box" pos="0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="-4.45 15.25 0" euler="0 0 0" name="hm_column_-4.45_15.25_collision">
+      <geom name="hm_column_web_1064_col" type="box" pos="0 0 2.35" size="0.0275 0.1225 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1065_col" type="box" pos="-0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1066_col" type="box" pos="0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="3.65 -2.45 0" euler="0 0 0" name="hm_column_3.65_-2.45_collision">
+      <geom name="hm_column_web_1072_col" type="box" pos="0 0 2.35" size="0.0275 0.1225 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1073_col" type="box" pos="-0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1074_col" type="box" pos="0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="3.65 3.55 0" euler="0 0 0" name="hm_column_3.65_3.55_collision">
+      <geom name="hm_column_web_1080_col" type="box" pos="0 0 2.35" size="0.0275 0.1225 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1081_col" type="box" pos="-0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1082_col" type="box" pos="0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="3.65 15.25 0" euler="0 0 0" name="hm_column_3.65_15.25_collision">
+      <geom name="hm_column_web_1088_col" type="box" pos="0 0 2.35" size="0.0275 0.1225 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1089_col" type="box" pos="-0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1090_col" type="box" pos="0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="14.5 -2.45 0" euler="0 0 0" name="hm_column_14.5_-2.45_collision">
+      <geom name="hm_column_web_1096_col" type="box" pos="0 0 5.325" size="0.0275 0.1225 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1097_col" type="box" pos="-0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1098_col" type="box" pos="0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="14.5 3.55 0" euler="0 0 0" name="hm_column_14.5_3.55_collision">
+      <geom name="hm_column_web_1104_col" type="box" pos="0 0 5.325" size="0.0275 0.1225 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1105_col" type="box" pos="-0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1106_col" type="box" pos="0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="14.5 10 0" euler="0 0 0" name="hm_column_14.5_10.0_collision">
+      <geom name="hm_column_web_1112_col" type="box" pos="0 0 5.325" size="0.0275 0.1225 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1113_col" type="box" pos="-0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1114_col" type="box" pos="0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="14.5 15.25 0" euler="0 0 0" name="hm_column_14.5_15.25_collision">
+      <geom name="hm_column_web_1120_col" type="box" pos="0 0 5.325" size="0.0275 0.1225 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1121_col" type="box" pos="-0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1122_col" type="box" pos="0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="21.72 -2.45 0" euler="0 0 0" name="hm_column_21.72_-2.45_collision">
+      <geom name="hm_column_web_1128_col" type="box" pos="0 0 5.325" size="0.0275 0.1225 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1129_col" type="box" pos="-0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1130_col" type="box" pos="0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="21.72 15.25 0" euler="0 0 0" name="hm_column_21.72_15.25_collision">
+      <geom name="hm_column_web_1136_col" type="box" pos="0 0 5.325" size="0.0275 0.1225 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1137_col" type="box" pos="-0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1138_col" type="box" pos="0.1225 0 5.325" size="0.0175 0.14 5.325" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body pos="3.74 10.61 0" euler="0 0 0" name="hm_column_3.74_10.61_collision">
+      <geom name="hm_column_web_1144_col" type="box" pos="0 0 2.35" size="0.0275 0.1225 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1145_col" type="box" pos="-0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_column_flange_1146_col" type="box" pos="0.1225 0 2.35" size="0.0175 0.14 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <geom name="hm_end_wall_pier_1152_col" type="box" pos="-4.6 1.075 2.35" size="0.08 3.675 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_end_wall_pier_1153_col" type="box" pos="-4.6 12.775 2.35" size="0.08 2.625 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_kitchen_window_spandrel_1154_col" type="box" pos="-4.6 7.45 0.51" size="0.08 2.7 0.51" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_kitchen_window_spandrel_1155_col" type="box" pos="-4.6 7.45 3.51" size="0.08 2.7 1.19" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_kitchen_window_glass_1156_col" type="box" pos="-4.62 7.45 1.67" size="0.0075 2.7 0.65" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_reception_pier_1209_col" type="box" pos="21.78 -1.1 1.3" size="0.09 1.2 1.3" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_reception_pier_1211_col" type="box" pos="21.78 3.325 1.3" size="0.09 0.225 1.3" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_reception_spandrel_1213_col" type="box" pos="21.78 1.6 0.45" size="0.09 1.5 0.45" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_reception_spandrel_1215_col" type="box" pos="21.78 1.6 2.35" size="0.09 1.5 0.25" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_reception_worktop_1217_col" type="box" pos="21.6 1.6 0.9" size="0.325 1.56 0.0225" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_reception_shutter_1223_col" type="box" pos="21.768 1.6 1.5" size="0.0125 1.5 0.6" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_osb_notice_wall_1225_col" type="box" pos="21.78 12.725 1.675" size="0.09 2.675 1.675" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_back_pier_1245_col" type="box" pos="24.25 5.025 1.575" size="0.065 1.475 1.575" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_back_pier_1246_col" type="box" pos="24.25 8.7 1.575" size="0.065 1.25 1.575" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_stair_lintel_1247_col" type="box" pos="24.25 6.975 2.77" size="0.065 0.475 0.38" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_side_return_1248_col" type="box" pos="23.015 3.55 1.575" size="1.235 0.065 1.575" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_side_return_1249_col" type="box" pos="23.015 9.95 1.575" size="1.235 0.065 1.575" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_reception_recess_floor_slab_1250" pos="23.015 6.75 -0.045" euler="0 0 0" material="hm_floor" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_ef7049137fea" />
+    <geom name="hm_reception_recess_floor_slab_1250_col" type="box" pos="23.015 6.75 -0.045" size="1.235 3.2 0.045" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_stair_shadow_1262_col" type="box" pos="24.95 6.975 1.1" size="0.05 0.475 1.1" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_visible_stair_1263_col" type="box" pos="24.29 6.975 0.075" size="0.07 0.425 0.075" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_visible_stair_1264_col" type="box" pos="24.41 6.975 0.15" size="0.07 0.425 0.15" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_visible_stair_1265_col" type="box" pos="24.53 6.975 0.225" size="0.07 0.425 0.225" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_visible_stair_1266_col" type="box" pos="24.65 6.975 0.3" size="0.07 0.425 0.3" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_recess_visible_stair_1267_col" type="box" pos="24.77 6.975 0.375" size="0.07 0.425 0.375" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wood_pod_wall_1306_col" type="box" pos="4.55 3.55 1.525" size="0.9 0.07 1.525" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wood_pod_wall_1308_col" type="box" pos="6.6 3.55 1.525" size="0.15 0.07 1.525" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wc_lintel_1310_col" type="box" pos="5.95 3.55 2.57" size="0.5 0.075 0.48" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_fridge_recess_header_1312_col" type="box" pos="4.095 9.9 2.645" size="0.445 0.07 0.405" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_rear_wood_wall_1313_col" type="box" pos="4.995 9.9 1.525" size="0.455 0.07 1.525" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_rear_wood_wall_1315_col" type="box" pos="6.6 9.9 1.525" size="0.15 0.07 1.525" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_rear_wc_lintel_1317_col" type="box" pos="5.95 9.9 2.57" size="0.5 0.075 0.48" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wc_inner_jamb_1319_col" type="box" pos="5.45 4.275 1.12" size="0.03 0.625 1.12" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wc_inner_jamb_1320_col" type="box" pos="6.7 4.275 1.12" size="0.03 0.625 1.12" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wc_inner_back_1321_col" type="box" pos="6.075 4.9 1.12" size="0.655 0.04 1.12" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wc1_inward_open_leaf_1323_col" type="box" pos="5.485 4.09 1.02" size="0.02 0.43 1.02" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_pedestal_sink_1325_col" type="cylinder" fromto="5.8 4.6 0.015 5.8 4.6 0.73" size="0.085" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_white_washbasin_col_1327" type="box" pos="5.8 4.6 0.77" size=".225 .175 .065" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_pedestal_sink_1331_col" type="cylinder" fromto="6.48 4.6 0.015 6.48 4.6 0.73" size="0.085" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_white_washbasin_col_1333" type="box" pos="6.48 4.6 0.77" size=".225 .175 .065" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_observed_wc_bin_1337_col" type="box" pos="6.59 4.6 0.22" size="0.1 0.11 0.205" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wc_inner_jamb_1343_col" type="box" pos="5.45 9.175 1.12" size="0.03 0.625 1.12" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wc_inner_jamb_1344_col" type="box" pos="6.7 9.175 1.12" size="0.03 0.625 1.12" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wc_inner_back_1345_col" type="box" pos="6.075 8.55 1.12" size="0.655 0.04 1.12" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_wc2_inward_open_leaf_1347_col" type="box" pos="6.415 9.36 1.02" size="0.02 0.43 1.02" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_pedestal_sink_1349_col" type="cylinder" fromto="5.8 8.85 0.015 5.8 8.85 0.73" size="0.085" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_white_washbasin_col_1351" type="box" pos="5.8 8.85 0.77" size=".225 .175 .065" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_pedestal_sink_1355_col" type="cylinder" fromto="6.48 8.85 0.015 6.48 8.85 0.73" size="0.085" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_white_washbasin_col_1357" type="box" pos="6.48 8.85 0.77" size=".225 .175 .065" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_observed_wc_bin_1361_col" type="box" pos="6.59 8.85 0.22" size="0.1 0.11 0.205" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_oak_tier_1367_col" type="box" pos="11.425 6.725 0.17" size="0.425 3.175 0.17" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1378_col" type="box" pos="11.6375 3.78 0.255" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1381_col" type="box" pos="11.6375 9.67 0.255" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_oak_tier_1384_col" type="box" pos="10.575 6.725 0.34" size="0.425 3.175 0.34" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1395_col" type="box" pos="10.7875 3.78 0.595" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1398_col" type="box" pos="10.7875 9.67 0.595" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_oak_tier_1401_col" type="box" pos="9.725 6.725 0.51" size="0.425 3.175 0.51" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1412_col" type="box" pos="9.9375 3.78 0.935" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1415_col" type="box" pos="9.9375 9.67 0.935" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_oak_tier_1418_col" type="box" pos="8.875 6.725 0.68" size="0.425 3.175 0.68" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1429_col" type="box" pos="9.0875 3.78 1.275" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1432_col" type="box" pos="9.0875 9.67 1.275" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_oak_tier_1435_col" type="box" pos="8.025 6.725 0.85" size="0.425 3.175 0.85" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1446_col" type="box" pos="8.2375 3.78 1.615" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1449_col" type="box" pos="8.2375 9.67 1.615" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_oak_tier_1452_col" type="box" pos="7.175 6.725 1.02" size="0.425 3.175 1.02" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1463_col" type="box" pos="7.3875 3.78 1.955" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aisle_half_step_1466_col" type="box" pos="7.3875 9.67 1.955" size="0.2125 0.21 0.085" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_bleacher_parapet_collision_1470" type="mesh" mesh="hm_bleacher_side_3_55" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_bleacher_parapet_collision_1473" type="mesh" mesh="hm_bleacher_side_9_9" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_bleacher_back_1475_col" type="box" pos="6.715 6.725 1.525" size="0.05 3.175 1.525" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_bar_wood_back_2170_col" type="box" pos="5.32 6.975 1.55" size="0.06 2.825 1.55" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_bar_front_2171_col" type="box" pos="3.65 6.69 0.51" size="0.11 2.54 0.51" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_black_bar_worktop_2172_col" type="box" pos="3.81 6.69 1.02" size="0.415 2.59 0.0225" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_tall_fridge_back_2179_col" type="box" pos="4.46 9.89 1.1" size="0.03 0.575 1.1" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_tall_fridge_side_2181_col" type="box" pos="4.14 9.315 1.1" size="0.35 0.0225 1.1" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_tall_fridge_side_2182_col" type="box" pos="4.14 10.465 1.1" size="0.35 0.0225 1.1" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_tall_fridge_cap_2183_col" type="box" pos="4.14 9.89 0.1" size="0.35 0.575 0.05" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_tall_fridge_cap_2184_col" type="box" pos="4.14 9.89 2.17" size="0.35 0.575 0.05" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_fridge_door_glass_2185_col" type="box" pos="3.78 9.6 1.17" size="0.006 0.27 0.885" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_fridge_door_glass_2189_col" type="box" pos="3.78 10.18 1.17" size="0.006 0.27 0.885" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_pastry_case_2228_col" type="box" pos="3.83 8.5 1.38" size="0.32 0.72 0.335" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_parking_fire_cabinet_2429_col" type="box" pos="21.25 15.292 0.67" size="0.31 0.018 0.245" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_parking_fire_cabinet_2431_col" type="box" pos="21.25 15.292 1.24" size="0.31 0.018 0.3" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_parking_extinguisher_2436_col" type="cylinder" fromto="20.74 15.205 0.18 20.74 15.205 0.63" size="0.064" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_aed_box_2443_col" type="box" pos="21.6 -0.15 1.1" size="0.099 0.126 0.15" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_bin_station_column_web_2445_col" type="box" pos="8.72 3.43 2.35" size="0.15 0.0275 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_bin_station_column_flange_2446_col" type="box" pos="8.72 3.298 2.35" size="0.15 0.018 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_bin_station_column_flange_2447_col" type="box" pos="8.72 3.562 2.35" size="0.15 0.018 2.35" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    <geom name="hm_station_fire_cabinet_2448_col" type="box" pos="8.18 3.35 0.905" size="0.28 0.09 0.755" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+  </worldbody>
+</mujocoinclude>

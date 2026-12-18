@@ -1,0 +1,18 @@
+name: receptionist-isaacsim-ros
+channels:
+  - conda-forge
+  - robostack-humble
+  - nodefaults
+dependencies:
+  - python=3.12
+  - ros-humble-ros-base
+  - ros-humble-nav2-bringup
+  - ros-humble-nav2-collision-monitor
+  - colcon-common-extensions
+  - cxx-compiler
+  - cmake
+  - numpy
+  - pyyaml
+  - psutil
+  - requests
+  - pip

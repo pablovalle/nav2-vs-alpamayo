@@ -1,0 +1,1066 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <worldbody>
+    <geom name="hm_kitchen_back_wall_1173" pos="-6.4 7.45 1.55" euler="0 0 0" material="hm_kitchen_tile" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_42ab9784a6ce" />
+    <geom name="hm_kitchen_backdrop_side_1174" pos="-5.5 4.71 1.55" euler="0 0 0" material="hm_kitchen_tile" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_4de94c303779" />
+    <geom name="hm_kitchen_backdrop_side_1175" pos="-5.5 10.19 1.55" euler="0 0 0" material="hm_kitchen_tile" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_4de94c303779" />
+    <geom name="hm_kitchen_backdrop_cap_1176" pos="-5.5 7.45 -0.04" euler="0 0 0" material="hm_plaster" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_d0d86ea0f285" />
+    <geom name="hm_kitchen_backdrop_cap_1177" pos="-5.5 7.45 3.1" euler="0 0 0" material="hm_plaster" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_d0d86ea0f285" />
+    <body name="hm_mobile_noticeboard" pos="21.58 12.75 0" euler="0 0 0">
+      <geom name="hm_cork_notice_board_1231" pos="0.02 0 1.65" euler="0 0 0" material="hm_cork" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_d7a2359f2ddd" />
+      <geom name="hm_cork_notice_board_1231_col" type="box" pos="0.02 0 1.65" size="0.0175 1.15 0.59" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_board_leg_1233_col" type="cylinder" fromto="0 -1.15 0.1 0 -1.15 1.06" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_board_foot_1234_col" type="cylinder" fromto="-0.22 -1.15 0.06 0.23 -1.15 0.06" size="0.014" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_board_leg_1238_col" type="cylinder" fromto="0 1.15 0.1 0 1.15 1.06" size="0.016" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_board_foot_1239_col" type="cylinder" fromto="-0.22 1.15 0.06 0.23 1.15 0.06" size="0.014" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_mobile_noticeboard_hm_metal_vis" type="mesh" mesh="hm_batch_obj_noticeboard_hm_metal_1" material="hm_metal" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_mobile_noticeboard_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_noticeboard_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <geom name="hm_pedestal_sink_1325" type="cylinder" fromto="5.8 4.6 0.015 5.8 4.6 0.73" size="0.085" group="1" material="hm_white" contype="0" conaffinity="0" />
+    <geom name="hm_white_washbasin_1326" type="ellipsoid" pos="5.8 4.6 0.77" size=".225 .175 .065" material="hm_white" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_pedestal_sink_1331" type="cylinder" fromto="6.48 4.6 0.015 6.48 4.6 0.73" size="0.085" group="1" material="hm_white" contype="0" conaffinity="0" />
+    <geom name="hm_white_washbasin_1332" type="ellipsoid" pos="6.48 4.6 0.77" size=".225 .175 .065" material="hm_white" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_pedestal_sink_1349" type="cylinder" fromto="5.8 8.85 0.015 5.8 8.85 0.73" size="0.085" group="1" material="hm_white" contype="0" conaffinity="0" />
+    <geom name="hm_white_washbasin_1350" type="ellipsoid" pos="5.8 8.85 0.77" size=".225 .175 .065" material="hm_white" group="1" contype="0" conaffinity="0" />
+    <geom name="hm_pedestal_sink_1355" type="cylinder" fromto="6.48 8.85 0.015 6.48 8.85 0.73" size="0.085" group="1" material="hm_white" contype="0" conaffinity="0" />
+    <geom name="hm_white_washbasin_1356" type="ellipsoid" pos="6.48 8.85 0.77" size=".225 .175 .065" material="hm_white" group="1" contype="0" conaffinity="0" />
+    <body name="hm_lounge_high_1" pos="5.57 13.19 0" euler="0 0 -1.5707963">
+      <geom name="hm_tub_upholstery_1491" type="mesh" mesh="hm_tub_2_25" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1493" pos="0 -0.065 0.1845" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_4a0bf056608c" />
+      <geom name="hm_upholstered_lower_body_1493_col" type="box" pos="0 -0.065 0.1845" size="1.0425 0.3075 0.1215" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1494" pos="0 0.045 0.243" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_15cbb4c063c2" />
+      <geom name="hm_continuous_seat_1494_col" type="box" pos="0 0.045 0.243" size="0.94 0.285 0.147" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_high_1_back_col" type="box" pos="0 -0.365 0.441" size="1.065 0.115 0.2295" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_high_1_left_col" type="box" pos="-1.015 0.01 0.36" size="0.085 0.35 0.27" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_high_1_right_col" type="box" pos="1.015 0.01 0.36" size="0.085 0.35 0.27" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_lounge_high_1_hm_piping_vis" type="mesh" mesh="hm_batch_obj_sofa_225_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_lounge_high_1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_sofa_225_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_lounge_high_2" pos="9.17 13.19 0" euler="0 0 1.5707963">
+      <geom name="hm_tub_upholstery_1505" type="mesh" mesh="hm_tub_2_25" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1507" pos="0 -0.065 0.1845" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_4a0bf056608c" />
+      <geom name="hm_upholstered_lower_body_1507_col" type="box" pos="0 -0.065 0.1845" size="1.0425 0.3075 0.1215" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1508" pos="0 0.045 0.243" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_15cbb4c063c2" />
+      <geom name="hm_continuous_seat_1508_col" type="box" pos="0 0.045 0.243" size="0.94 0.285 0.147" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_high_2_back_col" type="box" pos="0 -0.365 0.441" size="1.065 0.115 0.2295" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_high_2_left_col" type="box" pos="-1.015 0.01 0.36" size="0.085 0.35 0.27" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_high_2_right_col" type="box" pos="1.015 0.01 0.36" size="0.085 0.35 0.27" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_lounge_high_2_hm_piping_vis" type="mesh" mesh="hm_batch_obj_sofa_225_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_lounge_high_2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_sofa_225_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_lounge_low_west" pos="7.4 -0.35 0" euler="0 0 -1.5707963">
+      <geom name="hm_tub_upholstery_1519" type="mesh" mesh="hm_tub_2_35" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1521" pos="0 -0.065 0.1845" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_f85e2efcb24e" />
+      <geom name="hm_upholstered_lower_body_1521_col" type="box" pos="0 -0.065 0.1845" size="1.0925 0.3075 0.1215" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1522" pos="0 0.045 0.243" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_63e0fd3014c2" />
+      <geom name="hm_continuous_seat_1522_col" type="box" pos="0 0.045 0.243" size="0.99 0.285 0.147" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_low_west_back_col" type="box" pos="0 -0.365 0.441" size="1.115 0.115 0.2295" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_low_west_left_col" type="box" pos="-1.065 0.01 0.36" size="0.085 0.35 0.27" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_low_west_right_col" type="box" pos="1.065 0.01 0.36" size="0.085 0.35 0.27" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_lounge_low_west_hm_piping_vis" type="mesh" mesh="hm_batch_obj_sofa_235_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_lounge_low_west_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_sofa_235_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_lounge_low_east" pos="11.4 -0.35 0" euler="0 0 1.5707963">
+      <geom name="hm_tub_upholstery_1533" type="mesh" mesh="hm_tub_2_35" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1535" pos="0 -0.065 0.1845" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_f85e2efcb24e" />
+      <geom name="hm_upholstered_lower_body_1535_col" type="box" pos="0 -0.065 0.1845" size="1.0925 0.3075 0.1215" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1536" pos="0 0.045 0.243" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_63e0fd3014c2" />
+      <geom name="hm_continuous_seat_1536_col" type="box" pos="0 0.045 0.243" size="0.99 0.285 0.147" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_low_east_back_col" type="box" pos="0 -0.365 0.441" size="1.115 0.115 0.2295" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_low_east_left_col" type="box" pos="-1.065 0.01 0.36" size="0.085 0.35 0.27" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_lounge_low_east_right_col" type="box" pos="1.065 0.01 0.36" size="0.085 0.35 0.27" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_lounge_low_east_hm_piping_vis" type="mesh" mesh="hm_batch_obj_sofa_235_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_lounge_low_east_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_sofa_235_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_chair_1" pos="6.66 12.14 0" euler="0 0 -0.41887902">
+      <geom name="hm_tub_upholstery_1547" type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1549" pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" />
+      <geom name="hm_upholstered_lower_body_1549_col" type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1550" pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" />
+      <geom name="hm_continuous_seat_1550_col" type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_1_back_col" type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_1_left_col" type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_1_right_col" type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_chair_1_hm_piping_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_chair_1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_chair_2" pos="8.09 12.14 0" euler="0 0 0.48869219">
+      <geom name="hm_tub_upholstery_1558" type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1560" pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" />
+      <geom name="hm_upholstered_lower_body_1560_col" type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1561" pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" />
+      <geom name="hm_continuous_seat_1561_col" type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_2_back_col" type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_2_left_col" type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_2_right_col" type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_chair_2_hm_piping_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_chair_2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_chair_3" pos="6.78 14.4 0" euler="0 0 3.2637657">
+      <geom name="hm_tub_upholstery_1569" type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1571" pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" />
+      <geom name="hm_upholstered_lower_body_1571_col" type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1572" pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" />
+      <geom name="hm_continuous_seat_1572_col" type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_3_back_col" type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_3_left_col" type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_3_right_col" type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_chair_3_hm_piping_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_chair_3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_chair_4" pos="7.97 14.4 0" euler="0 0 3.0019663">
+      <geom name="hm_tub_upholstery_1580" type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1582" pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" />
+      <geom name="hm_upholstered_lower_body_1582_col" type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1583" pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" />
+      <geom name="hm_continuous_seat_1583_col" type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_4_back_col" type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_4_left_col" type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_chair_4_right_col" type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_chair_4_hm_piping_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_chair_4_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_chair_1" pos="8.82 -1.55 0" euler="0 0 -0.20943951">
+      <geom name="hm_tub_upholstery_1591" type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1593" pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" />
+      <geom name="hm_upholstered_lower_body_1593_col" type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1594" pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" />
+      <geom name="hm_continuous_seat_1594_col" type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_1_back_col" type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_1_left_col" type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_1_right_col" type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_chair_1_hm_piping_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_chair_1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_chair_2" pos="9.98 -1.55 0" euler="0 0 0.20943951">
+      <geom name="hm_tub_upholstery_1602" type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1604" pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" />
+      <geom name="hm_upholstered_lower_body_1604_col" type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1605" pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" />
+      <geom name="hm_continuous_seat_1605_col" type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_2_back_col" type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_2_left_col" type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_2_right_col" type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_chair_2_hm_piping_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_chair_2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_chair_3" pos="8.82 0.85 0" euler="0 0 -2.9321531">
+      <geom name="hm_tub_upholstery_1613" type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1615" pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" />
+      <geom name="hm_upholstered_lower_body_1615_col" type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1616" pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" />
+      <geom name="hm_continuous_seat_1616_col" type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_3_back_col" type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_3_left_col" type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_3_right_col" type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_chair_3_hm_piping_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_chair_3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_chair_4" pos="9.98 0.85 0" euler="0 0 2.9321531">
+      <geom name="hm_tub_upholstery_1624" type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1626" pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" />
+      <geom name="hm_upholstered_lower_body_1626_col" type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1627" pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" />
+      <geom name="hm_continuous_seat_1627_col" type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_4_back_col" type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_4_left_col" type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_chair_4_right_col" type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_chair_4_hm_piping_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_chair_4_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_recess_chair_1" pos="22.7 8.05 0" euler="0 0 1.5707963">
+      <geom name="hm_tub_upholstery_1635" type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1637" pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" />
+      <geom name="hm_upholstered_lower_body_1637_col" type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1638" pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" />
+      <geom name="hm_continuous_seat_1638_col" type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_recess_chair_1_back_col" type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_recess_chair_1_left_col" type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_recess_chair_1_right_col" type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_recess_chair_1_hm_piping_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_recess_chair_1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_recess_chair_2" pos="22.7 9.12 0" euler="0 0 1.5707963">
+      <geom name="hm_tub_upholstery_1646" type="mesh" mesh="hm_tub_0_88" material="hm_leather" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_upholstered_lower_body_1648" pos="0 -0.065 0.205" euler="0 0 0" material="hm_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_2cd78947dfe0" />
+      <geom name="hm_upholstered_lower_body_1648_col" type="box" pos="0 -0.065 0.205" size="0.3575 0.3075 0.135" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_continuous_seat_1649" pos="0 0.045 0.27" euler="0 0 0" material="hm_seat_leather" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_71682e3fa7b7" />
+      <geom name="hm_continuous_seat_1649_col" type="box" pos="0 0.045 0.27" size="0.255 0.285 0.165" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_recess_chair_2_back_col" type="box" pos="0 -0.365 0.49" size="0.38 0.115 0.255" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_recess_chair_2_left_col" type="box" pos="-0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_recess_chair_2_right_col" type="box" pos="0.33 0.01 0.4" size="0.085 0.35 0.3" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_recess_chair_2_hm_piping_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_piping_1" material="hm_piping" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_recess_chair_2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_armchair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_1" pos="-2.65 0 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_table_top_1657" pos="0 0 0.74" euler="0 0 0" material="hm_laminate" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_439ecbab255c" />
+      <geom name="hm_cafe_table_top_1657_col" type="box" pos="0 0 0.74" size="1.1955 0.3955 0.02025" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1658_col" type="cylinder" fromto="-1.08 -0.3 0.02 -1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1659_col" type="cylinder" fromto="-1.08 0.3 0.02 -1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1660_col" type="cylinder" fromto="1.08 -0.3 0.02 1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1661_col" type="cylinder" fromto="1.08 0.3 0.02 1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_rect_table_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_1_chair0" pos="-1.9 -0.768 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_1_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_1_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_1_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1662_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1664_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1666_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1668_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_1_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_1_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_1_chair1" pos="-3.4 -0.768 0" euler="0 0 0">
+      <geom name="hm_low_table_1_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_1_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_1_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1670_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1672_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1674_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1676_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_1_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_1_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_1_chair2" pos="-1.9 -4.5924255e-17 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_1_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_1_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_1_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1678_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1680_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1682_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1684_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_1_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_1_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_1_chair3" pos="-3.4 4.5924255e-17 0" euler="0 0 0">
+      <geom name="hm_low_table_1_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_1_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_1_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1686_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1688_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1690_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1692_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_1_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_1_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_1_chair4" pos="-1.9 0.768 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_1_chair4_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_1_chair4_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_1_chair4_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1694_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1696_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1698_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1700_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_1_chair4_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_1_chair4_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_1_chair5" pos="-3.4 0.768 0" euler="0 0 0">
+      <geom name="hm_low_table_1_chair5_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_1_chair5_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_1_chair5_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1702_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1704_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1706_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1708_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_1_chair5_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_1_chair5_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_2" pos="-0.45 0 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_table_top_1710" pos="0 0 0.74" euler="0 0 0" material="hm_laminate" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_439ecbab255c" />
+      <geom name="hm_cafe_table_top_1710_col" type="box" pos="0 0 0.74" size="1.1955 0.3955 0.02025" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1711_col" type="cylinder" fromto="-1.08 -0.3 0.02 -1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1712_col" type="cylinder" fromto="-1.08 0.3 0.02 -1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1713_col" type="cylinder" fromto="1.08 -0.3 0.02 1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1714_col" type="cylinder" fromto="1.08 0.3 0.02 1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_rect_table_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_2_chair0" pos="0.3 -0.768 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_2_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_2_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_2_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1715_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1717_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1719_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1721_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_2_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_2_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_2_chair1" pos="-1.2 -0.768 0" euler="0 0 0">
+      <geom name="hm_low_table_2_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_2_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_2_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1723_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1725_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1727_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1729_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_2_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_2_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_2_chair2" pos="0.3 -4.5924255e-17 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_2_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_2_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_2_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1731_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1733_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1735_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1737_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_2_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_2_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_2_chair3" pos="-1.2 4.5924255e-17 0" euler="0 0 0">
+      <geom name="hm_low_table_2_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_2_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_2_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1739_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1741_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1743_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1745_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_2_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_2_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_2_chair4" pos="0.3 0.768 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_2_chair4_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_2_chair4_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_2_chair4_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1747_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1749_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1751_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1753_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_2_chair4_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_2_chair4_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_2_chair5" pos="-1.2 0.768 0" euler="0 0 0">
+      <geom name="hm_low_table_2_chair5_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_2_chair5_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_2_chair5_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1755_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1757_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1759_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1761_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_2_chair5_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_2_chair5_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_3" pos="1.75 0 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_table_top_1763" pos="0 0 0.74" euler="0 0 0" material="hm_laminate" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_439ecbab255c" />
+      <geom name="hm_cafe_table_top_1763_col" type="box" pos="0 0 0.74" size="1.1955 0.3955 0.02025" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1764_col" type="cylinder" fromto="-1.08 -0.3 0.02 -1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1765_col" type="cylinder" fromto="-1.08 0.3 0.02 -1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1766_col" type="cylinder" fromto="1.08 -0.3 0.02 1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1767_col" type="cylinder" fromto="1.08 0.3 0.02 1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_rect_table_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_3_chair0" pos="2.5 -0.768 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_3_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_3_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_3_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1768_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1770_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1772_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1774_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_3_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_3_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_3_chair1" pos="1 -0.768 0" euler="0 0 0">
+      <geom name="hm_low_table_3_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_3_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_3_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1776_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1778_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1780_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1782_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_3_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_3_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_3_chair2" pos="2.5 -4.5924255e-17 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_3_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_3_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_3_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1784_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1786_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1788_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1790_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_3_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_3_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_3_chair3" pos="1 4.5924255e-17 0" euler="0 0 0">
+      <geom name="hm_low_table_3_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_3_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_3_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1792_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1794_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1796_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1798_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_3_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_3_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_3_chair4" pos="2.5 0.768 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_3_chair4_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_3_chair4_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_3_chair4_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1800_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1802_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1804_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1806_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_3_chair4_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_3_chair4_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_3_chair5" pos="1 0.768 0" euler="0 0 0">
+      <geom name="hm_low_table_3_chair5_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_3_chair5_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_3_chair5_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1808_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1810_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1812_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1814_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_3_chair5_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_3_chair5_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_4" pos="3.95 0 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_table_top_1816" pos="0 0 0.74" euler="0 0 0" material="hm_laminate" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_439ecbab255c" />
+      <geom name="hm_cafe_table_top_1816_col" type="box" pos="0 0 0.74" size="1.1955 0.3955 0.02025" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1817_col" type="cylinder" fromto="-1.08 -0.3 0.02 -1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1818_col" type="cylinder" fromto="-1.08 0.3 0.02 -1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1819_col" type="cylinder" fromto="1.08 -0.3 0.02 1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1820_col" type="cylinder" fromto="1.08 0.3 0.02 1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_4_hm_oak_vis" type="mesh" mesh="hm_batch_obj_rect_table_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_4_chair0" pos="4.7 -0.768 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_4_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_4_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_4_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1821_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1823_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1825_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1827_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_4_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_4_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_4_chair1" pos="3.2 -0.768 0" euler="0 0 0">
+      <geom name="hm_low_table_4_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_4_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_4_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1829_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1831_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1833_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1835_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_4_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_4_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_4_chair2" pos="4.7 -4.5924255e-17 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_4_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_4_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_4_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1837_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1839_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1841_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1843_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_4_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_4_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_4_chair3" pos="3.2 4.5924255e-17 0" euler="0 0 0">
+      <geom name="hm_low_table_4_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_4_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_4_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1845_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1847_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1849_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1851_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_4_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_4_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_4_chair4" pos="4.7 0.768 0" euler="0 0 3.1415927">
+      <geom name="hm_low_table_4_chair4_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_4_chair4_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_4_chair4_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1853_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1855_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1857_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1859_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_4_chair4_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_4_chair4_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_low_table_4_chair5" pos="3.2 0.768 0" euler="0 0 0">
+      <geom name="hm_low_table_4_chair5_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_low_table_4_chair5_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_low_table_4_chair5_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1861_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1863_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1865_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1867_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_low_table_4_chair5_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_low_table_4_chair5_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_2" pos="-0.55 13.35 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_table_top_1869" pos="0 0 0.74" euler="0 0 0" material="hm_laminate" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_439ecbab255c" />
+      <geom name="hm_cafe_table_top_1869_col" type="box" pos="0 0 0.74" size="1.1955 0.3955 0.02025" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1870_col" type="cylinder" fromto="-1.08 -0.3 0.02 -1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1871_col" type="cylinder" fromto="-1.08 0.3 0.02 -1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1872_col" type="cylinder" fromto="1.08 -0.3 0.02 1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1873_col" type="cylinder" fromto="1.08 0.3 0.02 1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_rect_table_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_2_chair0" pos="0.2 12.582 0" euler="0 0 3.1415927">
+      <geom name="hm_high_table_2_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_2_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_2_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1874_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1876_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1878_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1880_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_2_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_2_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_2_chair1" pos="-1.3 12.582 0" euler="0 0 0">
+      <geom name="hm_high_table_2_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_2_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_2_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1882_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1884_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1886_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1888_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_2_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_2_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_2_chair2" pos="0.2 13.35 0" euler="0 0 3.1415927">
+      <geom name="hm_high_table_2_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_2_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_2_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1890_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1892_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1894_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1896_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_2_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_2_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_2_chair3" pos="-1.3 13.35 0" euler="0 0 0">
+      <geom name="hm_high_table_2_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_2_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_2_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1898_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1900_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1902_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1904_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_2_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_2_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_2_chair4" pos="0.2 14.118 0" euler="0 0 3.1415927">
+      <geom name="hm_high_table_2_chair4_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_2_chair4_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_2_chair4_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1906_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1908_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1910_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1912_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_2_chair4_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_2_chair4_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_2_chair5" pos="-1.3 14.118 0" euler="0 0 0">
+      <geom name="hm_high_table_2_chair5_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_2_chair5_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_2_chair5_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1914_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1916_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1918_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1920_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_2_chair5_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_2_chair5_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_3" pos="1.54 13.35 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_table_top_1922" pos="0 0 0.74" euler="0 0 0" material="hm_laminate" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_439ecbab255c" />
+      <geom name="hm_cafe_table_top_1922_col" type="box" pos="0 0 0.74" size="1.1955 0.3955 0.02025" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1923_col" type="cylinder" fromto="-1.08 -0.3 0.02 -1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1924_col" type="cylinder" fromto="-1.08 0.3 0.02 -1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1925_col" type="cylinder" fromto="1.08 -0.3 0.02 1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1926_col" type="cylinder" fromto="1.08 0.3 0.02 1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_rect_table_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_3_chair0" pos="2.29 12.582 0" euler="0 0 3.1415927">
+      <geom name="hm_high_table_3_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_3_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_3_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1927_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1929_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1931_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1933_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_3_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_3_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_3_chair1" pos="0.79 12.582 0" euler="0 0 0">
+      <geom name="hm_high_table_3_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_3_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_3_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1935_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1937_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1939_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1941_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_3_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_3_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_3_chair2" pos="2.29 13.35 0" euler="0 0 3.1415927">
+      <geom name="hm_high_table_3_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_3_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_3_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1943_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1945_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1947_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1949_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_3_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_3_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_3_chair3" pos="0.79 13.35 0" euler="0 0 0">
+      <geom name="hm_high_table_3_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_3_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_3_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1951_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1953_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1955_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1957_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_3_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_3_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_3_chair4" pos="2.29 14.118 0" euler="0 0 3.1415927">
+      <geom name="hm_high_table_3_chair4_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_3_chair4_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_3_chair4_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1959_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1961_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1963_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1965_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_3_chair4_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_3_chair4_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_3_chair5" pos="0.79 14.118 0" euler="0 0 0">
+      <geom name="hm_high_table_3_chair5_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_3_chair5_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_3_chair5_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1967_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1969_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1971_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1973_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_3_chair5_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_3_chair5_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_4" pos="3.65 13.35 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_table_top_1975" pos="0 0 0.74" euler="0 0 0" material="hm_laminate" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_439ecbab255c" />
+      <geom name="hm_cafe_table_top_1975_col" type="box" pos="0 0 0.74" size="1.1955 0.3955 0.02025" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1976_col" type="cylinder" fromto="-1.08 -0.3 0.02 -1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1977_col" type="cylinder" fromto="-1.08 0.3 0.02 -1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1978_col" type="cylinder" fromto="1.08 -0.3 0.02 1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_timber_leg_1979_col" type="cylinder" fromto="1.08 0.3 0.02 1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_4_hm_oak_vis" type="mesh" mesh="hm_batch_obj_rect_table_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_4_chair0" pos="4.4 12.582 0" euler="0 0 3.1415927">
+      <geom name="hm_high_table_4_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_4_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_4_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1980_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1982_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1984_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1986_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_4_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_4_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_4_chair1" pos="2.9 12.582 0" euler="0 0 0">
+      <geom name="hm_high_table_4_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_4_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_4_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1988_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1990_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1992_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1994_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_4_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_4_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_4_chair2" pos="4.4 13.35 0" euler="0 0 3.1415927">
+      <geom name="hm_high_table_4_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_4_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_4_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1996_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_1998_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2000_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2002_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_4_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_4_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_4_chair3" pos="2.9 13.35 0" euler="0 0 0">
+      <geom name="hm_high_table_4_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_4_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_4_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2004_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2006_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2008_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2010_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_4_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_4_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_4_chair4" pos="4.4 14.118 0" euler="0 0 3.1415927">
+      <geom name="hm_high_table_4_chair4_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_4_chair4_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_4_chair4_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2012_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2014_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2016_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2018_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_4_chair4_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_4_chair4_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_high_table_4_chair5" pos="2.9 14.118 0" euler="0 0 0">
+      <geom name="hm_high_table_4_chair5_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_high_table_4_chair5_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_high_table_4_chair5_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2020_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2022_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2024_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2026_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_high_table_4_chair5_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_high_table_4_chair5_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_1" pos="-2.2 6.55 0" euler="0 0 0">
+      <geom name="hm_round_table_top_2028" type="cylinder" fromto="0 0 0.72 0 0 0.755" size="0.5" group="1" material="hm_table_oak" contype="0" conaffinity="0" />
+      <geom name="hm_round_table_top_2028_col" type="cylinder" fromto="0 0 0.72 0 0 0.755" size="0.5" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_metal_pedestal_2029" type="cylinder" fromto="0 0 0.025 0 0 0.73" size="0.045" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_table_metal_pedestal_2029_col" type="cylinder" fromto="0 0 0.025 0 0 0.73" size="0.045" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_round_base_2030" type="cylinder" fromto="0 0 0.008 0 0 0.035" size="0.28" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_table_round_base_2030_col" type="cylinder" fromto="0 0 0.008 0 0 0.035" size="0.28" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_cafe_round_1_chair0" pos="-1.27 6.55 0" euler="0 0 3.1415927">
+      <geom name="hm_cafe_round_1_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_1_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_1_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2031_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2033_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2035_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2037_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_1_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_1_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_1_chair1" pos="-3.13 6.55 0" euler="0 0 0">
+      <geom name="hm_cafe_round_1_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_1_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_1_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2039_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2041_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2043_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2045_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_1_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_1_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_1_chair2" pos="-2.2 7.48 0" euler="0 0 -1.5707963">
+      <geom name="hm_cafe_round_1_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_1_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_1_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2047_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2049_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2051_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2053_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_1_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_1_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_1_chair3" pos="-2.2 5.62 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_round_1_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_1_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_1_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2055_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2057_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2059_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2061_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_1_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_1_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_2" pos="-2.2 9.3 0" euler="0 0 0">
+      <geom name="hm_round_table_top_2063" type="cylinder" fromto="0 0 0.72 0 0 0.755" size="0.5" group="1" material="hm_table_oak" contype="0" conaffinity="0" />
+      <geom name="hm_round_table_top_2063_col" type="cylinder" fromto="0 0 0.72 0 0 0.755" size="0.5" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_metal_pedestal_2064" type="cylinder" fromto="0 0 0.025 0 0 0.73" size="0.045" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_table_metal_pedestal_2064_col" type="cylinder" fromto="0 0 0.025 0 0 0.73" size="0.045" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_round_base_2065" type="cylinder" fromto="0 0 0.008 0 0 0.035" size="0.28" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_table_round_base_2065_col" type="cylinder" fromto="0 0 0.008 0 0 0.035" size="0.28" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_cafe_round_2_chair0" pos="-1.27 9.3 0" euler="0 0 3.1415927">
+      <geom name="hm_cafe_round_2_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_2_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_2_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2066_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2068_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2070_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2072_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_2_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_2_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_2_chair1" pos="-3.13 9.3 0" euler="0 0 0">
+      <geom name="hm_cafe_round_2_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_2_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_2_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2074_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2076_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2078_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2080_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_2_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_2_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_2_chair2" pos="-2.2 10.23 0" euler="0 0 -1.5707963">
+      <geom name="hm_cafe_round_2_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_2_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_2_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2082_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2084_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2086_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2088_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_2_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_2_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_2_chair3" pos="-2.2 8.37 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_round_2_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_2_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_2_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2090_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2092_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2094_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2096_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_2_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_2_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_3" pos="0.42 6.55 0" euler="0 0 0">
+      <geom name="hm_round_table_top_2098" type="cylinder" fromto="0 0 0.72 0 0 0.755" size="0.5" group="1" material="hm_table_oak" contype="0" conaffinity="0" />
+      <geom name="hm_round_table_top_2098_col" type="cylinder" fromto="0 0 0.72 0 0 0.755" size="0.5" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_metal_pedestal_2099" type="cylinder" fromto="0 0 0.025 0 0 0.73" size="0.045" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_table_metal_pedestal_2099_col" type="cylinder" fromto="0 0 0.025 0 0 0.73" size="0.045" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_round_base_2100" type="cylinder" fromto="0 0 0.008 0 0 0.035" size="0.28" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_table_round_base_2100_col" type="cylinder" fromto="0 0 0.008 0 0 0.035" size="0.28" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_cafe_round_3_chair0" pos="1.35 6.55 0" euler="0 0 3.1415927">
+      <geom name="hm_cafe_round_3_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_3_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_3_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2101_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2103_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2105_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2107_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_3_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_3_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_3_chair1" pos="-0.51 6.55 0" euler="0 0 0">
+      <geom name="hm_cafe_round_3_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_3_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_3_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2109_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2111_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2113_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2115_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_3_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_3_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_3_chair2" pos="0.42 7.48 0" euler="0 0 -1.5707963">
+      <geom name="hm_cafe_round_3_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_3_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_3_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2117_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2119_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2121_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2123_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_3_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_3_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_3_chair3" pos="0.42 5.62 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_round_3_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_3_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_3_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2125_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2127_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2129_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2131_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_3_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_3_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_4" pos="0.35 9.3 0" euler="0 0 0">
+      <geom name="hm_round_table_top_2133" type="cylinder" fromto="0 0 0.72 0 0 0.755" size="0.5" group="1" material="hm_table_oak" contype="0" conaffinity="0" />
+      <geom name="hm_round_table_top_2133_col" type="cylinder" fromto="0 0 0.72 0 0 0.755" size="0.5" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_metal_pedestal_2134" type="cylinder" fromto="0 0 0.025 0 0 0.73" size="0.045" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_table_metal_pedestal_2134_col" type="cylinder" fromto="0 0 0.025 0 0 0.73" size="0.045" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_table_round_base_2135" type="cylinder" fromto="0 0 0.008 0 0 0.035" size="0.28" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_table_round_base_2135_col" type="cylinder" fromto="0 0 0.008 0 0 0.035" size="0.28" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_cafe_round_4_chair0" pos="1.28 9.3 0" euler="0 0 3.1415927">
+      <geom name="hm_cafe_round_4_chair0_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_4_chair0_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_4_chair0_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2136_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2138_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2140_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2142_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_4_chair0_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_4_chair0_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_4_chair1" pos="-0.58 9.3 0" euler="0 0 0">
+      <geom name="hm_cafe_round_4_chair1_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_4_chair1_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_4_chair1_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2144_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2146_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2148_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2150_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_4_chair1_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_4_chair1_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_4_chair2" pos="0.35 10.23 0" euler="0 0 -1.5707963">
+      <geom name="hm_cafe_round_4_chair2_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_4_chair2_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_4_chair2_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2152_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2154_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2156_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2158_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_4_chair2_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_4_chair2_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_cafe_round_4_chair3" pos="0.35 8.37 0" euler="0 0 1.5707963">
+      <geom name="hm_cafe_round_4_chair3_shell" type="mesh" mesh="hm_moulded_chair_shell" material="hm_chair" contype="0" conaffinity="0" group="1" />
+      <geom name="hm_cafe_round_4_chair3_seat_col" type="box" pos="0 0 .445" size=".22 .215 .0125" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_cafe_round_4_chair3_back_col" type="box" pos="-.27 0 .66" size=".016 .215 .18" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2160_col" type="cylinder" fromto="-0.21 -0.21 0.025 -0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2162_col" type="cylinder" fromto="-0.21 0.21 0.025 -0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2164_col" type="cylinder" fromto="0.21 -0.21 0.025 0.15 -0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_chair_leg_2166_col" type="cylinder" fromto="0.21 0.21 0.025 0.15 0.15 0.43" size="0.022" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_cafe_round_4_chair3_hm_oak_vis" type="mesh" mesh="hm_batch_obj_chair_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_hm_cafe_round_4_chair3_hm_rubber_vis" type="mesh" mesh="hm_batch_obj_chair_hm_rubber_1" material="hm_rubber" group="1" contype="0" conaffinity="0" />
+    </body>
+    <geom name="hm_bar_front_2171" pos="3.65 6.69 0.51" euler="0 0 0" material="hm_white" group="1" contype="0" conaffinity="0" type="box" size="0.11 2.54 0.51" />
+    <geom name="hm_black_bar_worktop_2172" pos="3.81 6.69 1.02" euler="0 0 0" material="hm_black" group="1" contype="0" conaffinity="0" type="box" size="0.415 2.59 0.0225" />
+    <geom name="hm_fridge_door_glass_2185" pos="3.78 9.6 1.17" euler="0 0 0" material="hm_glass" group="1" contype="0" conaffinity="0" type="box" size="0.006 0.27 0.885" />
+    <geom name="hm_fridge_door_glass_2189" pos="3.78 10.18 1.17" euler="0 0 0" material="hm_glass" group="1" contype="0" conaffinity="0" type="box" size="0.006 0.27 0.885" />
+    <geom name="hm_pastry_case_2228" pos="3.83 8.5 1.38" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_0b48ed390c5e" />
+    <body name="hm_vending_coffee" pos="-4.06 11.95 0" euler="0 0 0">
+      <geom name="hm_vending_machine_2363" pos="0 0 0.99" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_74c1d8bd4554" />
+      <geom name="hm_vending_machine_2363_col" type="box" pos="0 0 0.99" size="0.435 0.365 0.985" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_coffee_front_correct_orientation_2364" type="mesh" mesh="hm_panel_6c86e7bec8e744" material="hm_coffee_face" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_vending_trim_2365" pos="0.449 -0.37 1" euler="0 0 0" material="hm_metal" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_6b5b366f3529" />
+      <geom name="hm_vending_trim_2366" pos="0.449 0.37 1" euler="0 0 0" material="hm_metal" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_6b5b366f3529" />
+    </body>
+    <body name="hm_vending_snack" pos="-4.06 12.97 0" euler="0 0 0">
+      <geom name="hm_vending_machine_2367" pos="0 0 0.99" euler="0 0 0" material="hm_frame" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_c25d3abaf097" />
+      <geom name="hm_vending_machine_2367_col" type="box" pos="0 0 0.99" size="0.465 0.475 0.985" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_reflection_free_real_stock_2368" type="mesh" mesh="hm_panel_3f44238eaeb32f" material="hm_snack_stock" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_actual_machine_controls_2369" type="mesh" mesh="hm_panel_f462faeddd7b77" material="hm_snack_controls" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_snack_collection_tray_2370" pos="0.499 -0.11 0.28" euler="0 0 0" material="hm_black" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_c219f07e13c8" />
+      <geom name="hm_vending_trim_2371" pos="0.479 -0.48 1" euler="0 0 0" material="hm_metal" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_6b5b366f3529" />
+      <geom name="hm_vending_trim_2372" pos="0.479 0.48 1" euler="0 0 0" material="hm_metal" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_6b5b366f3529" />
+    </body>
+    <body name="hm_stored_queue_post_0" pos="-4.04 13.72 0" euler="0 0 0">
+      <geom name="hm_stored_queue_post_2373" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_post_2373_col" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_stored_queue_base_2374" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_base_2374_col" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_stored_queue_post_1" pos="-4.04 13.94 0" euler="0 0 0">
+      <geom name="hm_stored_queue_post_2375" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_post_2375_col" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_stored_queue_base_2376" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_base_2376_col" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_stored_queue_post_2" pos="-4.04 14.16 0" euler="0 0 0">
+      <geom name="hm_stored_queue_post_2377" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_post_2377_col" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_stored_queue_base_2378" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_base_2378_col" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_stored_queue_post_3" pos="-4.04 14.38 0" euler="0 0 0">
+      <geom name="hm_stored_queue_post_2379" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_post_2379_col" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_stored_queue_base_2380" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_base_2380_col" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_stored_queue_post_4" pos="-4.04 14.6 0" euler="0 0 0">
+      <geom name="hm_stored_queue_post_2381" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_post_2381_col" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_stored_queue_base_2382" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_base_2382_col" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_stored_queue_post_5" pos="-4.04 14.82 0" euler="0 0 0">
+      <geom name="hm_stored_queue_post_2383" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_post_2383_col" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_stored_queue_base_2384" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_base_2384_col" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_stored_queue_post_6" pos="-4.04 15.04 0" euler="0 0 0">
+      <geom name="hm_stored_queue_post_2385" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_post_2385_col" type="cylinder" fromto="0 0 0.025 0 0 0.93" size="0.025" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_stored_queue_base_2386" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="1" material="hm_frame" contype="0" conaffinity="0" />
+      <geom name="hm_stored_queue_base_2386_col" type="cylinder" fromto="0 0 0.006 0 0 0.026" size="0.14" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+    </body>
+    <body name="hm_board_bins_0_black" pos="21.35 14.13 0" euler="0 0 0">
+      <geom name="hm_recycling_bin_2387" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_bin_2387_col" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_recycling_lid_2389_col" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_base_ring_2391" type="cylinder" fromto="0 0 0.025 0 0 0.038" size="0.136" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_hm_board_bins_0_black_hm_black_vis" type="mesh" mesh="hm_batch_obj_recycling_bin_black_hm_black_1" material="hm_black" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_board_bins_1_red" pos="21.35 14.43 0" euler="0 0 0">
+      <geom name="hm_recycling_bin_2392" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_bin_2392_col" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_liner_rim_2393" type="cylinder" fromto="0 0 0.61 0 0 0.635" size="0.138" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2394" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="1" material="hm_red" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2394_col" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_hole_2395" type="cylinder" fromto="0 0 0.7555 0 0 0.757" size="0.101" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_bin_base_ring_2396" type="cylinder" fromto="0 0 0.025 0 0 0.038" size="0.136" group="1" material="hm_metal" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_board_bins_2_blue" pos="21.35 14.73 0" euler="0 0 0">
+      <geom name="hm_recycling_bin_2397" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_bin_2397_col" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_liner_rim_2398" type="cylinder" fromto="0 0 0.61 0 0 0.635" size="0.138" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2399" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="1" material="hm_blue" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2399_col" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_hole_2400" type="cylinder" fromto="0 0 0.7555 0 0 0.757" size="0.101" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_bin_base_ring_2401" type="cylinder" fromto="0 0 0.025 0 0 0.038" size="0.136" group="1" material="hm_metal" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_board_bins_3_yellow" pos="21.35 15.03 0" euler="0 0 0">
+      <geom name="hm_recycling_bin_2402" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_bin_2402_col" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_liner_rim_2403" type="cylinder" fromto="0 0 0.61 0 0 0.635" size="0.138" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2404" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="1" material="hm_yellow" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2404_col" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_hole_2405" type="cylinder" fromto="0 0 0.7555 0 0 0.757" size="0.101" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_bin_base_ring_2406" type="cylinder" fromto="0 0 0.025 0 0 0.038" size="0.136" group="1" material="hm_metal" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_wood_bins_0_red" pos="9.3 3.3 0" euler="0 0 0">
+      <geom name="hm_recycling_bin_2407" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_bin_2407_col" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_liner_rim_2408" type="cylinder" fromto="0 0 0.61 0 0 0.635" size="0.138" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2409" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="1" material="hm_red" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2409_col" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_hole_2410" type="cylinder" fromto="0 0 0.7555 0 0 0.757" size="0.101" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_bin_base_ring_2411" type="cylinder" fromto="0 0 0.025 0 0 0.038" size="0.136" group="1" material="hm_metal" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_wood_bins_1_yellow" pos="9.6 3.3 0" euler="0 0 0">
+      <geom name="hm_recycling_bin_2412" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_bin_2412_col" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_liner_rim_2413" type="cylinder" fromto="0 0 0.61 0 0 0.635" size="0.138" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2414" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="1" material="hm_yellow" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2414_col" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_hole_2415" type="cylinder" fromto="0 0 0.7555 0 0 0.757" size="0.101" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_bin_base_ring_2416" type="cylinder" fromto="0 0 0.025 0 0 0.038" size="0.136" group="1" material="hm_metal" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_wood_bins_2_black" pos="9.9 3.3 0" euler="0 0 0">
+      <geom name="hm_recycling_bin_2417" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_bin_2417_col" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_recycling_lid_2419_col" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_base_ring_2421" type="cylinder" fromto="0 0 0.025 0 0 0.038" size="0.136" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_hm_wood_bins_2_black_hm_black_vis" type="mesh" mesh="hm_batch_obj_recycling_bin_black_hm_black_1" material="hm_black" group="1" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_wood_bins_3_blue" pos="10.2 3.3 0" euler="0 0 0">
+      <geom name="hm_recycling_bin_2422" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="1" material="hm_metal" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_bin_2422_col" type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_liner_rim_2423" type="cylinder" fromto="0 0 0.61 0 0 0.635" size="0.138" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2424" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="1" material="hm_blue" contype="0" conaffinity="0" />
+      <geom name="hm_recycling_lid_2424_col" type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_bin_hole_2425" type="cylinder" fromto="0 0 0.7555 0 0 0.757" size="0.101" group="1" material="hm_black" contype="0" conaffinity="0" />
+      <geom name="hm_bin_base_ring_2426" type="cylinder" fromto="0 0 0.025 0 0 0.038" size="0.136" group="1" material="hm_metal" contype="0" conaffinity="0" />
+    </body>
+    <body name="hm_collection_box" pos="8.99 3.19 0" euler="0 0 0">
+      <geom name="hm_collection_real_print_2469" type="mesh" mesh="hm_panel_b63a400da067b9" material="hm_collection_label" group="1" contype="0" conaffinity="0" />
+      <geom name="hm_collection_box_col_2470" type="box" pos="0 0 0.44" size="0.125 0.13 0.44" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" />
+      <geom name="hm_hm_collection_box_hm_white_vis" type="mesh" mesh="hm_batch_obj_collection_box_hm_white_1" material="hm_white" group="1" contype="0" conaffinity="0" />
+    </body>
+    <geom name="hm_batch_furniture_root_hm_metal_1" type="mesh" mesh="hm_batch_furniture_root_hm_metal_1" material="hm_metal" group="1" contype="0" conaffinity="0" />
+  </worldbody>
+</mujocoinclude>

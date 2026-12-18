@@ -1,0 +1,28 @@
+# Walk policy from go2-paola, in policy joint order.
+simulation_dt: 0.002
+control_decimation: 10
+joints: [FR_hip_joint, FR_thigh_joint, FR_calf_joint,
+         FL_hip_joint, FL_thigh_joint, FL_calf_joint,
+         RR_hip_joint, RR_thigh_joint, RR_calf_joint,
+         RL_hip_joint, RL_thigh_joint, RL_calf_joint]
+default_angles: [0.0, 0.8, -1.5, 0.0, 0.8, -1.5, 0.0, 1.0, -1.5, 0.0, 1.0, -1.5]
+initial_height_m: 0.32
+fall_height_m: 0.16
+laser_height_m: 0.27
+angular_velocity_scale: 0.25
+command_scale: [2.0, 2.0, 0.25]
+joint_velocity_scale: 0.05
+action_scale: 0.25
+target_step_limit: 0.1
+stiffness: 40.0
+stiffness_scale: 20.0
+stiffness_range: [20.0, 60.0]
+damping_scale: 0.2
+effort_limits: [23.7, 23.7, 45.43, 23.7, 23.7, 45.43, 23.7, 23.7, 45.43, 23.7, 23.7, 45.43]
+motor_speed_limit: 30.0
+limits:
+  min_vx: -0.3
+  max_vx: 0.4
+  max_vy: 0.3
+  max_wz: 0.5
+  cmd_timeout_s: 0.5

@@ -1,0 +1,22 @@
+# Map coordinates start in the bottom-left of the grid. Grid coordinates start in the top-left.
+resolution_m: 1.0
+start: entrance
+places:
+  entrance:
+    x: 2
+    y: 2
+    pose: {x: 2.5, y: 2.5, yaw: 0}
+    aliases: [entrada, sarrera]
+    names: {en: the entrance, es: entrada, es_art: la, eu: sarrera}
+  library:
+    x: 7
+    y: 2
+    pose: {x: 7.5, y: 2.5, yaw: 0}
+    aliases: [biblioteca, liburutegia]
+    names: {en: the library, es: biblioteca, es_art: la, eu: liburutegi}
+grid: |
+  ##########
+  #........#
+  #........#
+  #........#
+  ##########

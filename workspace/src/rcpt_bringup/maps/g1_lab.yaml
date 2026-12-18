@@ -1,0 +1,45 @@
+# Robotics lab, for rehearsing escorts on the G1 (not the demo site). Nav2 map: g1_lab/map.yaml, built 2026-10-28 from
+# mapping_lab_152522 (docs/g1_robot_day_2026-10-28.md). `pose` = where the robot stood at each spot announced while
+# mapping (eval/g1/find_spots.py, map frame; the entrance = where mapping began, the map origin). The spots are not
+# real rooms: they were named on 2026-11-04 to rehearse escorts (spot 1 secretariat, 2 library, 3 classroom,
+# 4 cafeteria); the old "spot N" names stay as aliases.
+# The grid is generated, not drawn: `python3 eval/g1/place_grid.py src/rcpt_bringup/maps/g1_lab/map.yaml
+# ~/.local/share/datasets/g1/2026-10-28/map_lab/spots.json --cell 1.0 --start-pose 0 0`, then renamed: 1 m cells along
+# the lab's walls (61.3 deg from the map's x axis), free where the map is >= 70 % known free and <= 2 % occupied.
+# Spot 1 (the secretariat) sits on a blocked cell and was moved one cell over. `names` format: example_floor.yaml.
+# Basque unreviewed.
+resolution_m: 1.0
+start: entrance
+places:
+  entrance:    {x: 3,  y: 4, pose: {x: 0.0,  y: 0.0,  yaw: 0},
+                aliases: [entrada, sarrera, "start", "start point", "starting point", "punto de salida", abiapuntua],
+                names: {en: the entrance, es: entrada, es_art: la, eu: sarrera}}
+  secretariat: {x: 7,  y: 4, pose: {x: 2.34, y: 2.59, yaw: 71},
+                aliases: [secretaría, secretaria, idazkaritza, "front desk", office, "spot 1", "spot one", "punto 1",
+                          "punto uno", "1. puntua", "lehen puntua"],
+                names: {en: the secretariat, es: secretaría, es_art: la, eu: idazkaritza}}
+  library:     {x: 10, y: 2, pose: {x: 1.14, y: 6.69, yaw: -119},
+                aliases: [biblioteca, liburutegia, "spot 2", "spot two", "punto 2", "punto dos", "2. puntua",
+                          "bigarren puntua"],
+                names: {en: the library, es: biblioteca, es_art: la, eu: liburutegi}}
+  classroom:   {x: 7,  y: 2, pose: {x: 0.48, y: 4.26, yaw: 105},
+                aliases: [aula, clase, ikasgela, "spot 3", "spot three", "punto 3", "punto tres", "3. puntua",
+                          "hirugarren puntua"],
+                names: {en: the classroom, es: aula, es_art: el, eu: ikasgela}}
+  cafeteria:   {x: 10, y: 5, pose: {x: 4.58, y: 5.51, yaw: 45},
+                aliases: [cafetería, cafeteria, cafe, café, kafetegia, kafetegi, "spot 4", "spot four", "punto 4",
+                          "punto cuatro", "4. puntua", "laugarren puntua"],
+                names: {en: the cafeteria, es: cafetería, es_art: la, eu: kafetegi}}
+grid: |
+  #########################
+  ##########..###..########
+  ###.###.#..####...#######
+  #..........####...#######
+  #.................#######
+  #.....##.......##......##
+  #########.##..###.#.....#
+  #####.##############.#.##
+  ####.########...##...####
+  ##########.####.#########
+  #####.#.#####...#########
+  #########################

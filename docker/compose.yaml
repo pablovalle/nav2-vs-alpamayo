@@ -8,11 +8,8 @@ services:
       dockerfile: docker/Dockerfile
       target: alpamayo
       args:
-        SOURCE_STAGE: "${SOURCE_STAGE:-remote_checkout}"
         HOST_UID: "${HOST_UID:-1000}"
         HOST_GID: "${HOST_GID:-1000}"
-      secrets:
-        - github_token
     init: true
     environment:
       HF_TOKEN: "${HF_TOKEN:-}"
@@ -42,11 +39,8 @@ services:
       dockerfile: docker/Dockerfile
       target: experiment
       args:
-        SOURCE_STAGE: "${SOURCE_STAGE:-remote_checkout}"
         HOST_UID: "${HOST_UID:-1000}"
         HOST_GID: "${HOST_GID:-1000}"
-      secrets:
-        - github_token
     init: true
     shm_size: "4gb"
     stop_signal: SIGINT
@@ -90,10 +84,6 @@ services:
       - "${ALPAMAYO_JOBS:-1}"
       - --video-mode
       - first
-
-secrets:
-  github_token:
-    environment: GITHUB_TOKEN
 
 volumes:
   huggingface:

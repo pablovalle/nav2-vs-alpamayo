@@ -1,0 +1,8 @@
+{
+  "robot": "g1",
+  "depth_camera": true,
+  "nlu_backend": "rule",
+  "case_timeout_wall_s": 1200,
+  "record_trajectory": true,
+  "video": "off"
+}

@@ -1,0 +1,564 @@
+schema: 2
+name: hall_mu
+units: metres
+seed: 20261130
+frame: hall_fitted_Z_up_metres
+geometry_source: 'data/go2/survey.json: pass02 manufacturer deskewed returns; photo-constrained procedural
+  completion'
+notes:
+- Procedural reconstruction from measured returns and manually reviewed RGB; no calibrated RGB-LiDAR projection.
+- Pass01 is visual/complementary evidence, not a globally fused metric cloud.
+- Public-hall envelope and filled occluded surfaces are inferred; upper heights are visually estimated.
+- No people, movable queue belts, campaign boards or reflection ghosts are permanent colliders.
+- hall_mu2 is the primary visual survey; room semantics and furnishings updated without merging the two
+  lidar passes.
+- Heights and exterior distances remain visual estimates, not additional surveyed measurements.
+envelope:
+  xmin: -4.6
+  xmax: 21.85
+  ymin: -2.6
+  ymax: 15.4
+  ceiling_z: 4.7
+  atrium_x: 14.5
+  atrium_roof_z: 10.65
+  wall_thickness: 0.16
+  source: pass02 fitted planes and photographs M001,M002,M005,M017,M055; N001,N002,N043,N055
+  status: inferred_lidar_fit_and_visual_completion
+  height_status: main_height_retained_near_v1; two gallery levels observed; upper cap height estimated
+  plan_uncertainty_m: 0.6
+  south_glazing_note: set 1.30 m farther toward the courtyard (-2.60 m) to widen Pasillo 2 and give breathing room around the low lounge
+floor:
+  tile_size: 0.6
+  grout: 0.002
+  source: measured floor plane; M007,M009,M045 texture and tile grid
+  tile_size_status: estimated_visual
+  timber_patch:
+  - -4.5
+  - 3.55
+  - 3.55
+  - 10.85
+  timber_patch_status: inferred_from_G02_000491,G02_000536_and_mobile_M081
+  bleacher_landing_x: 13.75
+  bleacher_landing_source: Real_images/Sofas_y_escaleras.webp; depth visually estimated from the bottom step
+columns:
+  x:
+  - -4.45
+  - 3.65
+  - 14.5
+  - 21.72
+  y:
+  - -2.45
+  - 3.55
+  - 10.0
+  - 15.25
+  width: 0.28
+  source: LiDAR vertical clusters, M005,M017,M073
+  status: fitted_grid_with_visually_estimated_I_profile
+  omit:
+  - - -4.45
+    - 3.55
+  - - -4.45
+    - 10.0
+  - - 21.72
+    - 3.55
+  - - 21.72
+    - 10.0
+  - - 3.65
+    - 10.0
+  cafe_approach_xy: [3.74, 10.61]
+  cafe_approach_source: Real_images/Cafeteria_1.webp through Cafeteria_3.webp; offset from the nearby vertical returns to clear the pass02 trajectory
+reference_views:
+  - name: hall_pasillo_1_parking
+    eye: [17.6, 14.65, 1.65]
+    target: [-4.06, 12.45, 1.50]
+    fovy: 52
+  - name: hall_pasillo_2_recepcion
+    eye: [20.45, 1.72, 1.65]
+    target: [7.6, 1.25, 1.0]
+    fovy: 57
+  - name: hall_pasillo_2_entrada
+    eye: [18.3, -0.75, 1.65]
+    target: [8.6, 1.5, 1.0]
+    fovy: 59
+  - name: hall_cafe_approach
+    eye: [1.35, 11.6, 1.6]
+    target: [3.75, 8.8, 1.28]
+    fovy: 58
+  - name: hall_sofas_pasillo_1
+    eye: [10.9, 10.95, 2.45]
+    target: [7.4, 13.45, 0.55]
+    fovy: 52
+  - name: hall_sofas_pasillo_2
+    eye: [4.50, 3.14, 1.51]
+    target: [9.01, 1.07, 0.88]
+    fovy: 51
+  - name: hall_reception_seats
+    eye: [19.25, 6.85, 1.6]
+    target: [22.7, 8.55, 0.85]
+    fovy: 52
+  - name: hall_parking_extinguisher
+    eye: [18.75, 12.35, 1.65]
+    target: [20.90, 15.26, 1.0]
+    fovy: 55
+  - name: hall_stair_landing
+    eye: [15.5, 6.7, 1.6]
+    target: [11.4, 6.7, 0.65]
+    fovy: 58
+glazing:
+  mullion_spacing: 1.35
+  parking_fire_pier:
+    start_x: 20.48
+    height: 3.35
+    source: Real_images/Pared_entrada.webp and M001/M037; pier width visually estimated
+  door_height: 2.75
+  transoms:
+  - 2.85
+  - 4.65
+  - 7.65
+  tint:
+  - 0.68
+  - 0.82
+  - 0.9
+  - 0.11
+  source: M008,M010,M029,M037,M055,M093; N013,N016,N055,U01_001382
+  status: observed_visual_geometry_fitted_envelope_estimated_bay_spacing
+  entrances:
+  - id: main_entry
+    side: low_y
+    center_x: 17.75
+    width: 4.6
+    leaves: 4
+    open_leaf: -1
+  - id: rear_entry
+    side: high_y
+    center_x: 17.3
+    width: 4.3
+    leaves: 4
+    open_leaf: -1
+  - id: cafe_entry
+    side: low_y
+    center_x: -0.55
+    width: 2.4
+    leaves: 2
+    open_leaf: -1
+wood_pod:
+  wall_y: 3.55
+  x0: 3.65
+  x1: 6.75
+  rear_wall_y: 9.9
+  rear_x0: 3.65
+  height: 3.05
+  wc_openings:
+  - - 5.45
+    - 6.45
+  source: P03-P07 footprint; N008,N035-N038; inward vestibules constrained to service pod east of bar
+    back
+  status: inferred_lidar_fit
+  height_status: estimated_visual
+  open_washrooms: true
+  door_swing: inward_static_open_leaf
+bleachers:
+  bounds:
+  - 6.75
+  - 11.85
+  - 3.55
+  - 9.9
+  rows: 6
+  rise: 0.34
+  back_height: 3.05
+  side_parapet: 0.7
+  source: pass02 O19 and M031-M034,M085
+  status: fitted_footprint_visual_step_geometry
+  height_status: estimated_visual
+cafe:
+  counter_x: 3.65
+  fridge_front_x: 3.74
+  fridge_recess_back_x: 4.54
+  counter_y:
+  - 4.15
+  - 10.55
+  counter_height: 1.02
+  canopy_z: 3.12
+  canopy_bounds:
+  - -4.5
+  - 6.6
+  - 3.55
+  - 11.0
+  source: N019-N029 bar/front, display, double fridge and separate opposite kitchen; dimensions constrained
+    by previous floor/planes and visually adjusted
+  status: bar at positive X, separate kitchen on opposite negative-X wall; visual dimensions constrained
+    by existing lidar footprint
+  kitchen_wall_x: -4.6
+  kitchen_opening_y:
+  - 4.75
+  - 10.15
+  bar_back_x: 5.32
+  kitchen_hood_y:
+  - 7.3
+  - 9.95
+  kitchen_sink_y:
+  - 6.65
+  - 9.9
+  bar_back_y:
+  - 4.15
+  - 9.8
+reception:
+  wall_x: 21.78
+  y:
+  - -2.3
+  - 3.55
+  height: 2.6
+  opening_y:
+  - 0.1
+  - 3.1
+  opening_z:
+  - 0.9
+  - 2.1
+  shutter_closed: true
+  source: N002,N005,N006,N013; existing lidar X plane
+  status: X plane retained from lidar; facade proportions visually revised from N002,N005; height/width
+    not surveyed
+  shutter_note: Closed in hall_mu2; v1/open appearance preserved in snapshot.
+  plaque_z: 2.35
+  plaque_width: 0.65
+  plaque_height: 0.26
+noticeboard:
+  wall_x: 21.78
+  y:
+  - 10.05
+  - 15.4
+  height: 3.35
+  board_y: 12.75
+  board_z: 1.65
+  board_width: 2.3
+  board_height: 1.18
+  source: M001,M037 and G02_001160-G02_001459; right-side measured plane band
+  status: fitted_perimeter_with_visual_estimated_details
+  perimeter_warning: Ambiguous parallel LiDAR bands simplified to one visually consistent wall, estimate
+    not a new measured surface.
+sofas:
+- id: lounge_high_1
+  xy: [5.57, 13.19]
+  yaw_deg: -90
+  width: 2.25
+  source: O18 lidar centre and mobile photos N040,N041
+  status: adjusted from lidar centre for clearance at the glazing and between seats
+- id: lounge_high_2
+  xy: [9.17, 13.19]
+  yaw_deg: 90
+  width: 2.25
+  source: O22 lidar centre and mobile photos N040,N041
+  status: adjusted from lidar centre for clearance at the glazing and between seats
+- id: lounge_low_west
+  xy: [7.40, -0.35]
+  yaw_deg: -90
+  width: 2.35
+  source: Real_images/Distro_sofas.webp, Distro_sofas_2.webp and Sofas_y_escaleras.webp
+  status: centered in Y with the 4 armchairs, facing +X with 3.30m clear span to lounge_low_east
+- id: lounge_low_east
+  xy: [11.40, -0.35]
+  yaw_deg: 90
+  width: 2.35
+  source: O21 lidar returns near x=11.1 and Real_images/Distro_sofas_2.webp, Sofas_y_escaleras.webp
+  status: centered in Y with the 4 armchairs, facing -X with 0.63m clearance to armchairs and clearing pass02 aisle
+armchairs:
+- id: high_chair_1
+  xy: [6.66, 12.14]
+  yaw_deg: -24
+  source: N040,N041, aisle-side pair with room to walk between the chairs
+- id: high_chair_2
+  xy: [8.09, 12.14]
+  yaw_deg: 28
+  source: N040,N041, aisle-side pair with room to walk between the chairs
+- id: high_chair_3
+  xy: [6.78, 14.40]
+  yaw_deg: 187
+  source: N040,N041, adjacent chairs by the glass
+- id: high_chair_4
+  xy: [7.97, 14.40]
+  yaw_deg: 172
+  source: N040,N041, adjacent chairs by the glass
+- id: low_chair_1
+  xy: [8.82, -1.55]
+  yaw_deg: -12
+  source: Real_images/Distro_sofas.webp and Distro_sofas_2.webp, glazing-side pair facing +Y slightly inward with 0.63m clearance to long sofas
+- id: low_chair_2
+  xy: [9.98, -1.55]
+  yaw_deg: 12
+  source: Real_images/Distro_sofas.webp and Distro_sofas_2.webp, glazing-side pair facing +Y slightly inward with 0.63m clearance to long sofas
+- id: low_chair_3
+  xy: [8.82, 0.85]
+  yaw_deg: -168
+  source: Real_images/Distro_sofas.webp, Distro_sofas_2.webp and Sofas_y_escaleras.webp, aisle-side pair facing -Y slightly inward
+- id: low_chair_4
+  xy: [9.98, 0.85]
+  yaw_deg: 168
+  source: Real_images/Distro_sofas.webp, Distro_sofas_2.webp and Sofas_y_escaleras.webp, aisle-side pair facing -Y slightly inward
+- id: recess_chair_1
+  xy:
+  - 22.70
+  - 8.05
+  yaw_deg: 90
+  source: N005
+  status: aligned red armchair facing the hall, clear of the stair entrance
+- id: recess_chair_2
+  xy:
+  - 22.70
+  - 9.12
+  yaw_deg: 90
+  source: N005
+  status: aligned with the first armchair and facing the hall
+tables:
+- id: low_table_1
+  xy:
+  - -2.65
+  - 0.0
+  yaw_deg: 90
+  kind: rectangular
+  size:
+  - 2.4
+  - 0.8
+  source: N013,N032,N043; Distro_sofas.webp; O03/O05/O09 LiDAR
+  status: aligned with Pasillo 2 low lounge and glazing/aisle walkways
+  material: laminate
+  chairs: 6
+- id: low_table_2
+  xy:
+  - -0.45
+  - 0.0
+  yaw_deg: 90
+  kind: rectangular
+  size:
+  - 2.4
+  - 0.8
+  source: N013,N032,N043; Distro_sofas.webp; O03/O05/O09 LiDAR
+  status: aligned with Pasillo 2 low lounge and glazing/aisle walkways
+  material: laminate
+  chairs: 6
+- id: low_table_3
+  xy:
+  - 1.75
+  - 0.0
+  yaw_deg: 90
+  kind: rectangular
+  size:
+  - 2.4
+  - 0.8
+  source: N013,N032,N043; Distro_sofas.webp; O03/O05/O09 LiDAR
+  status: aligned with Pasillo 2 low lounge and glazing/aisle walkways
+  material: laminate
+  chairs: 6
+- id: low_table_4
+  xy:
+  - 3.95
+  - 0.0
+  yaw_deg: 90
+  kind: rectangular
+  size:
+  - 2.4
+  - 0.8
+  source: N013,N032,N043; Distro_sofas.webp; O03/O05/O09 LiDAR
+  status: aligned with Pasillo 2 low lounge and glazing/aisle walkways
+  material: laminate
+  chairs: 6
+- id: high_table_2
+  xy:
+  - -0.55
+  - 13.35
+  yaw_deg: 90
+  kind: rectangular
+  size:
+  - 2.4
+  - 0.8
+  source: N032,N033,N043; back-propagated observed row spacing from O08/O12
+  status: visually inferred first row; exact location not surveyed
+  material: laminate
+  chairs: 6
+- id: high_table_3
+  xy:
+  - 1.54
+  - 13.35
+  yaw_deg: 90
+  kind: rectangular
+  size:
+  - 2.4
+  - 0.8
+  source: N032,N033,N043; O08 centre from measured envelope
+  status: table centre constrained by lidar envelope; semantic assignment and row count visual
+  material: laminate
+  chairs: 6
+- id: high_table_4
+  xy:
+  - 3.65
+  - 13.35
+  yaw_deg: 90
+  kind: rectangular
+  size:
+  - 2.4
+  - 0.8
+  source: N032,N033,N043; O12 centre from measured envelope
+  status: table centre constrained by lidar envelope; semantic assignment and row count visual
+  material: laminate
+  chairs: 6
+- id: cafe_round_1
+  xy:
+  - -2.2
+  - 6.55
+  yaw_deg: 0
+  kind: round
+  radius: 0.5
+  source: N026,N028,N029; O04/O07 measured LiDAR Y row
+  status: aligned to O04/O07 LiDAR cluster row
+- id: cafe_round_2
+  xy:
+  - -2.2
+  - 9.3
+  yaw_deg: 0
+  kind: round
+  radius: 0.5
+  source: N026,N028,N029; O04/O06 measured LiDAR Y row
+  status: aligned to O04/O06 LiDAR cluster row
+- id: cafe_round_3
+  xy:
+  - 0.42
+  - 6.55
+  yaw_deg: 0
+  kind: round
+  radius: 0.5
+  source: N026,N028,N029; O07 LiDAR cluster (x=[0.28,1.71], y=[5.84,7.31])
+  status: aligned to O07 measured LiDAR cluster
+- id: cafe_round_4
+  xy:
+  - 0.35
+  - 9.3
+  yaw_deg: 0
+  kind: round
+  radius: 0.5
+  source: N026,N028,N029; O06 LiDAR cluster (x=[-0.24,1.42], y=[8.72,10.01])
+  status: aligned to O06 measured LiDAR cluster
+vending:
+  x: -4.06
+  y:
+  - 11.95
+  - 12.97
+  source: 'N021,N022,N030-N033; user: beyond sofas, cafe on left when facing machines'
+  status: end wall on cafe-right sector; face alignment and mutual spacing visually adjusted, sparse lidar
+    cannot locate machine edges precisely
+  widths:
+  - 0.74
+  - 0.96
+  depths:
+  - 0.88
+  - 0.94
+  queue_post_y:
+  - 13.72
+  - 13.94
+  - 14.16
+  - 14.38
+  - 14.6
+  - 14.82
+  - 15.04
+bins:
+- id: board_bins
+  xy:
+  - 21.35
+  - 14.13
+  axis: y
+  colors:
+  - black
+  - red
+  - blue
+  - yellow
+  source: Real_images/Pared_entrada.webp
+  status: between parking entrance and board, on the left when facing the OSB wall
+- id: wood_bins
+  xy:
+  - 9.3
+  - 3.3
+  axis: x
+  colors:
+  - red
+  - yellow
+  - black
+  - blue
+  source: N007,N008,N013; original Go2 G02_000223; local 4-cylinder candidate in retained lidar returns
+  status: visually aligned after column + collection box; absolute X uncertain in mixed lidar returns
+robot:
+  source: receptionist_mujoco/src/rcpt_mujoco/scenes/go2/go2.xml
+  spawn:
+  - 17.8
+  - 8.3
+  - -1.5707963267948966
+  camera_position_in_body:
+  - 0.327
+  - 0.0
+  - 0.035
+  camera_fovy_deg: 75
+  camera_note: Added approximate optical mount/FOV for reference rendering; T_robot_camera and exposure
+    alignment are not validated. Robot dynamics, IMU, L1 mount, joints, actuators and Walk policy unchanged.
+roof:
+  gallery_levels:
+  - 4.65
+  - 7.65
+  joist_pitch: 1.8
+  duct_y:
+  - 1.8
+  - 13.5
+  duct_radius: 0.235
+  duct_z: 4.03
+  duct_end_x: 12.6
+  linear_tracks_y:
+  - 0.55
+  - 3.05
+  - 10.8
+  - 14.55
+  light_z: 4.18
+  source: N002,N005,N010,N032,N043,N045; low reception overhang visually inferred, exact depth not measured
+  status: observed structure/arrangement; pitches and heights visually estimated
+  reception_overhang_x: 14.5
+  reception_overhang_y:
+  - -2.6
+  - 3.55
+  panel_joint_pitch: 1.2
+  recess_forward_cover_x: 17.5
+exterior:
+  source: N013,N040,N043,N055; U01_001382,U02_000755
+  status: only observed paving, ramp, railing, barrier and talus; neutral horizon, no building cards or
+    guessed facade volumes
+  high_y: Paved landing, switchback ramp, dark asphalt parking, road markings, orange barrier, talus and
+    pale steel structure; no buildings or photographic horizon cards
+  low_y: Neutral paved court and observed fence/benches; unmeasured buildings deliberately omitted
+  no_repeated_skyline: true
+  context_mode: neutral_no_buildings
+  no_buildings: true
+reception_recess:
+  back_x: 24.25
+  y:
+  - 3.55
+  - 9.95
+  height: 3.15
+  stair_y:
+  - 6.5
+  - 7.45
+  source: 'N005,N006,N010: open recess, directory, purple display, stair opening, red chairs, narrow wall
+    window'
+  status: observed semantic arrangement; depth and positions visually estimated behind retained reception
+    plane
+bin_station:
+  column_xy:
+  - 8.72
+  - 3.43
+  column_width: 0.3
+  cabinet_x: 8.18
+  cabinet_y: 3.35
+  cabinet_width: 0.56
+  cabinet_depth: 0.18
+  cabinet_z:
+  - 0.15
+  - 1.66
+  collection_xy:
+  - 8.99
+  - 3.19
+  source: N007,N008,N013, G02_000223
+  status: relative assembly visually constrained; absolute X remains ambiguous in mixed lidar returns;
+    local intermediate column visually inferred

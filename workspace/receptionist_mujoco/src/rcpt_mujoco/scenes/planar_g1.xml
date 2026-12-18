@@ -1,0 +1,35 @@
+<mujoco model="receptionist_planar">
+  <compiler angle="radian"/>
+  <option timestep="0.01" gravity="0 0 0"/>
+  <worldbody>
+    <light pos="5 2.5 5" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="0 0 0.1" rgba="0.8 0.81 0.83 1"
+          group="1" contype="0" conaffinity="0"/>
+    <body name="base">
+      <joint name="slide_x" type="slide" axis="1 0 0"/>
+      <joint name="slide_y" type="slide" axis="0 1 0"/>
+      <joint name="yaw" type="hinge" axis="0 0 1"/>
+      <!-- The collision cylinder matches the 0.32 m radius used by the G1 Nav2 configuration. -->
+      <geom name="footprint" type="cylinder" size="0.32 0.06" pos="0 0 0.06"
+            group="1" rgba="0.19 0.37 0.48 1"/>
+      <site name="laser" pos="0 0 0.65" size="0.015"/>
+      <!-- A fixed silhouette for the viewer. Only the footprint participates in collisions. -->
+      <geom type="capsule" fromto="0 -0.12 0.19 0 -0.12 0.78" size="0.065"
+            group="1" contype="0" conaffinity="0" rgba="0.25 0.29 0.33 1"/>
+      <geom type="capsule" fromto="0 0.12 0.19 0 0.12 0.78" size="0.065"
+            group="1" contype="0" conaffinity="0" rgba="0.25 0.29 0.33 1"/>
+      <geom type="box" pos="0 0 0.99" size="0.12 0.19 0.23"
+            group="1" contype="0" conaffinity="0" rgba="0.65 0.69 0.73 1"/>
+      <geom type="capsule" fromto="0 -0.25 1.14 0 -0.27 0.71" size="0.05"
+            group="1" contype="0" conaffinity="0" rgba="0.25 0.29 0.33 1"/>
+      <geom type="capsule" fromto="0 0.25 1.14 0 0.27 0.71" size="0.05"
+            group="1" contype="0" conaffinity="0" rgba="0.25 0.29 0.33 1"/>
+      <geom type="ellipsoid" pos="0.04 0 1.35" size="0.10 0.10 0.13"
+            group="1" contype="0" conaffinity="0" rgba="0.19 0.37 0.48 1"/>
+    </body>
+    <body name="obstacle" mocap="true" pos="0 0 -5">
+      <geom name="obstacle_cylinder" type="cylinder" size="0.30 0.55" pos="0 0 0.55"
+            rgba="0.83 0.32 0.15 1"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,148 @@
+schema: 1
+units: metres
+yaw_unit: degrees
+places:
+  start:
+    aliases:
+    - punto de inicio
+    names:
+      en: the starting point
+      es: punto de inicio
+      es_art: el
+    goals:
+      spawn:
+        x: 17.8
+        y: 8.3
+        yaw: -90.0
+  reception:
+    aliases:
+    - reception
+    - recepcion
+    - recepción
+    - harrera
+    - front desk
+    - the reception
+    names:
+      en: the reception
+      es: recepción
+      es_art: la
+      eu: harrera
+    goals:
+      source:
+        x: 19.8
+        y: 1.6
+        yaw: 0
+  bleachers:
+    aliases:
+    - bleachers
+    - gradas
+    - stairs
+    - escaleras
+    - harmailak
+    - the bleachers
+    names:
+      en: the bleachers
+      es: gradas
+      es_art: las
+      eu: harmailak
+    goals:
+      source:
+        x: 15.2
+        y: 6.7
+        yaw: 180
+  toilets:
+    aliases:
+    - toilets
+    - toilet
+    - bathroom
+    - wc
+    - aseos
+    - baño
+    - baños
+    - komuna
+    - komunak
+    - the toilets
+    names:
+      en: the toilets
+      es: aseos
+      es_art: los
+      eu: komun
+    goals:
+      source:
+        x: 5.95
+        y: 2.35
+        yaw: 90
+  cafe:
+    aliases:
+    - cafe
+    - cafeteria
+    - cafetería
+    - bar
+    - kafetegia
+    - the cafeteria
+    names:
+      en: the cafeteria
+      es: cafetería
+      es_art: la
+      eu: kafetegia
+    goals:
+      source:
+        x: 2.2
+        y: 7.8
+        yaw: 180
+  vending_machines:
+    aliases:
+    - vending_machines
+    - vending
+    - vending machine
+    - máquinas expendedoras
+    - salmenta-makinak
+    - the vending machines
+    names:
+      en: the vending machines
+      es: máquinas expendedoras
+      es_art: las
+      eu: salmenta-makinak
+    goals:
+      source:
+        x: -2.5
+        y: 12.4
+        yaw: 180
+  lounge:
+    aliases:
+    - lounge
+    - sofas
+    - sofás
+    - rest area
+    - sala de descanso
+    - atseden gela
+    - the lounge
+    names:
+      en: the lounge
+      es: sala de descanso
+      es_art: la
+      eu: atseden gela
+    goals:
+      source:
+        x: 7.4
+        y: 10.9
+        yaw: 90
+  rear_entry:
+    aliases:
+    - rear_entry
+    - parking entrance
+    - entrada parking
+    - noticeboard
+    - tablón
+    - atzeko sarrera
+    - the rear entrance
+    names:
+      en: the rear entrance
+      es: entrada trasera
+      es_art: la
+      eu: atzeko sarrera
+    goals:
+      source:
+        x: 18.5
+        y: 13.2
+        yaw: 90

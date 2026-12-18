@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <body name="rect_table">
+    <geom pos="0 0 0.74" euler="0 0 0" material="hm_laminate" group="1" contype="0" conaffinity="0" type="mesh" mesh="hm_round_439ecbab255c" name="rect_table_vis_00" />
+    <geom type="box" pos="0 0 0.74" size="1.1955 0.3955 0.02025" euler="0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="rect_table_col_01" />
+    <geom type="cylinder" fromto="-1.08 -0.3 0.02 -1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="rect_table_col_02" />
+    <geom type="cylinder" fromto="-1.08 0.3 0.02 -1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="rect_table_col_03" />
+    <geom type="cylinder" fromto="1.08 -0.3 0.02 1.0152 -0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="rect_table_col_04" />
+    <geom type="cylinder" fromto="1.08 0.3 0.02 1.0152 0.282 0.72" size="0.035" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="rect_table_col_05" />
+    <geom type="mesh" mesh="hm_batch_obj_rect_table_hm_oak_1" material="hm_oak" group="1" contype="0" conaffinity="0" name="rect_table_vis_06" />
+  </body>
+</mujocoinclude>

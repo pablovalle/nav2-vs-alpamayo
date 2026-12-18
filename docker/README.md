@@ -17,26 +17,23 @@ The Dockerfile builds three targets:
 |---|---|
 | `scripts/verify_paper_tables.py`, `scripts/generate_paper_report.py` | `run_experiment.py`, `analyze_results.py`, `build_suites.py`, `trajectory_metrics.py`, `alpamayo_server.py`, `run_full_campaign_v2.sh` (depend on `pyyaml`/`numpy`/`scipy`, ROS 2, and upstream `experiments.*` modules) |
 
-**Build context:** `docker/compose.yaml` builds `docker/Dockerfile` with `context: ..` (the
-repository root). The default `SOURCE_STAGE=remote_checkout` fetches a pinned
-`isibek04/receptionist` commit through the BuildKit `github_token` secret and overlays the exact
-study files from this package (`scripts/`, `suites/`, `docker/entrypoint.sh`,
-`docker/standalone.py`), using `docker/Dockerfile.dockerignore` to keep the context small. No
-external ROS 2 workspace is required. Because `isibek04/receptionist` is currently private, a
-read `GITHUB_TOKEN` is required for this default path (it becomes optional only if upstream is
-made public). `SOURCE_STAGE=local_checkout` is only for building from a complete local upstream
-`receptionist` checkout at the build-context root (upstream `src/`, `receptionist_mujoco/`,
-`receptionist_IsaacSim/`, `environments/`, `experiments/`, `deploy/`); the package overlay is
-still applied, and the replication package alone cannot use `local_checkout`.
+**Build context (100% self-contained):** `docker/compose.yaml` builds `docker/Dockerfile` with
+`context: ..` (the repository root). All runtime sources are vendored under `workspace/` in this
+repository (`src/`, `receptionist_mujoco/`, `receptionist_IsaacSim/`, `environments/`,
+`experiments/`, `deploy/` plus the hardened `scripts/`, `suites/`, and `docker/entrypoint.sh` /
+`docker/standalone.py`), and `docker/Dockerfile` copies them directly from the local build
+context. `docker/Dockerfile.dockerignore` whitelists only `workspace/`, `scripts/`, `suites/`,
+and `docker/` and excludes VCS/cache/media junk. No remote checkout, no private repository, and
+no GitHub token or BuildKit secret is required.
 
 ## 1. Prerequisites
 
 Ubuntu/Linux host with Docker Engine, Compose v2, a CUDA 12.8-compatible NVIDIA driver, and the
 NVIDIA Container Toolkit. Conda, ROS 2, Nav2, FFmpeg, MuJoCo, Isaac Sim 4.5, and Alpamayo are
-installed inside the images. You also need a Hugging Face **read** token with access to
-`nvidia/Alpamayo2-Edge-Robotics`, a GitHub read token for `isibek04/receptionist` while that
-upstream repository is private (required by default `SOURCE_STAGE=remote_checkout`), and an
-accepted NVIDIA Isaac Sim EULA (`ISAAC_EULA_ACCEPTED=YES`).
+installed inside the images. You also need an accepted NVIDIA Isaac Sim EULA
+(`ISAAC_EULA_ACCEPTED=YES`). A Hugging Face read token with access to
+`nvidia/Alpamayo2-Edge-Robotics` is optional — the model is public — but setting `HF_TOKEN`
+avoids anonymous HF Hub rate limits. No GitHub token is needed.
 
 ```bash
 docker info --format '{{.ServerVersion}}'
@@ -67,8 +64,7 @@ Set at least these keys in `docker/.env`:
 SIM_GPU=0
 ALPAMAYO_GPU=0          # set to 1 on a two-GPU host
 ISAAC_EULA_ACCEPTED=YES
-HF_TOKEN=hf_...         # read token for nvidia/Alpamayo2-Edge-Robotics
-GITHUB_TOKEN=ghp_...    # required while isibek04/receptionist is private; optional once public
+HF_TOKEN=hf_...         # optional; model is public, token avoids HF rate limits
 ```
 
 All variables in `docker/.env` (see [`docker/.env.example`](.env.example)):
@@ -77,23 +73,15 @@ All variables in `docker/.env` (see [`docker/.env.example`](.env.example)):
 - `SIM_GPU` / `ALPAMAYO_GPU`: GPU indices or UUIDs (e.g. `0` and `1` on a two-GPU host).
 - `ISAAC_EULA_ACCEPTED=YES`: accept the NVIDIA Isaac Sim EULA (sets `OMNI_KIT_ACCEPT_EULA=YES`).
   Compose defaults to `NO`, and the entrypoint/campaign driver fail fast unless it is `YES`.
-- `HF_TOKEN`: Hugging Face read token; the checkpoint is downloaded on first server start and
-  cached in the `huggingface` volume (`HF_HUB_DISABLE_XET=1`).
-- `GITHUB_TOKEN`: GitHub read token for `isibek04/receptionist`. It is required for the default
-  `SOURCE_STAGE=remote_checkout` while that repository is private, and optional only once it is
-  public. Export it in the shell that invokes `docker compose` or `docker build`
-  (`export GITHUB_TOKEN=...`, or `set -a; source docker/.env; set +a`) because Compose build
-  secrets read the host environment rather than only `.env`.
+- `HF_TOKEN`: optional Hugging Face read token; `nvidia/Alpamayo2-Edge-Robotics` is public, so
+  it is not required, though setting it avoids HF Hub anonymous rate limits. The checkpoint is
+  downloaded on first server start and cached in the `huggingface` volume
+  (`HF_HUB_DISABLE_XET=1`).
 - `RESULTS_DIR`: host results directory bind-mounted at `/results` (default `./results`,
   relative to `docker/`, i.e. `docker/results`).
 - `PILOT_REPS`, `PILOT_TIMEOUT`, `JOBS`, `ISAACSIM_JOBS`, `ALPAMAYO_JOBS`: pilot repetitions
   (default `1`), parallelism, and wall-clock watchdog (`PILOT_TIMEOUT=2400` s; the arrival
   oracle uses 300 s simulated time).
-- `SOURCE_STAGE`: defaults to `remote_checkout` (pinned upstream fetch, needs `GITHUB_TOKEN`
-  while private). Use `local_checkout` only when building from a full upstream `receptionist`
-  checkout with upstream `src/`, `receptionist_mujoco/`, `receptionist_IsaacSim/`,
-  `environments/`, `experiments/`, `deploy/` at the build-context root; the package overlay is
-  still applied, and the replication package alone cannot use `local_checkout`.
 
 ## 3. Option B — Build and Run via Docker Compose (Automated)
 
@@ -244,14 +232,15 @@ bash experiments/nav2_vs_alpamayo/run_full_campaign_v2.sh all            # singl
 ```
 
 Standalone container with the `receptionist` CLI on `PATH` (default results root
-`/workspace/results`, campaign root `/workspace/results/campaign_v2`). Export `GITHUB_TOKEN`
-(required while upstream is private) and `HF_TOKEN` in the invoking shell first; the cache
-volume persists the Hugging Face checkpoint and shader caches across containers:
+`/workspace/results`, campaign root `/workspace/results/campaign_v2`). Optionally export
+`HF_TOKEN` in the invoking shell first; all sources come from the vendored `workspace/` tree, so
+no GitHub token is required. The cache volume persists the Hugging Face checkpoint and shader
+caches across containers:
 
 ```bash
 mkdir -p docker/results/g1
 docker volume create receptionist-study-cache >/dev/null
-docker build --secret id=github_token,env=GITHUB_TOKEN \
+docker build \
   --build-arg HOST_UID=$(id -u) --build-arg HOST_GID=$(id -g) \
   -f docker/Dockerfile --target standalone -t receptionist-study:standalone .
 docker run -d --init --restart unless-stopped --gpus device=0 --shm-size=4g \
@@ -266,7 +255,7 @@ docker exec -it -e ISAAC_EULA_ACCEPTED=YES -e RCPT_RESULTS_ROOT=/workspace/resul
 Direct all-in-one standalone image run:
 
 ```bash
-docker build --secret id=github_token,env=GITHUB_TOKEN \
+docker build \
   --build-arg HOST_UID=$(id -u) --build-arg HOST_GID=$(id -g) \
   -t receptionist-study -f docker/Dockerfile .
 docker run --init -it --gpus all --shm-size=4g --name receptionist-study \

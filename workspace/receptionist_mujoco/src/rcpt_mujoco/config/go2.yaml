@@ -1,0 +1,45 @@
+physics_dt: 0.002
+policy_dt: 0.02
+trace_fps: 4
+initial_height_m: 0.32
+joint_names:
+  - FR_hip_joint
+  - FR_thigh_joint
+  - FR_calf_joint
+  - FL_hip_joint
+  - FL_thigh_joint
+  - FL_calf_joint
+  - RR_hip_joint
+  - RR_thigh_joint
+  - RR_calf_joint
+  - RL_hip_joint
+  - RL_thigh_joint
+  - RL_calf_joint
+default_angles: [0.0, 0.8, -1.5, 0.0, 0.8, -1.5, 0.0, 1.0, -1.5, 0.0, 1.0, -1.5]
+angular_velocity_scale: 0.25
+command_scale: [2.0, 2.0, 0.25]
+joint_velocity_scale: 0.05
+action_scale: 0.25
+target_step_limit: 0.1
+stiffness: 40.0
+stiffness_scale: 20.0
+stiffness_range: [20.0, 60.0]
+damping_scale: 0.2
+limits:
+  min_vx: -0.3
+  max_vx: 0.4
+  max_vy: 0.3
+  max_wz: 0.5
+  cmd_timeout_s: 0.5
+footprint: [[0.36, 0.21], [0.36, -0.21], [-0.40, -0.21], [-0.40, 0.21]]
+lidar:
+  position: [0.28945, 0.0, -0.046825]
+  rpy: [0.0, 2.8782, 0.0]
+  range_min_m: 0.05
+  range_max_m: 30.0
+  horizontal_fov_deg: 360.0
+  vertical_fov_deg: 90.0
+  points_per_second: 21600
+  scan_period_s: 0.1
+  min_height_m: 0.05
+  max_height_m: 0.5

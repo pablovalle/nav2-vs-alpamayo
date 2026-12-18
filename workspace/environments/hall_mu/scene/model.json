@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "name": "hall_mu",
+  "units": "metres",
+  "up_axis": "Z",
+  "layout_sha256": "b4c6fff185cc6f89b6a9bf3bebb979f51097ba22e2ce938121b005033fef2df9",
+  "robot": {
+    "source": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/go2.xml",
+    "policy": "receptionist_mujoco/src/rcpt_mujoco/policies/go2/walk.pt",
+    "mesh_license": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/LICENSE.unitree_mujoco",
+    "policy_licenses": [
+      "receptionist_mujoco/src/rcpt_mujoco/policies/go2/LICENSE",
+      "receptionist_mujoco/src/rcpt_mujoco/policies/go2/LICENSE.adapter"
+    ],
+    "source_sha256": "d516dbba70148cb8b7932c0379c4ec44c4789435d1fbaffa984c008205976766",
+    "policy_sha256": "65367faebe875faddd8513e12fc3211b9185857e59b3e5cabbef454d46976dfc",
+    "meshes": [
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/base_0.obj",
+        "sha256": "8cdc53719002a5ee737d867904e534a6d6fa930b616bdcc1b3131e577d4e46c0"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/base_1.obj",
+        "sha256": "39d2f4724ff64dd5a0640c308fd98902a2946660a8d033ec8dbf368fd5af0dd6"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/base_2.obj",
+        "sha256": "29cae463f95d678e4ede863c36c9b19b0d356b8340412add10670d70bdcc3095"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/base_3.obj",
+        "sha256": "f51ba43bf300e68957a0c1aa83eaf3e4926f4ac7e64a0d6c33ae5d21fcbcf5f6"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/base_4.obj",
+        "sha256": "49ddec0129546e5dd2075d5beacf7f207baa2860aeff7626818e64d2efbf3821"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/calf_0.obj",
+        "sha256": "4a818cd563c5b7e2a271504442d05fd777d38cbaa028d4a10ad29c9f87bb355e"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/calf_1.obj",
+        "sha256": "51950c3a153ae3208592df86ea11c9d6756f8f645ebca5caf6910c61aeb03817"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/calf_mirror_0.obj",
+        "sha256": "6dc0406207a1c08a5953fd5962aca1a270fd06593d30d100205e05c1b32d4af2"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/calf_mirror_1.obj",
+        "sha256": "f84f5af90b914633165beb3a5493ee499169144c5797dcf04c6eb5842f74b31a"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/foot.obj",
+        "sha256": "df9e78a7c0110d02557439010f2a5f11f0ec4fd907b32704145dbd6aa7affc0b"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/hip_0.obj",
+        "sha256": "cc29932ab4d251ce3f72389ec4c1f757e44eee138b87e772b648c2bc76b506cd"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/hip_1.obj",
+        "sha256": "3fd5bd9b2ef6abe622c0739d3c67eaa1679b19b47132951972c4892a779ea7cf"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/thigh_0.obj",
+        "sha256": "bb3edfe6a7b04f4f4dff1ce7b05d426ddce941e276cc6372fb542055893c71ec"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/thigh_1.obj",
+        "sha256": "3a631822f9f7d2114b1b79dcdff5abf95103630abb7d91d1f3b8b18117132ed2"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/thigh_mirror_0.obj",
+        "sha256": "07abaedce761f1dd48647384ac14ba1959276bc78d5a2a62051e8f1c6093933b"
+      },
+      {
+        "file": "receptionist_mujoco/src/rcpt_mujoco/scenes/go2/assets/thigh_mirror_1.obj",
+        "sha256": "db984a3e983eabbc9b38183427cca9ab0bb3bdb049f9eab030e06edda36579d6"
+      }
+    ],
+    "changes": [
+      "spawn pose and default standing state",
+      "additional approximate front camera"
+    ],
+    "preserved": [
+      "inertials",
+      "joint limits",
+      "actuator definitions",
+      "IMU sensors",
+      "L1 site",
+      "motor control policy and named joint configuration"
+    ]
+  },
+  "geometric_reference": "data/go2/survey.json",
+  "visual_reference": "config/textures.json",
+  "modules": [
+    "collision",
+    "architecture",
+    "details",
+    "glazing",
+    "exterior",
+    "furniture",
+    "roof",
+    "bleachers",
+    "lighting",
+    "cameras"
+  ],
+  "visual_primitive_records": 2874,
+  "procedural_mesh_assets": 217,
+  "photorealism_note": "Native MuJoCo raster renderer, real photographic patches plus procedural surfaces; no calibrated RGB-LiDAR projection or physically validated photometry.",
+  "exclusions": [
+    "people",
+    "transient promotional boards",
+    "reflections as objects",
+    "unverified exterior lidar returns"
+  ],
+  "uncertainty": "Measured/inferred/visually estimated evidence is specified in config/layout.yaml. No new ground truth claimed."
+}

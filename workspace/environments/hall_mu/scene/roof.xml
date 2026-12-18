@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <worldbody>
+    <geom name="hm_recess_low_soffit_1269" pos="23.015 6.75 3.21" euler="0 0 0" material="hm_ceiling_panel" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_9c6ed85fa694" />
+    <geom name="hm_reception_duct_cap_1274" type="cylinder" fromto="21.63 9.8 3.45 21.63 9.815 3.45" size="0.2" group="4" material="hm_duct_cap" contype="0" conaffinity="0" />
+    <geom name="hm_acoustic_cafe_canopy_2168" pos="1.05 7.275 3.195" euler="0 0 0" material="hm_oak" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_7d883afb7fab" />
+    <geom name="hm_perforated_cafe_soffit_2169" type="mesh" mesh="hm_panel_ac3ac40e6c7543" material="hm_acoustic" group="4" contype="0" conaffinity="0" />
+    <geom name="hm_rough_ceiling_2471" pos="4.95 6.4 4.76" euler="0 0 0" material="hm_ceiling_panel" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_4b813530d032" />
+    <geom name="hm_duct_end_cap_2610" type="cylinder" fromto="12.6 1.8 4.03 12.615 1.8 4.03" size="0.235" group="4" material="hm_duct_cap" contype="0" conaffinity="0" />
+    <geom name="hm_duct_end_cap_2720" type="cylinder" fromto="12.6 13.5 4.03 12.615 13.5 4.03" size="0.235" group="4" material="hm_duct_cap" contype="0" conaffinity="0" />
+    <geom name="hm_gallery_floor_2961" pos="13.9 6.4 4.65" euler="0 0 0" material="hm_concrete" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8e80aa92dd22" />
+    <geom name="hm_gallery_wood_handrail_2995" pos="14.5 6.4 5.87" euler="0 0 0" material="hm_oak" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_974c11a07bdb" />
+    <geom name="hm_gallery_floor_2997" pos="22.45 6.4 4.65" euler="0 0 0" material="hm_concrete" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8e80aa92dd22" />
+    <geom name="hm_gallery_wood_handrail_3031" pos="21.85 6.4 5.87" euler="0 0 0" material="hm_oak" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_974c11a07bdb" />
+    <geom name="hm_gallery_floor_3039" pos="13.9 6.4 7.65" euler="0 0 0" material="hm_concrete" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8e80aa92dd22" />
+    <geom name="hm_gallery_wood_handrail_3073" pos="14.5 6.4 8.87" euler="0 0 0" material="hm_oak" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_974c11a07bdb" />
+    <geom name="hm_gallery_floor_3075" pos="22.45 6.4 7.65" euler="0 0 0" material="hm_concrete" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_8e80aa92dd22" />
+    <geom name="hm_gallery_wood_handrail_3109" pos="21.85 6.4 8.87" euler="0 0 0" material="hm_oak" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_974c11a07bdb" />
+    <geom name="hm_covered_reception_strip_3117" pos="23.1 6.4 4.76" euler="0 0 0" material="hm_ceiling_panel" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_0c44a8208f2f" />
+    <geom name="hm_reception_low_bay_ceiling_3118" pos="19.425 0.475 4.76" euler="0 0 0" material="hm_ceiling_panel" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_43dd78a1c9a8" />
+    <geom name="hm_recess_forward_rough_ceiling_3141" pos="20.925 6.75 4.76" euler="0 0 0" material="hm_ceiling_panel" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_3eca27ed7c3d" />
+    <geom name="hm_neutral_unmeasured_interior_backdrop_3171" pos="24.45 0.475 5.325" euler="0 0 0" material="hm_plaster" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_116a4f6ec261" />
+    <geom name="hm_neutral_unmeasured_interior_backdrop_3172" pos="24.45 12.675 5.325" euler="0 0 0" material="hm_plaster" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_1691e3721efd" />
+    <geom name="hm_neutral_recess_upper_backdrop_3173" pos="24.45 6.75 6.9" euler="0 0 0" material="hm_plaster" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_cf86e86a9227" />
+    <geom name="hm_interior_gallery_slab_3174" pos="23.15 6.4 4.65" euler="0 0 0" material="hm_concrete" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b23a1eb7d553" />
+    <geom name="hm_interior_gallery_slab_3175" pos="23.15 6.4 7.65" euler="0 0 0" material="hm_concrete" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_b23a1eb7d553" />
+    <geom name="hm_neutral_upper_atrium_cap_3182" pos="18.175 6.4 10.65" euler="0 0 0" material="hm_ceiling_panel" group="4" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_94f73073dc1a" />
+    <geom name="hm_batch_roof_root_hm_lamp_4" type="mesh" mesh="hm_batch_roof_root_hm_lamp_4" material="hm_lamp" group="4" contype="0" conaffinity="0" />
+    <geom name="hm_batch_roof_root_hm_duct_4" type="mesh" mesh="hm_batch_roof_root_hm_duct_4" material="hm_duct" group="4" contype="0" conaffinity="0" />
+    <geom name="hm_batch_roof_root_hm_metal_4" type="mesh" mesh="hm_batch_roof_root_hm_metal_4" material="hm_metal" group="4" contype="0" conaffinity="0" />
+    <geom name="hm_batch_roof_root_hm_white_4" type="mesh" mesh="hm_batch_roof_root_hm_white_4" material="hm_white" group="4" contype="0" conaffinity="0" />
+    <geom name="hm_batch_roof_root_hm_steel_paint_4" type="mesh" mesh="hm_batch_roof_root_hm_steel_paint_4" material="hm_steel_paint" group="4" contype="0" conaffinity="0" />
+    <geom name="hm_batch_roof_root_hm_ceiling_seam_4" type="mesh" mesh="hm_batch_roof_root_hm_ceiling_seam_4" material="hm_ceiling_seam" group="4" contype="0" conaffinity="0" />
+    <geom name="hm_batch_roof_root_hm_black_4" type="mesh" mesh="hm_batch_roof_root_hm_black_4" material="hm_black" group="4" contype="0" conaffinity="0" />
+    <geom name="hm_batch_roof_root_hm_pipe_red_4" type="mesh" mesh="hm_batch_roof_root_hm_pipe_red_4" material="hm_pipe_red" group="4" contype="0" conaffinity="0" />
+    <geom name="hm_batch_roof_root_hm_frame_4" type="mesh" mesh="hm_batch_roof_root_hm_frame_4" material="hm_frame" group="4" contype="0" conaffinity="0" />
+    <geom name="hm_batch_roof_root_hm_rail_mesh_4" type="mesh" mesh="hm_batch_roof_root_hm_rail_mesh_4" material="hm_rail_mesh" group="4" contype="0" conaffinity="0" />
+  </worldbody>
+</mujocoinclude>

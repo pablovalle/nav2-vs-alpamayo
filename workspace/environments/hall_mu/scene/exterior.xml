@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <worldbody>
+    <geom name="hm_high_paved_landing_0777" pos="8.5 16.3 -0.08" euler="0 0 0" material="hm_courtyard" group="5" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_683fcfb5f0f1" />
+    <geom name="hm_real_parking_court_0778" pos="8.5 40.4 -1.28" euler="0 0 0" material="hm_asphalt" group="5" contype="0" conaffinity="0" type="box" size="32.5 25 0.06" />
+    <geom name="hm_ramp_surface_0779" type="mesh" mesh="hm_panel_5731893a01a415" material="hm_courtyard" group="5" contype="0" conaffinity="0" />
+    <geom name="hm_ramp_surface_0814" type="mesh" mesh="hm_panel_a146ce9db66f23" material="hm_courtyard" group="5" contype="0" conaffinity="0" />
+    <geom name="hm_surveyed_visual_gravel_talus_0967" type="mesh" mesh="hm_panel_7d5d1d85fcb981" material="hm_gravel" group="5" contype="0" conaffinity="0" />
+    <geom name="hm_low_paved_court_1000" pos="8 -27.6 -0.09" euler="0 0 0" material="hm_courtyard" group="5" contype="0" conaffinity="0" type="mesh" mesh="hm_mapped_1b6ce0b6e9d3" />
+    <geom name="hm_observed_pedestrian_side_fence_1031" pos="-10 -22.6 1.4" euler="0 0 0" material="hm_corten" group="5" contype="0" conaffinity="0" type="box" size="0.05 13.5 1.4" />
+    <geom name="hm_batch_exterior_root_hm_frame_5" type="mesh" mesh="hm_batch_exterior_root_hm_frame_5" material="hm_frame" group="5" contype="0" conaffinity="0" />
+    <geom name="hm_batch_exterior_root_hm_white_5" type="mesh" mesh="hm_batch_exterior_root_hm_white_5" material="hm_white" group="5" contype="0" conaffinity="0" />
+    <geom name="hm_batch_exterior_root_hm_red_5" type="mesh" mesh="hm_batch_exterior_root_hm_red_5" material="hm_red" group="5" contype="0" conaffinity="0" />
+    <geom name="hm_batch_exterior_root_hm_barrier_5" type="mesh" mesh="hm_batch_exterior_root_hm_barrier_5" material="hm_barrier" group="5" contype="0" conaffinity="0" />
+    <geom name="hm_batch_exterior_root_hm_pale_steel_5" type="mesh" mesh="hm_batch_exterior_root_hm_pale_steel_5" material="hm_pale_steel" group="5" contype="0" conaffinity="0" />
+    <geom name="hm_batch_exterior_root_hm_metal_5" type="mesh" mesh="hm_batch_exterior_root_hm_metal_5" material="hm_metal" group="5" contype="0" conaffinity="0" />
+    <geom name="hm_batch_exterior_root_hm_oak_5" type="mesh" mesh="hm_batch_exterior_root_hm_oak_5" material="hm_oak" group="5" contype="0" conaffinity="0" />
+    <geom name="hm_batch_exterior_root_hm_concrete_5" type="mesh" mesh="hm_batch_exterior_root_hm_concrete_5" material="hm_concrete" group="5" contype="0" conaffinity="0" />
+  </worldbody>
+</mujocoinclude>

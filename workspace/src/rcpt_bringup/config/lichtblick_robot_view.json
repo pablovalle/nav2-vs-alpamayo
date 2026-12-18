@@ -1,0 +1,48 @@
+{
+  "configById": {
+    "3D!robot": {
+      "cameraState": {
+        "distance": 16, "perspective": false, "phi": 0.01, "thetaOffset": 90,
+        "targetOffset": [0, 0, 0], "target": [0, 0, 0], "targetOrientation": [0, 0, 0, 1],
+        "fovy": 45, "near": 0.5, "far": 5000
+      },
+      "followMode": "follow-position",
+      "followTf": "base_footprint",
+      "scene": { "transforms": { "showLabel": false, "axisScale": 0.6 } },
+      "transforms": {},
+      "topics": {
+        "/map": { "visible": true, "colorMode": "map", "alpha": 0.7 },
+        "/view/global_costmap": { "visible": true, "colorMode": "costmap", "alpha": 0.5 },
+        "/view/local_costmap": { "visible": true, "colorMode": "costmap", "alpha": 0.6 },
+        "/scan": { "visible": true, "pointSize": 4, "colorMode": "flat", "flatColor": "#ff3030ff" },
+        "/depth/obstacles": { "visible": true, "pointSize": 3, "colorMode": "flat", "flatColor": "#00e5ffff" },
+        "/plan": { "visible": true, "type": "line", "lineWidth": 0.06, "gradient": ["#00c000ff", "#00c000ff"] },
+        "/local_plan": { "visible": true, "type": "line", "lineWidth": 0.06, "gradient": ["#ffd000ff", "#ffd000ff"] }
+      },
+      "layers": { "grid": { "layerId": "foxglove.Grid", "visible": false } },
+      "publish": { "type": "point" },
+      "imageMode": {}
+    },
+    "RawMessages!heard": { "topicPath": "/asr/transcript", "diffEnabled": false, "expansion": "all" },
+    "RawMessages!say": { "topicPath": "/dialogue/say", "diffEnabled": false, "expansion": "all" },
+    "RawMessages!loc": { "topicPath": "/localization/status.data", "diffEnabled": false, "expansion": "all" },
+    "Plot!fit": {
+      "paths": [{ "value": "/localization/fit.data", "enabled": true, "timestampMethod": "receiveTime" }],
+      "showLegend": false, "followingViewWidth": 120, "minYValue": 0, "maxYValue": 1
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": { "speed": 1 },
+  "layout": {
+    "direction": "row",
+    "splitPercentage": 68,
+    "first": "3D!robot",
+    "second": {
+      "direction": "column",
+      "splitPercentage": 50,
+      "first": { "direction": "column", "first": "RawMessages!heard", "second": "RawMessages!say" },
+      "second": { "direction": "column", "first": "RawMessages!loc", "second": "Plot!fit", "splitPercentage": 30 }
+    }
+  }
+}

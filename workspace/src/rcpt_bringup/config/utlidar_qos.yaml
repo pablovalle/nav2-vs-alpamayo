@@ -1,0 +1,45 @@
+# ros2 bag record QoS overrides (robot_day.sh, move_sequence.py, the run bags of g1_robot.launch.py record:=). For the G1's LiDAR topics: BEST_EFFORT, because a RELIABLE subscriber lets the robot's
+# publisher stall the stream for 9-11 s when the PC is loaded (g1_control, lidar_navi known issue 4).
+/utlidar/cloud_livox_mid360:
+  reliability: best_effort
+  history: keep_last
+  depth: 10
+  durability: volatile
+/utlidar/imu_livox_mid360:
+  reliability: best_effort
+  history: keep_last
+  depth: 400
+  durability: volatile
+# the relay's outputs (published RELIABLE): recorded BEST_EFFORT so the recorder can never hold up the odometry's input
+/lidar/points:
+  reliability: best_effort
+  history: keep_last
+  depth: 10
+  durability: volatile
+/lidar/imu:
+  reliability: best_effort
+  history: keep_last
+  depth: 400
+  durability: volatile
+/livox/lidar:
+  reliability: best_effort
+  history: keep_last
+  depth: 10
+  durability: volatile
+/livox/imu:
+  reliability: best_effort
+  history: keep_last
+  depth: 400
+  durability: volatile
+# latched static transforms (make demo's run bags): without transient_local the recorder gets none of them
+/tf_static:
+  reliability: reliable
+  history: keep_last
+  depth: 100
+  durability: transient_local
+# the G1's own state estimate (500 Hz, published RELIABLE): BEST_EFFORT for the same reason as the LiDAR
+/odommodestate:
+  reliability: best_effort
+  history: keep_last
+  depth: 200
+  durability: volatile

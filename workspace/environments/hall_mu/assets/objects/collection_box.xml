@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <body name="collection_box">
+    <geom type="mesh" mesh="hm_panel_b63a400da067b9" material="hm_collection_label" group="1" contype="0" conaffinity="0" name="collection_box_vis_00" />
+    <geom type="box" pos="0 0 0.44" size="0.125 0.13 0.44" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="collection_box_col_01" />
+    <geom type="mesh" mesh="hm_batch_obj_collection_box_hm_white_1" material="hm_white" group="1" contype="0" conaffinity="0" name="collection_box_vis_02" />
+  </body>
+</mujocoinclude>

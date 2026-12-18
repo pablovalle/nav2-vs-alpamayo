@@ -18,7 +18,6 @@ docker/.env.*
 !.env.example
 *.pem
 *.key
-github_token.txt
 
 # Campaign outputs and large media
 results/

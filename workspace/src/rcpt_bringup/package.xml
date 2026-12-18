@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>rcpt_bringup</name>
+  <version>0.1.0</version>
+  <description>Launch files, parameters and maps</description>
+  <maintainer email="i@sebz.me">sebastian</maintainer>
+  <license>TODO</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>rcpt_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <exec_depend>rcpt_audio_in</exec_depend>
+  <exec_depend>rcpt_asr</exec_depend>
+  <exec_depend>rcpt_nlu</exec_depend>
+  <exec_depend>rcpt_safety</exec_depend>
+  <exec_depend>rcpt_dialogue</exec_depend>
+  <exec_depend>rcpt_tts</exec_depend>
+  <exec_depend>rcpt_knowledge</exec_depend>
+  <exec_depend>rcpt_conversation</exec_depend>
+  <exec_depend>rcpt_routing</exec_depend>
+  <exec_depend>rcpt_robot_interface</exec_depend>
+  <exec_depend>rcpt_telemetry</exec_depend>
+  <exec_depend>rcpt_common</exec_depend>
+  <!-- sim_nav.launch.py only -->
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>turtlebot3_gazebo</exec_depend>
+  <!-- lio.launch.py only (Containerfile image) -->
+  <exec_depend>rko_lio</exec_depend>
+  <exec_depend>fast_lio</exec_depend>
+  <exec_depend>pointcloud_to_laserscan</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

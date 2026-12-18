@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <asset>
+    <texture name="hm_sky" type="skybox" builtin="gradient" rgb1=".66 .72 .75" rgb2=".90 .92 .92" width="512" height="3072" />
+    <texture name="hm_tex_floor_tiles" type="2d" file="floor_tiles.png" />
+    <material name="hm_floor" rgba="1 1 1 1" specular="0.18" shininess="0.24" reflectance="0.025" texture="hm_tex_floor_tiles" texrepeat=".833333333 .833333333" texuniform="true" />
+    <texture name="hm_tex_oak_planks" type="2d" file="oak_planks.png" />
+    <material name="hm_oak" rgba="1 1 1 1" specular="0.25" shininess="0.18" reflectance="0" texture="hm_tex_oak_planks" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_table_oak" type="2d" file="table_oak.png" />
+    <material name="hm_table_oak" rgba="1 1 1 1" specular="0.35" shininess="0.42" reflectance="0" texture="hm_tex_table_oak" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_osb_photo" type="2d" file="osb_photo.png" />
+    <material name="hm_osb" rgba="1 1 1 1" specular="0.1" shininess="0.1" reflectance="0" texture="hm_tex_osb_photo" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_leather_burgundy" type="2d" file="leather_burgundy.png" />
+    <material name="hm_leather" rgba="1 1 1 1" specular="0.24" shininess="0.24" reflectance="0" texture="hm_tex_leather_burgundy" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_seat_leather_photo" type="2d" file="seat_leather_photo.png" />
+    <material name="hm_seat_leather" rgba="1 1 1 1" specular="0.28" shininess="0.25" reflectance="0" texture="hm_tex_seat_leather_photo" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_acoustic_oak" type="2d" file="acoustic_oak.png" />
+    <material name="hm_acoustic" rgba="1 1 1 1" specular="0.1" shininess="0.1" reflectance="0" texture="hm_tex_acoustic_oak" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_plaster" type="2d" file="plaster.png" />
+    <material name="hm_plaster" rgba="1 1 1 1" specular="0.08" shininess="0.08" reflectance="0" texture="hm_tex_plaster" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_concrete" type="2d" file="concrete.png" />
+    <material name="hm_concrete" rgba="1 1 1 1" specular="0.08" shininess="0.06" reflectance="0" texture="hm_tex_concrete" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_carpet" type="2d" file="carpet.png" />
+    <material name="hm_carpet" rgba="1 1 1 1" specular="0.03" shininess="0.03" reflectance="0" texture="hm_tex_carpet" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_brushed_metal" type="2d" file="brushed_metal.png" />
+    <material name="hm_metal" rgba="1 1 1 1" specular="0.65" shininess="0.6" reflectance="0" texture="hm_tex_brushed_metal" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_cork" type="2d" file="cork.png" />
+    <material name="hm_cork" rgba="1 1 1 1" specular="0.04" shininess="0.05" reflectance="0" texture="hm_tex_cork" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_courtyard" type="2d" file="courtyard.png" />
+    <material name="hm_courtyard" rgba="1 1 1 1" specular="0.08" shininess="0.12" reflectance="0" texture="hm_tex_courtyard" texrepeat="1 1" texuniform="false" />
+    <material name="hm_glass" rgba="0.83 0.88 0.86 0.055" specular="0.75" shininess="0.65" reflectance="0" />
+    <material name="hm_frame" rgba="0.045 0.065 0.078 1" specular="0.4" shininess="0.45" reflectance="0" />
+    <material name="hm_white" rgba="0.91 0.92 0.89 1" specular="0.15" shininess="0.18" reflectance="0" />
+    <material name="hm_chair" rgba="0.75 0.76 0.73 1" specular="0.35" shininess="0.28" reflectance="0" />
+    <material name="hm_black" rgba="0.035 0.038 0.039 1" specular="0.24" shininess="0.3" reflectance="0" />
+    <material name="hm_rubber" rgba="0.07 0.075 0.073 1" specular="0.03" shininess="0.03" reflectance="0" />
+    <material name="hm_red" rgba="0.55 0.025 0.035 1" specular="0.4" shininess="0.5" reflectance="0" />
+    <material name="hm_yellow" rgba="0.92 0.66 0.015 1" specular="0.35" shininess="0.4" reflectance="0" />
+    <material name="hm_blue" rgba="0.02 0.11 0.51 1" specular="0.35" shininess="0.4" reflectance="0" />
+    <material name="hm_green" rgba="0.025 0.28 0.16 1" specular="0.35" shininess="0.4" reflectance="0" />
+    <material name="hm_orange" rgba="1 0.24 0.025 1" specular="0.15" shininess="0.2" reflectance="0" emission=".4" />
+    <material name="hm_barrier" rgba="0.89 0.23 0.025 1" specular="0.08" shininess="0.1" reflectance="0" />
+    <material name="hm_lamp" rgba="1 0.95 0.77 1" specular="0.2" shininess="0.2" reflectance="0" emission=".6" />
+    <texture name="hm_tex_news_screen" type="2d" file="news_screen.png" />
+    <material name="hm_screen" rgba="1 1 1 1" specular="0.18" shininess="0.45" reflectance="0" texture="hm_tex_news_screen" texrepeat="1 1" texuniform="false" emission=".6" />
+    <texture name="hm_tex_fire_sign_strip" type="2d" file="fire_sign_strip.png" />
+    <material name="hm_fire_sign" rgba="1 1 1 1" specular="0.1" shininess="0.1" reflectance="0" texture="hm_tex_fire_sign_strip" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_reception_sign" type="2d" file="reception_sign.png" />
+    <material name="hm_reception_sign" rgba="1 1 1 1" specular="0.05" shininess="0.05" reflectance="0" texture="hm_tex_reception_sign" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_vending_coffee" type="2d" file="vending_coffee.png" />
+    <material name="hm_coffee_face" rgba="1 1 1 1" specular="0.25" shininess="0.4" reflectance="0" texture="hm_tex_vending_coffee" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_exit" type="2d" file="exit.png" />
+    <material name="hm_exit" rgba="1 1 1 1" specular="0.05" shininess="0.05" reflectance="0" texture="hm_tex_exit" texrepeat="1 1" texuniform="false" emission=".6" />
+    <texture name="hm_tex_wc_flag" type="2d" file="wc_flag.png" />
+    <material name="hm_wc" rgba="1 1 1 1" specular="0.12" shininess="0.15" reflectance="0" texture="hm_tex_wc_flag" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_aed" type="2d" file="aed.png" />
+    <material name="hm_aed" rgba="1 1 1 1" specular="0.05" shininess="0.05" reflectance="0" texture="hm_tex_aed" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_campus_banner" type="2d" file="campus_banner.png" />
+    <material name="hm_campus_banner" rgba="1 1 1 1" specular="0.03" shininess="0.03" reflectance="0" texture="hm_tex_campus_banner" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_ceiling_panel" type="2d" file="ceiling_panel.png" />
+    <material name="hm_ceiling_panel" rgba="1 1 1 1" specular="0.03" shininess="0.03" reflectance="0" texture="hm_tex_ceiling_panel" texrepeat="1 1" texuniform="false" />
+    <material name="hm_ceiling_seam" rgba="0.38 0.39 0.37 1" specular="0.03" shininess="0.03" reflectance="0" />
+    <material name="hm_steel_paint" rgba="0.79 0.8 0.77 1" specular="0.18" shininess="0.23" reflectance="0" />
+    <material name="hm_duct" rgba="0.86 0.88 0.86 1" specular="0.6" shininess="0.53" reflectance="0" texture="hm_tex_brushed_metal" texrepeat="1 1" texuniform="false" />
+    <material name="hm_duct_cap" rgba="0.49 0.51 0.48 1" specular="0.4" shininess="0.3" reflectance="0" />
+    <material name="hm_pipe_red" rgba="0.36 0.018 0.022 1" specular="0.3" shininess="0.4" reflectance="0" />
+    <material name="hm_rail_mesh" rgba="0.65 0.66 0.61 1" specular="0.22" shininess="0.25" reflectance="0" />
+    <texture name="hm_tex_table_laminate" type="2d" file="table_laminate.png" />
+    <material name="hm_laminate" rgba="1 1 1 1" specular="0.32" shininess="0.42" reflectance="0" texture="hm_tex_table_laminate" texrepeat="1 1" texuniform="false" />
+    <material name="hm_piping" rgba="0.34 0.16 0.14 1" specular="0.12" shininess="0.15" reflectance="0" />
+    <texture name="hm_tex_pastry_display" type="2d" file="pastry_display.png" />
+    <material name="hm_pastry" rgba="1 1 1 1" specular="0.12" shininess="0.18" reflectance="0" texture="hm_tex_pastry_display" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_snack_stock" type="2d" file="snack_stock.png" />
+    <material name="hm_snack_stock" rgba="1 1 1 1" specular="0.15" shininess="0.2" reflectance="0" texture="hm_tex_snack_stock" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_snack_controls" type="2d" file="snack_controls.png" />
+    <material name="hm_snack_controls" rgba="1 1 1 1" specular="0.2" shininess="0.3" reflectance="0" texture="hm_tex_snack_controls" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_kitchen_tile" type="2d" file="kitchen_tile.png" />
+    <material name="hm_kitchen_tile" rgba="1 1 1 1" specular="0.18" shininess="0.35" reflectance="0" texture="hm_tex_kitchen_tile" texrepeat="1 1" texuniform="false" />
+    <material name="hm_monitor_blue" rgba="0.16 0.22 0.28 1" specular="0.1" shininess="0.2" reflectance="0" />
+    <material name="hm_external_window" rgba="0.23 0.29 0.3 1" specular="0.35" shininess="0.35" reflectance="0" />
+    <material name="hm_pale_steel" rgba="0.67 0.73 0.46 1" specular="0.15" shininess="0.2" reflectance="0" />
+    <texture name="hm_tex_gravel" type="2d" file="gravel.png" />
+    <material name="hm_gravel" rgba="1 1 1 1" specular="0.01" shininess="0.01" reflectance="0" texture="hm_tex_gravel" texrepeat="1 1" texuniform="false" />
+    <material name="hm_corten" rgba="0.27 0.23 0.2 1" specular="0.05" shininess="0.05" reflectance="0" />
+    <material name="hm_wc_tile" rgba="0.34 0.36 0.35 1" specular="0.12" shininess="0.25" reflectance="0" texture="hm_tex_kitchen_tile" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_wc_timber" type="2d" file="wc_timber.png" />
+    <material name="hm_wc_timber" rgba="1 1 1 1" specular="0.15" shininess="0.18" reflectance="0" texture="hm_tex_wc_timber" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_recess_display" type="2d" file="recess_display.png" />
+    <material name="hm_recess_display" rgba="1 1 1 1" specular="0.06" shininess="0.08" reflectance="0" texture="hm_tex_recess_display" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_recess_directory" type="2d" file="recess_directory.png" />
+    <material name="hm_recess_directory" rgba="1 1 1 1" specular="0.06" shininess="0.08" reflectance="0" texture="hm_tex_recess_directory" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_collection_label" type="2d" file="collection_label.png" />
+    <material name="hm_collection_label" rgba="1 1 1 1" specular="0.06" shininess="0.08" reflectance="0" texture="hm_tex_collection_label" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_cabinet_hose_icon" type="2d" file="cabinet_hose_icon.png" />
+    <material name="hm_cabinet_hose_icon" rgba="1 1 1 1" specular="0.06" shininess="0.08" reflectance="0" texture="hm_tex_cabinet_hose_icon" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_cabinet_extinguisher_icon" type="2d" file="cabinet_extinguisher_icon.png" />
+    <material name="hm_cabinet_extinguisher_icon" rgba="1 1 1 1" specular="0.06" shininess="0.08" reflectance="0" texture="hm_tex_cabinet_extinguisher_icon" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_asphalt" type="2d" file="asphalt.png" />
+    <material name="hm_asphalt" rgba="1 1 1 1" specular="0.02" shininess="0.04" reflectance="0" texture="hm_tex_asphalt" texrepeat="1 1" texuniform="false" />
+    <material name="hm_recess_floor" rgba="1 1 1 1" specular="0.18" shininess="0.24" reflectance="0.025" texture="hm_tex_floor_tiles" texrepeat="1 1" texuniform="false" />
+    <texture name="hm_tex_shutter_profile" type="2d" file="shutter_profile.png" />
+    <material name="hm_shutter_metal" rgba="1 1 1 1" specular="0.22" shininess="0.35" reflectance="0" texture="hm_tex_shutter_profile" texrepeat="1 1" texuniform="false" />
+  </asset>
+</mujocoinclude>

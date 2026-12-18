@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="hall_mu_go2">
+  <compiler angle="radian" meshdir="../assets" texturedir="../assets/textures" autolimits="true" />
+  <option timestep=".002" gravity="0 0 -9.81" cone="elliptic" impratio="100" />
+  <visual>
+    <global offwidth="1920" offheight="1080" azimuth="115" elevation="-35" />
+    <quality shadowsize="2048" offsamples="4" />
+    <headlight ambient=".40 .41 .42" diffuse=".24 .24 .24" specular=".1 .1 .1" />
+    <map znear=".01" zfar="200" shadowscale=".6" />
+  </visual>
+  <statistic center="9 7 1" extent="18" />
+  <include file="materials.xml" />
+  <include file="meshes.xml" />
+  <include file="collision.xml" />
+  <include file="architecture.xml" />
+  <include file="details.xml" />
+  <include file="glazing.xml" />
+  <include file="exterior.xml" />
+  <include file="furniture.xml" />
+  <include file="roof.xml" />
+  <include file="bleachers.xml" />
+  <include file="lighting.xml" />
+  <include file="cameras.xml" />
+  <include file="robot.xml" />
+</mujoco>

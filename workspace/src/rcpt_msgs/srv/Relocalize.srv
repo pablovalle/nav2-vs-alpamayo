@@ -1,0 +1,5 @@
+# Search for the robot's pose around where localisation believes it is (localization_watch); robot standing still.
+float32 radius_m     # x, y search radius; <= 0 = the node's manual_radius_m
+---
+bool success         # a clear pose was found and published on /initialpose
+string message       # the pose and its fit, or why none was published

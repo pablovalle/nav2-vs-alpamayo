@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <body name="recycling_bin_red">
+    <geom type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="1" material="hm_metal" contype="0" conaffinity="0" name="recycling_bin_red_vis_00" />
+    <geom type="cylinder" fromto="0 0 0.025 0 0 0.63" size="0.135" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="recycling_bin_red_col_01" />
+    <geom type="cylinder" fromto="0 0 0.61 0 0 0.635" size="0.138" group="1" material="hm_black" contype="0" conaffinity="0" name="recycling_bin_red_vis_02" />
+    <geom type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="1" material="hm_red" contype="0" conaffinity="0" name="recycling_bin_red_vis_03" />
+    <geom type="cylinder" fromto="0 0 0.635 0 0 0.755" size="0.147" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="recycling_bin_red_col_04" />
+    <geom type="cylinder" fromto="0 0 0.7555 0 0 0.757" size="0.101" group="1" material="hm_black" contype="0" conaffinity="0" name="recycling_bin_red_vis_05" />
+    <geom type="cylinder" fromto="0 0 0.025 0 0 0.038" size="0.136" group="1" material="hm_metal" contype="0" conaffinity="0" name="recycling_bin_red_vis_06" />
+  </body>
+</mujocoinclude>

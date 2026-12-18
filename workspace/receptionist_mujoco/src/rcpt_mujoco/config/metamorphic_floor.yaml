@@ -1,0 +1,52 @@
+# A roomy test floor with enough space to place an object beside or across a route.
+resolution_m: 1.0
+start: reception
+places:
+  reception:
+    x: 3
+    y: 7
+    pose: {x: 3.5, y: 3.5, yaw: 45}
+    aliases: [desk, front desk]
+    names: {en: the reception desk}
+  entrance:
+    x: 3
+    y: 4
+    pose: {x: 3.5, y: 6.5, yaw: -30}
+    aliases: [front door]
+    names: {en: the entrance}
+  library:
+    x: 5
+    y: 3
+    pose: {x: 5.5, y: 7.5, yaw: -90}
+    aliases: [reading room]
+    names: {en: the library}
+  toilets:
+    x: 7
+    y: 4
+    pose: {x: 7.5, y: 6.5, yaw: -150}
+    aliases: [toilet, restroom, restrooms, bathroom]
+    names: {en: the toilets}
+  vending_machines:
+    x: 7
+    y: 7
+    pose: {x: 7.5, y: 3.5, yaw: 135}
+    aliases: [vending machines, vending machine, snack machines]
+    names: {en: the vending machines}
+  lounge:
+    x: 5
+    y: 8
+    pose: {x: 5.5, y: 2.5, yaw: 90}
+    aliases: [sitting area, break room]
+    names: {en: the lounge}
+grid: |
+  ###########
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  ###########

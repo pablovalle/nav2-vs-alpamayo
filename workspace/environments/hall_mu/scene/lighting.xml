@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <worldbody>
+    <light name="hm_sun" pos="-10 26 18" dir=".35 -.8 -1" directional="true" castshadow="true" ambient=".10 .10 .10" diffuse=".48 .44 .35" specular=".28 .27 .23" />
+    <light name="hm_fill_0" pos="0 12 4" dir="0 0 -1" ambient=".045 .045 .045" diffuse=".30 .30 .29" specular=".035 .035 .035" castshadow="false" attenuation="1 .012 .001" />
+    <light name="hm_fill_1" pos="9 2 4" dir="0 0 -1" ambient=".045 .045 .045" diffuse=".30 .30 .29" specular=".035 .035 .035" castshadow="false" attenuation="1 .012 .001" />
+    <light name="hm_fill_2" pos="9 12 4" dir="0 0 -1" ambient=".045 .045 .045" diffuse=".30 .30 .29" specular=".035 .035 .035" castshadow="false" attenuation="1 .012 .001" />
+    <light name="hm_fill_3" pos="18 4 8" dir="0 0 -1" ambient=".045 .045 .045" diffuse=".30 .30 .29" specular=".035 .035 .035" castshadow="false" attenuation="1 .012 .001" />
+    <light name="hm_fill_4" pos="18 12 8" dir="0 0 -1" ambient=".045 .045 .045" diffuse=".30 .30 .29" specular=".035 .035 .035" castshadow="false" attenuation="1 .012 .001" />
+    <light name="hm_bar_fill" pos=".8 7.3 2.95" dir=".7 0 -.7" ambient=".025 .024 .022" diffuse=".38 .35 .30" specular=".06 .06 .05" castshadow="false" attenuation="1 .02 .001" />
+  </worldbody>
+</mujocoinclude>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujocoinclude>
+  <body name="round_table">
+    <geom type="cylinder" fromto="0 0 0.72 0 0 0.755" size="0.5" group="1" material="hm_table_oak" contype="0" conaffinity="0" name="round_table_vis_00" />
+    <geom type="cylinder" fromto="0 0 0.72 0 0 0.755" size="0.5" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="round_table_col_01" />
+    <geom type="cylinder" fromto="0 0 0.025 0 0 0.73" size="0.045" group="1" material="hm_metal" contype="0" conaffinity="0" name="round_table_vis_02" />
+    <geom type="cylinder" fromto="0 0 0.025 0 0 0.73" size="0.045" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="round_table_col_03" />
+    <geom type="cylinder" fromto="0 0 0.008 0 0 0.035" size="0.28" group="1" material="hm_metal" contype="0" conaffinity="0" name="round_table_vis_04" />
+    <geom type="cylinder" fromto="0 0 0.008 0 0 0.035" size="0.28" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" friction=".8 .02 .01" name="round_table_col_05" />
+  </body>
+</mujocoinclude>

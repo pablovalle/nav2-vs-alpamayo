@@ -1,0 +1,301 @@
+resolution_m: 1.0
+start: start
+places:
+  start:
+    x: 9
+    y: 52
+    pose:
+      x: 44.68
+      y: -11.2
+      yaw: 180
+    aliases:
+    - start
+    - start point
+    - starting point
+    - punto de salida
+    - punto de inicio
+    - abiapuntua
+    names:
+      en: the starting point
+      es: punto de salida
+      es_art: el
+      eu: abiapuntu
+  entrance:
+    x: 9
+    y: 2
+    pose:
+      x: -4.34
+      y: 1.3
+      yaw: 158
+    aliases:
+    - entrada
+    - sarrera
+    - front door
+    - main entrance
+    - puerta principal
+    names:
+      en: the entrance
+      es: entrada
+      es_art: la
+      eu: sarrera
+  toilets:
+    x: 7
+    y: 3
+    pose:
+      x: -3.875
+      y: -0.775
+      yaw: -107
+    aliases:
+    - aseo
+    - aseos
+    - baño
+    - baños
+    - servicios
+    - lavabo
+    - lavabos
+    - wc
+    - komuna
+    - komunak
+    - toilet
+    - toilets
+    - bathroom
+    - restroom
+    - restrooms
+    - loo
+    names:
+      en: the toilets
+      es: aseos
+      es_art: los
+      eu: komun
+  secretariat:
+    x: 9
+    y: 16
+    pose:
+      x: 9.49
+      y: -2.36
+      yaw: -103
+    aliases:
+    - secretaría
+    - secretaria
+    - idazkaritza
+    - front desk
+    - office
+    - secretary's office
+    - oficina
+    names:
+      en: the secretariat
+      es: secretaría
+      es_art: la
+      eu: idazkaritza
+  lounge:
+    x: 9
+    y: 32
+    pose:
+      x: 25.16
+      y: -6.01
+      yaw: 73
+    aliases:
+    - lounge
+    - sala de descanso
+    - sala de estar
+    - salón
+    - break room
+    - rest area
+    - atseden gela
+    - atseden gelak
+    - deskantsu gela
+    names:
+      en: the lounge
+      es: sala de descanso
+      es_art: la
+      eu: atseden gela
+  vending_machines:
+    x: 10
+    y: 49
+    pose:
+      x: 42.0
+      y: -8.88
+      yaw: 73
+    aliases:
+    - vending machine
+    - vending
+    - máquina expendedora
+    - máquinas expendedoras
+    - máquinas
+    - maquinas expendedoras
+    - snack machine
+    - salmenta-makina
+    - salmenta-makinak
+    - makinak
+    names:
+      en: the vending machines
+      es: máquinas expendedoras
+      es_art: las
+      eu: salmenta-makina
+  storage_room:
+    x: 9
+    y: 65
+    pose:
+      x: 57.53
+      y: -14.37
+      yaw: -104
+    aliases:
+    - storage room
+    - storage
+    - storeroom
+    - store room
+    - almacén
+    - almacen
+    - trastero
+    - biltegia
+    - biltegi
+    names:
+      en: the storage room
+      es: almacén
+      es_art: el
+      eu: biltegi
+grid: '################
+
+  ######....######
+
+  ##.###.......###
+
+  #...##.......###
+
+  ######....######
+
+  ######....######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  #######...######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########...#####
+
+  ########..#..###
+
+  ########...#####
+
+  #########..#####
+
+  ########..#..###
+
+  ########..#..###
+
+  ########..#..###
+
+  ########..#..###
+
+  ########..#..###
+
+  ########..#..###
+
+  ########..#..###
+
+  ########.....###
+
+  ########.....###
+
+  ########.....###
+
+  ########..#..###
+
+  ########.....###
+
+  ########.....###
+
+  ########.....###
+
+  ########.....###
+
+  ########.....###
+
+  ########....####
+
+  ########....##.#
+
+  ########..######
+
+  ########..######
+
+  ########....####
+
+  ########..######
+
+  #######....#####
+
+  ########..######
+
+  ########...#.###
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  #######...######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  #########.######
+
+  #######...######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ########..######
+
+  ################
+
+  '

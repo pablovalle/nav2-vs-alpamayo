@@ -1,0 +1,29 @@
+# RKO-LIO 0.4.2 (ros-humble-rko-lio, MIT) for the G1's MID-360, fed by utlidar_relay output:=plain. Settings are
+# eval/lio/rko/mid360_indoor.yaml, the best on the iilab benchmark (APE 1.9 cm vs FAST-LIO 3.4; eval/lio/README.md).
+# Frames and topics mimic FAST-LIO's, so lio_odom (static odom -> camera_init, camera_init -> body = the IMU) and the
+# scan work unchanged: base_frame `body` is the IMU, the odometry frame `camera_init` is the IMU at start-up.
+rko_lio:
+  ros__parameters:
+    imu_topic: /lidar/imu
+    lidar_topic: /lidar/points
+    base_frame: body
+    odom_frame: camera_init
+    odom_topic: /rko_lio/odom
+    # extrinsics given, so no TF lookups: IMU = base; LiDAR in the IMU frame from FAST-LIO's mid360.yaml
+    extrinsic_imu2base_quat_xyzw_xyz: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+    extrinsic_lidar2base_quat_xyzw_xyz: [0.0, 0.0, 0.0, 1.0, -0.011, -0.02329, 0.04412]
+    publish_deskewed_scan: true           # body-frame cloud for /scan, like FAST-LIO's /cloud_registered_body
+    deskewed_scan_topic: /rko_lio/deskewed_scan
+    publish_local_map: false
+    deskew: true
+    voxel_size: 0.5                       # indoor (default 1.0)
+    min_range: 0.5                        # indoor (default 1.0), FAST-LIO's blind zone
+    max_range: 100.0
+    max_num_threads: 1
+    # Without it a failed registration ("ICP found no correspondences") aborts the node: twice on 2026-11-05, once at
+    # start-up under CPU load and once when the robot's cable came out. After a reset the odometry restarts at its
+    # origin; lio_odom stitches it onto the last pose.
+    reset_on_registration_error: true
+    lidar_timestamps:
+      multiplier_to_seconds: 1.0          # the relay writes `t` in seconds after the header stamp
+      force_relative: true

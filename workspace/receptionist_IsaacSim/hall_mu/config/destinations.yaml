@@ -1,0 +1,231 @@
+schema: 1
+frame: hall_fitted_Z_up_metres
+units: metres
+yaw_unit: degrees
+simulator_frames:
+  mujoco: identity
+  isaacsim: identity
+  physical_robot: pending map registration
+semantic_groups:
+  entrances:
+    members:
+    - main_entrance
+    - parking_entrance
+    aliases:
+    - entrada
+    - entrance
+    - sarrera
+    arrival_radius_m: 2.0
+    questions:
+      es: ¿A la entrada principal o a la del parking?
+      en: The main entrance or the parking entrance?
+      eu: Sarrera nagusira ala aparkalekuko sarrerara joan nahi duzu?
+  food_area:
+    members:
+    - cafeteria
+    - vending_machines
+    aliases:
+    - tengo hambre
+    - quiero comer algo
+    - quiero beber algo
+    - quiero un café
+    - tengo sed
+    - comida y bebida
+    - I am hungry
+    - I am thirsty
+    - I want something to eat
+    - I want something to drink
+    - I want a coffee
+    - food area
+    - gose naiz
+    - egarri naiz
+    - zerbait jan nahi dut
+    - zerbait edan nahi dut
+    - kafe bat nahi dut
+    questions:
+      es: ¿Prefieres ir a la cafetería o a las máquinas expendedoras?
+      en: Would you prefer the cafeteria or the vending machines?
+      eu: Kafetegira ala salmenta-makinetara joan nahi duzu?
+places:
+  restroom:
+    aliases:
+    - baño
+    - baños
+    - aseos
+    - aseo
+    - servicios
+    - wc
+    - bathroom
+    - toilets
+    - restrooms
+    - restroom
+    - komun
+    - komunak
+    names:
+      en: the restrooms
+      es: baños
+      es_art: los
+      eu: komun
+    goals:
+      sofa_side:
+        x: 5.875
+        y: 11.225
+        yaw: -86.76
+        reference_xy:
+        - 5.95
+        - 9.9
+        source: current layout and physical colliders; validated approach pose
+      wc_sign_side:
+        x: 5.925
+        y: 2.075
+        yaw: 89.029
+        reference_xy:
+        - 5.95
+        - 3.55
+        source: current layout and physical colliders; validated approach pose
+  cafeteria:
+    aliases:
+    - cafetería
+    - cafeteria
+    - kafetegi
+    - kafetegia
+    selection_aliases:
+    - cafetería
+    - cafeteria
+    - kafetegia
+    - kafetegira
+    names:
+      en: the cafeteria
+      es: cafetería
+      es_art: la
+      eu: kafetegi
+    goals:
+      counter_approach:
+        x: 2.575
+        y: 5.175
+        yaw: -1.332
+        reference_xy:
+        - 3.65
+        - 5.15
+        source: current layout and physical colliders; validated approach pose
+  vending_machines:
+    aliases:
+    - máquinas expendedoras
+    - máquina expendedora
+    - vending machine
+    - vending machines
+    - vending
+    - salmenta-makina
+    - salmenta-makinak
+    - salmenta-makinetara
+    - makinak
+    - makinetara
+    selection_aliases:
+    - máquinas
+    - expendedoras
+    - machines
+    - machine
+    - makinak
+    - makinetara
+    names:
+      en: the vending machines
+      es: máquinas expendedoras
+      es_art: las
+      eu: salmenta-makina
+    goals:
+      machine_approach:
+        x: -2.625
+        y: 12.475
+        yaw: -179.123
+        reference_xy:
+        - -3.6049999999999995
+        - 12.46
+        source: current layout and physical colliders; validated approach pose
+  main_entrance:
+    aliases:
+    - entrada principal
+    - entrada general
+    - puerta principal
+    - main entrance
+    - sarrera nagusi
+    - sarrera nagusia
+    selection_aliases:
+    - principal
+    - la principal
+    - main
+    - the main one
+    - nagusia
+    - nagusira
+    names:
+      en: the main entrance
+      es: entrada principal
+      es_art: la
+      eu: sarrera nagusi
+    goals:
+      door:
+        x: 17.725
+        y: -0.925
+        yaw: -89.145
+        reference_xy:
+        - 17.75
+        - -2.6
+        source: current layout and physical colliders; validated approach pose
+  parking_entrance:
+    aliases:
+    - entrada del parking
+    - entrada del aparcamiento
+    - entrada de parking
+    - parking entrance
+    - aparkalekuko sarrera
+    selection_aliases:
+    - parking
+    - aparcamiento
+    - la del parking
+    - aparkalekukoa
+    - aparkalekukora
+    names:
+      en: the parking entrance
+      es: entrada del parking
+      es_art: la
+      eu: aparkalekuko sarrera
+    goals:
+      door:
+        x: 17.275
+        y: 13.725
+        yaw: 89.145
+        reference_xy:
+        - 17.3
+        - 15.4
+        source: current layout and physical colliders; validated approach pose
+  reception:
+    aliases:
+    - recepción
+    - recepcion
+    - reception desk
+    - harrera
+    names:
+      en: the reception
+      es: recepción
+      es_art: la
+      eu: harrera
+    goals:
+      desk:
+        x: 20.175
+        y: 1.625
+        yaw: -0.892
+        reference_xy:
+        - 21.78
+        - 1.6
+        source: current layout and physical colliders; validated approach pose
+  start:
+    aliases:
+    - punto de inicio
+    names:
+      en: the starting point
+      es: punto de inicio
+      es_art: el
+    goals:
+      spawn:
+        x: 17.8
+        y: 8.3
+        yaw: -90.0

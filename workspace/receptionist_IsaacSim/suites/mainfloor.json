@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "id": "escort-to-toilets",
+      "map": "g1_mainfloor",
+      "start": {"place": "start"},
+      "instruction": "I need to go to the toilet, take me there",
+      "oracle": {
+        "goal": {"place": "toilets"},
+        "xy_tolerance_m": 0.60,
+        "min_arrival_s": 90,
+        "max_arrival_s": 150
+      }
+    }
+  ]
+}

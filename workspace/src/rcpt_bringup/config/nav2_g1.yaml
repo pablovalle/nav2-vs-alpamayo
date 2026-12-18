@@ -1,0 +1,198 @@
+# Nav2 on the G1: overrides on top of nav2_bringup's default nav2_params.yaml (Humble), merged by g1_robot.launch.py
+# (a dict with a `plugin` key replaces the default one whole, so DWB's keys do not linger under RPP's FollowPath).
+# Values from g1_control's working setup (advanced_navi/lidar_navi/nav2_params.yaml, docs/g1_robot_notes.md): radius
+# 0.35 m, Regulated Pure Pursuit at 0.3 m/s, inflation 0.55 m local / 0.40 m global, AMCL 2000 particles / 90 beams.
+# Ours: frames base_footprint + odom from lio_odom (RKO-LIO), /scan from cloud_to_scan (min range 0.4 m), no
+# sideways velocity (g1_bridge clamps vy to 0 and vx to 0.6 m/s). use_sim_time is set by the launch.
+amcl:
+  ros__parameters:
+    base_frame_id: base_footprint
+    max_particles: 2000
+    max_beams: 90                  # g1_control: 180 caused CPU spikes
+    laser_min_range: 0.45
+    laser_max_range: 15.0
+    laser_likelihood_max_dist: 1.0
+    # FAST-LIO odometry agreed with a tape measure within ~2 cm over 3.85 m on the walking G1; the simulation showed
+    # that the default 0.2 noise let AMCL lag and jump in featureless stretches. Raise these if AMCL clings to bad odometry.
+    alpha1: 0.1
+    alpha2: 0.1
+    alpha3: 0.1
+    alpha4: 0.1
+    update_min_d: 0.15
+    update_min_a: 0.15
+    recovery_alpha_slow: 0.001
+    recovery_alpha_fast: 0.1
+    # set_initial_pose / initial_pose: the place file's `start` pose, set by the launch
+bt_navigator:
+  ros__parameters:
+    robot_base_frame: base_footprint
+    odom_topic: /odom
+controller_server:
+  ros__parameters:
+    controller_frequency: 10.0
+    min_y_velocity_threshold: 0.001
+    general_goal_checker:
+      plugin: nav2_controller::SimpleGoalChecker
+      stateful: true
+      # 0.45 (was 0.30): on 2026-11-06 the G1 stood still for ~10 s at 0.3 m left (it ignores RPP's slow final approach
+      # commands), then 'Failed to make progress' and a backup recovery; it keeps stopping 0.3-0.4 m short (2026-11-04/05).
+      xy_goal_tolerance: 0.45      # the G1 sways 3-6 cm standing and creeps ~0.2 m when turning on the spot
+      # Any final heading (> pi): escorts end facing wherever the robot arrived. Turning on the spot is the G1's weak
+      # point (2026-11-04: ~50 s of heading oscillation trying to face the start pose's yaw, and the spot 2 escort
+      # stuck in its final ~140 deg turn), and a visitor does not care which way the robot faces.
+      yaw_goal_tolerance: 3.15
+    FollowPath:
+      plugin: nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+      desired_linear_vel: 0.45    # 0.3 until 2026-11-12 (x1.5); g1_bridge's clamp and the smoother's max follow (0.6)
+      lookahead_dist: 0.6
+      min_lookahead_dist: 0.3
+      max_lookahead_dist: 0.9
+      lookahead_time: 1.5
+      # 1.2 (0.5 -> 0.8 -> 1.2 on 2026-11-16): at 0.5 with SlowAhead's x0.6 the G1 got ~0.3 rad/s and stood still on the
+      # spot, so g1_bridge's stuck-turn guard stopped every turn and the escort to the vending machines never left the start
+      # (18 m); 1.2 for quicker turns (the G1 does ~2/3 of it). g1_bridge's max_wz and the smoother follow.
+      rotate_to_heading_angular_vel: 1.2
+      transform_tolerance: 0.5
+      use_velocity_scaled_lookahead_dist: false
+      min_approach_linear_velocity: 0.2   # 0.1 m/s does not make the G1 step (2026-11-06)
+      approach_velocity_scaling_dist: 0.6
+      use_collision_detection: true
+      max_allowed_time_to_collision_up_to_carrot: 1.0
+      use_regulated_linear_velocity_scaling: true
+      use_cost_regulated_linear_velocity_scaling: false
+      regulated_linear_scaling_min_radius: 0.9
+      regulated_linear_scaling_min_speed: 0.25
+      use_rotate_to_heading: true
+      rotate_to_heading_min_angle: 0.785
+      allow_reversing: false
+      max_angular_accel: 3.2
+      max_robot_pose_search_dist: 10.0
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      robot_base_frame: base_footprint
+      robot_radius: 0.32    # the cyan (inscribed) band; 0.35 until 2026-11-12 (too wide for the corridors), 0.28 until 2026-11-13
+      # 6 x 6 m rolling window (Nav2's default 3 x 3 until 2026-11-13): RPP's collision check and the inflation it sees end at
+      # the window's edge, so with +-1.5 m someone walking at the robot (closing at ~1.75 m/s) appeared < 1 s before contact
+      width: 6
+      height: 6
+      plugins: [obstacle_layer, inflation_layer]
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: LaserScan
+          marking: true
+          clearing: true
+          inf_is_valid: true          # a beam with no return clears out to the clearing range (it used to be dropped: a person's trail stayed)
+          max_obstacle_height: 2.0
+          raytrace_min_range: 0.0
+          raytrace_max_range: 8.0     # clears out to 8 m (3.75 until 2026-11-13): a mark the robot walked away from is removed
+          #                             when a later beam passes through it, not only when the robot comes back within 3.75 m
+          obstacle_min_range: 0.45    # marks only within 3.75 m (2.5 m until 2026-11-12, x1.5 with the speed): far returns are
+          obstacle_max_range: 3.75    # mostly floor seen through a small tilt error. Localisation (slam_toolbox, localization_watch,
+          #                             initial_pose) reads /scan itself and still uses its full 0.4-15 m range
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        cost_scaling_factor: 3.0
+        inflation_radius: 0.55
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      robot_base_frame: base_footprint
+      robot_radius: 0.32    # the cyan (inscribed) band; 0.35 until 2026-11-12 (too wide for the corridors), 0.28 until 2026-11-13
+      # static map (saved lab map via /map) + live /scan: a wall or blockage that is not on the saved map gets marked
+      # here, so the global planner routes around it, and the mark is raytraced away once the robot sees through it
+      # (a chair moved, a person who walked on). It cannot clear the static layer, so a wall REMOVED since the survey
+      # (a new pathway) stays blocked until the map is re-surveyed: docs/resurvey.md. Explicit, not inherited.
+      plugins: [static_layer, obstacle_layer, inflation_layer]
+      # 2 Hz (Nav2's default 1 Hz until 2026-11-13), with the planner's 2 Hz replanning (g1_robot.launch.py, replan_hz): a person
+      # walking at the robot reaches the plan within ~0.5-1 s of being seen instead of 1-2 s
+      update_frequency: 2.0
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        enabled: true
+        observation_sources: scan scan_front
+        scan:
+          topic: /scan
+          data_type: LaserScan
+          marking: true
+          clearing: true
+          inf_is_valid: true          # a beam with no return clears out to the clearing range (it used to be dropped: a person's trail stayed)
+          max_obstacle_height: 2.0
+          raytrace_min_range: 0.0
+          raytrace_max_range: 8.0     # clears out to 8 m (3.75 until 2026-11-13): a mark the robot walked away from is removed
+          #                             when a later beam passes through it, not only when the robot comes back within 3.75 m
+          obstacle_min_range: 0.45    # marks only within 3.75 m (2.5 m until 2026-11-12, x1.5 with the speed): far returns are
+          obstacle_max_range: 3.75    # mostly floor seen through a small tilt error. Localisation (slam_toolbox, localization_watch,
+          #                             initial_pose) reads /scan itself and still uses its full 0.4-15 m range
+        scan_front:                   # +-40 deg ahead only (lio.launch.py's cloud_to_scan_front): marks out to 6 m, so the planner
+          topic: /scan_front          # sees someone coming ~1.3 s earlier than with /scan's 3.75 m; the sides and back keep 3.75 m.
+          data_type: LaserScan        # Farther floor returns (the reason for 3.75) only matter where the robot is heading, and
+          marking: true               # /scan's clearing out to 8 m removes them once a later beam passes through (2026-11-13)
+          clearing: true
+          inf_is_valid: true
+          max_obstacle_height: 2.0
+          raytrace_min_range: 0.0
+          raytrace_max_range: 8.0
+          obstacle_min_range: 0.45
+          obstacle_max_range: 6.0
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        # cost falls off as 252 * exp(-factor * (distance - robot_radius)): the planner's gradient away from walls. At 0.40 (5 cm
+        # beyond the robot's radius) there was none and the path hugged the walls; at 1.0 / 2.0 the cost is ~140 at 0.3 m
+        # beyond the footprint and ~70 at 0.65 m, so the cheapest path runs along the middle of a corridor.
+        cost_scaling_factor: 2.0
+        inflation_radius: 1.0
+# Between the velocity smoother (cmd_vel) and g1_bridge (cmd_vel_safe), started by g1_robot.launch.py (collision_monitor:=true).
+# It acts on every command with the latest /scan (10 Hz), not on the costmaps' 2-5 Hz, and only in front of the robot:
+# - SlowAhead: something within 2 m ahead and +-0.4 m to the sides (just beyond the body) -> x0.6 (cruise 0.45 -> 0.27 m/s);
+#   angular is scaled too
+# - Approach: closing speed limited to gap / 2 s along the commanded motion (gap = distance from the 0.32 m body circle), so it
+#   stops ~0.4 m short of what is ahead (below 0.2 m/s the G1 does not step). A circle never collides by turning on the spot,
+#   so unlike a stop zone it never stops the robot turning away from someone standing in front of it.
+# A source older than source_timeout is IGNORED (Humble), not a stop: g1_bridge's stale-odometry hold remains the guard.
+collision_monitor:
+  ros__parameters:
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    cmd_vel_in_topic: cmd_vel
+    cmd_vel_out_topic: cmd_vel_safe
+    transform_tolerance: 0.5
+    source_timeout: 0.5
+    stop_pub_timeout: 1.0
+    polygons: [SlowAhead, Approach]
+    SlowAhead:
+      type: polygon
+      points: [2.0, 0.4, 2.0, -0.4, 0.0, -0.4, 0.0, 0.4]
+      action_type: slowdown
+      slowdown_ratio: 0.6
+      max_points: 3             # more than 3 scan points inside (a leg at 2 m is ~6 at 0.5 deg)
+      visualize: true
+      polygon_pub_topic: collision_monitor/slow_ahead
+    Approach:
+      type: circle
+      radius: 0.34
+      action_type: approach
+      time_before_collision: 2.0
+      simulation_time_step: 0.1
+      max_points: 1
+      visualize: false
+    observation_sources: [scan]   # + depth (pointcloud) when the depth camera runs (nav_params.with_depth)
+    scan:
+      type: scan
+      topic: /scan
+behavior_server:
+  ros__parameters:
+    robot_base_frame: base_footprint
+    max_rotational_vel: 1.2   # 0.5 until 2026-11-16, with RPP's rotate_to_heading
+    min_rotational_vel: 0.1
+velocity_smoother:
+  ros__parameters:
+    max_velocity: [0.6, 0.0, 1.2]
+    min_velocity: [0.0, 0.0, -1.2]  # no reversing: nobody watches behind a walking humanoid
+    max_accel: [1.0, 0.0, 3.2]
+    max_decel: [-1.5, 0.0, -3.2]
+    odom_topic: /odom

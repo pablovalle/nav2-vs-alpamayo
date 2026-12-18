@@ -1,0 +1,7 @@
+# Site parameters for maps/g1_mainfloor.yaml (the main floor; every place may be escorted to).
+safety:
+  ros__parameters:
+    escort_places: [start, entrance, toilets, secretariat, lounge, vending_machines, storage_room]
+dialogue:
+  ros__parameters:
+    origin: start

@@ -63,15 +63,16 @@ Outputs `OK: all 333 recomputable assertions match the published paper tables.` 
 - `scripts/generate_paper_report.py` — builds Markdown + CSV summary reports from campaign outputs: `python3 scripts/generate_paper_report.py --inputs data/source/campaign_v2/g1 data/source/campaign_v2/go2 --output-dir /tmp/report`.
 
 ### Option B — Run Full Closed-Loop Simulations via Docker Compose (Automated)
+**100% self-contained — no private repositories or GitHub tokens required.** Every simulation and study source is vendored in `workspace/` inside this repository.
+
 **Prerequisites**
 
 - Ubuntu/Linux host with Docker Engine and Compose v2.
 - NVIDIA GPU (48 GB-class VRAM recommended; 2 GPUs allow separate simulator/Alpamayo GPUs) with a CUDA 12.8-compatible driver and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
-- Hugging Face **read** token with access to [`nvidia/Alpamayo2-Edge-Robotics`](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics).
 - Accepted NVIDIA Isaac Sim EULA (`ISAAC_EULA_ACCEPTED=YES`).
-- `GITHUB_TOKEN` with read access to `isibek04/receptionist` (required while that upstream repository is private; optional only once it is public). Export it in the shell that invokes Compose.
+- Optional Hugging Face **read** token with access to [`nvidia/Alpamayo2-Edge-Robotics`](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics). The model is public, so `HF_TOKEN` is not required; setting it avoids HF Hub anonymous rate limits.
 
-**How the build context works:** `docker/compose.yaml` builds `docker/Dockerfile` with `context: ..` (the repository root). The default `SOURCE_STAGE=remote_checkout` fetches a pinned `isibek04/receptionist` commit through a BuildKit secret and overlays the exact study files shipped here (`scripts/`, `suites/`, `docker/entrypoint.sh`, `docker/standalone.py`); no external ROS 2 workspace is needed. `SOURCE_STAGE=local_checkout` is only for building from a full upstream `receptionist` checkout (with upstream `src/`, `receptionist_mujoco/`, `receptionist_IsaacSim/`, `environments/`, `experiments/`, `deploy/` at the build-context root); the package overlay is still applied, and the replication package alone cannot use `local_checkout`.
+**How the build context works:** `docker/compose.yaml` builds `docker/Dockerfile` with `context: ..` (the repository root). All runtime sources — upstream `src/`, `receptionist_mujoco/`, `receptionist_IsaacSim/`, `environments/`, `experiments/` plus the hardened `scripts/`, `suites/`, and `docker/entrypoint.sh` / `docker/standalone.py` — are vendored under `workspace/`, so the Dockerfile copies them directly from the local build context. No remote checkout, no private repository, and no BuildKit secret or GitHub token is required.
 
 **Configure `docker/.env`** (Compose reads it automatically from the `docker/` project directory):
 ```bash
@@ -84,10 +85,9 @@ Set at least these keys in `docker/.env`:
 SIM_GPU=0
 ALPAMAYO_GPU=0          # set to 1 on a two-GPU host
 ISAAC_EULA_ACCEPTED=YES
-HF_TOKEN=hf_...         # read token for nvidia/Alpamayo2-Edge-Robotics
-GITHUB_TOKEN=ghp_...    # required while isibek04/receptionist is private; optional once public
+HF_TOKEN=hf_...         # optional; model is public, token avoids HF rate limits
 ```
-Export `GITHUB_TOKEN` in the invoking shell too, because Compose build secrets read the host environment rather than only `.env` (e.g. `export GITHUB_TOKEN=ghp_...`, or `set -a; source docker/.env; set +a`).
+No GitHub token or build secret is needed: all sources are vendored in `workspace/`.
 
 **Build and run** (the first build downloads Isaac Sim 4.5, ROS 2 Humble, PyTorch, and Miniforge; the first Alpamayo start downloads the checkpoint):
 ```bash
@@ -188,6 +188,7 @@ docker/        ROS 2 + MuJoCo + Isaac Sim + Alpamayo container stack (README.md)
 docs/          GitHub Pages project website source
 scripts/       local stdlib checks/reports + in-container runner/analysis scripts and campaign driver
 suites/        frozen routes, S0–S4 scenarios, and destination catalogs
+workspace/     vendored runtime source tree copied into the Docker images (src/, receptionist_mujoco/, receptionist_IsaacSim/, environments/, experiments/, deploy/)
 RESULTS.md     full detailed Tables 3–8 and RQ1–RQ4 findings
 ```
 

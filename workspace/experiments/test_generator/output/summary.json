@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "min_distance_m": 4.0,
+  "environments": {
+    "g1_mainfloor": {
+      "environment": "g1_mainfloor",
+      "robot": "g1",
+      "zones": 6,
+      "directed_routes": 28,
+      "scenarios": 5,
+      "total_cases": 140,
+      "feasible_cases": 140,
+      "infeasible_cases": 0,
+      "per_scenario": {
+        "S0": {
+          "total": 28,
+          "feasible": 28,
+          "infeasible": 0
+        },
+        "S1": {
+          "total": 28,
+          "feasible": 28,
+          "infeasible": 0
+        },
+        "S2": {
+          "total": 28,
+          "feasible": 28,
+          "infeasible": 0
+        },
+        "S3": {
+          "total": 28,
+          "feasible": 28,
+          "infeasible": 0
+        },
+        "S4": {
+          "total": 28,
+          "feasible": 28,
+          "infeasible": 0
+        }
+      },
+      "infeasible_details": [],
+      "route_length_m": {
+        "min": 13.9,
+        "median": 31.91,
+        "max": 63.82
+      }
+    },
+    "hall_mu": {
+      "environment": "hall_mu",
+      "robot": "go2",
+      "zones": 7,
+      "directed_routes": 42,
+      "scenarios": 5,
+      "total_cases": 210,
+      "feasible_cases": 210,
+      "infeasible_cases": 0,
+      "per_scenario": {
+        "S0": {
+          "total": 42,
+          "feasible": 42,
+          "infeasible": 0
+        },
+        "S1": {
+          "total": 42,
+          "feasible": 42,
+          "infeasible": 0
+        },
+        "S2": {
+          "total": 42,
+          "feasible": 42,
+          "infeasible": 0
+        },
+        "S3": {
+          "total": 42,
+          "feasible": 42,
+          "infeasible": 0
+        },
+        "S4": {
+          "total": 42,
+          "feasible": 42,
+          "infeasible": 0
+        }
+      },
+      "infeasible_details": [],
+      "route_length_m": {
+        "min": 6.87,
+        "median": 13.87,
+        "max": 26.75
+      }
+    }
+  },
+  "total_cases": 350,
+  "total_infeasible": 0
+}

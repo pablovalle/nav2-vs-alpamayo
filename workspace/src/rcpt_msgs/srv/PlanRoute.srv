@@ -1,0 +1,8 @@
+string origin
+string destination
+---
+bool success
+string[] waypoints       # place ids / corner cells along the way
+string[] directions      # human-readable steps (English; dialogue renders final wording)
+float32 distance_m
+string error
