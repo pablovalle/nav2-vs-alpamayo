@@ -247,7 +247,10 @@ def _prepare(args, manifest, root):
     hall_files[catalog.name] = catalog.read_text(encoding="utf-8")
     suites = {name: args.suites_dir / file for name, file in manifest["suites"].items()}
     options = dict(reps=args.reps, adaptive_max_reps=args.adaptive_max_reps, video_mode=args.video_mode,
-                   timeout_s=args.timeout_s, alpamayo_url=args.alpamayo_url, alpamayo_model=args.alpamayo_model)
+                   timeout_s=args.timeout_s, alpamayo_url=args.alpamayo_url, alpamayo_model=args.alpamayo_model,
+                   g1_camera_preset=(os.environ.get("RCPT_G1_CAMERA_PRESET", "normal").strip().lower() or "normal"),
+                   alpamayo_prompt_mode=(os.environ.get("RCPT_ALPAMAYO_PROMPT_MODE", "static_vln").strip().lower()
+                                         or "static_vln"))
     protocol = dict(options, manifest_hash=_digest(manifest), hall_hash=_digest(hall_files),
                     mainfloor_places_hash=_digest(Path(env["RCPT_MAINFLOOR_PLACES"]).read_text()),
                     suite_hashes={name: _digest(json.loads(path.read_text())) for name, path in suites.items()})
@@ -256,6 +259,10 @@ def _prepare(args, manifest, root):
         protocol_path = root / "protocol.json"
         previous = json.loads(protocol_path.read_text()) if protocol_path.exists() else {}
         mujoco_root = previous.pop("mujoco_g1_root", None)
+        if previous:
+            # Protocol files written before camera/prompt fingerprinting recorded neither key.
+            previous.setdefault("g1_camera_preset", "normal")
+            previous.setdefault("alpamayo_prompt_mode", "static_vln")
         if previous and previous != protocol:
             upgradable = (
                 previous.get("video_mode") == "first"
@@ -771,7 +778,7 @@ def main(argv=None):
     parser.add_argument("--mujoco-env", default="receptionist-mujoco")
     parser.add_argument("--mujoco-install", type=Path)
     parser.add_argument("--g1-root", type=Path, default=REPO / "receptionist_mujoco/assets/unitree_rl_gym")
-    parser.add_argument("--isaacsim-env", default="receptionist-isaacsim-ros")
+    parser.add_argument("--isaacsim-env", default="receptionist-mujoco")
     parser.add_argument("--isaac-engine-env", default="receptionist-isaacsim")
     parser.add_argument("--isaacsim-install", type=Path)
     parser.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)

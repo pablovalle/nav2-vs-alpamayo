@@ -1,23 +1,61 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Sequential + dual-GPU campaign runner (resumable: re-running skips already saved runs).
-# Runs the full Nav2 vs Alpamayo vs Alpamayo+Shield comparison on Go2 & G1, followed by
-# the Unitree G1 head-camera ablation (Alpamayo Pure + Alpamayo Shield).
+# Resumable campaign runner for the full Nav2 vs Alpamayo vs Alpamayo+Shield comparison
+# on Go2 and G1, followed by the Unitree G1 head-camera ablation (Alpamayo Pure + Shield).
+# Re-running skips already saved runs.
 #
-# Usage inside containers:
-#   # Option 1 — Split cleanly across your 2 GPU containers in parallel (recommended, ~2x faster):
-#   #   In container `receptionist` (GPU 2):
+# Requirements:
+#   - Accept the NVIDIA Isaac Sim EULA and export ISAAC_EULA_ACCEPTED=YES.
+#   - Results root: CAMPAIGN_RESULTS_BASE if set, else /results/campaign_v2 when /results is
+#     writable, else /workspace/results/campaign_v2.
+#
+# Usage inside the experiment/standalone container:
+#   # Option 1 — Split across two GPU containers in parallel (recommended, ~2x faster):
 #   bash /opt/receptionist/experiments/nav2_vs_alpamayo/run_full_campaign_v2.sh container_go2
-#   #   In container `receptionist_g1` (GPU 0):
 #   bash /opt/receptionist/experiments/nav2_vs_alpamayo/run_full_campaign_v2.sh container_g1
 #
 #   # Option 2 — Everything sequentially in a single container:
 #   bash /opt/receptionist/experiments/nav2_vs_alpamayo/run_full_campaign_v2.sh all
 
 MODE="${1:-}"
-ROOT="${CAMPAIGN_RESULTS_BASE:-/workspace/results/campaign_v2}"
-export ISAAC_EULA_ACCEPTED="${ISAAC_EULA_ACCEPTED:-YES}"
+case "$MODE" in
+    container_go2|container_g1|all) ;;
+    *)
+        echo "Uso: bash $0 {container_go2|container_g1|all}" >&2
+        echo "  container_go2 -> Go2 (180) + G1 d455 (120) = 300 runs" >&2
+        echo "  container_g1  -> G1 normal (180) + G1 benchmark (120) + G1 tilted_up (120) = 420 runs" >&2
+        echo "  all           -> All blocks sequentially in one container (720 runs)" >&2
+        exit 2
+        ;;
+esac
+
+if [[ "${ISAAC_EULA_ACCEPTED:-}" != YES ]]; then
+    echo "ERROR: Isaac Sim requires accepting the NVIDIA Isaac Sim EULA." >&2
+    echo "Set ISAAC_EULA_ACCEPTED=YES explicitly after accepting the license, then re-run." >&2
+    exit 2
+fi
+export ISAAC_EULA_ACCEPTED=YES
+export OMNI_KIT_ACCEPT_EULA=YES
+
+if [[ -n "${CAMPAIGN_RESULTS_BASE:-}" ]]; then
+    ROOT="$CAMPAIGN_RESULTS_BASE"
+elif [[ -d /results && -w /results ]]; then
+    ROOT=/results/campaign_v2
+else
+    ROOT=/workspace/results/campaign_v2
+fi
+if ! mkdir -p "$ROOT" 2>/dev/null; then
+    echo "ERROR: cannot create campaign results root: $ROOT" >&2
+    echo "Export CAMPAIGN_RESULTS_BASE to a writable directory and re-run." >&2
+    exit 2
+fi
+if [[ ! -w "$ROOT" ]]; then
+    echo "ERROR: campaign results root is not writable: $ROOT" >&2
+    echo "Export CAMPAIGN_RESULTS_BASE to a writable directory and re-run." >&2
+    exit 2
+fi
+
 COMMON_ARGS=(--reps 1 --jobs 4 --isaacsim-jobs 1 --alpamayo-jobs 1)
 
 run_block() {
@@ -87,14 +125,6 @@ case "$MODE" in
         run_block "G1 camera ablation — alpamayo_g1_d455 (-24.5 deg, 1.32 m, 90 deg)" \
             "${ROOT}/g1_cam_alpamayo_g1_d455" "alpamayo_g1_d455" \
             --robots g1 --approaches alpamayo_pure alpamayo_shield
-        ;;
-
-    *)
-        echo "Uso: bash $0 {container_go2|container_g1|all}" >&2
-        echo "  container_go2 -> En 'receptionist' (GPU 2): Go2 (180) + G1 d455 (120) = 300 runs" >&2
-        echo "  container_g1  -> En 'receptionist_g1' (GPU 0): G1 normal (180) + G1 benchmark (120) + G1 tilted_up (120) = 420 runs" >&2
-        echo "  all           -> Todo seguido en un solo contenedor (720 runs)" >&2
-        exit 2
         ;;
 esac
 

@@ -7,10 +7,12 @@ Uses NVIDIA's official `alpamayo2_edge_robotics` package
     pip install git+https://github.com/NVlabs/alpamayo2-edge-robotics.git
     python scripts/alpamayo_server.py --model nvidia/Alpamayo2-Edge-Robotics --port 8090
 
-Then launch the G1 simulator with:
+Then launch the closed-loop study inside the Docker container (see docker/README.md),
+or point an existing container run at this server with:
 
     export RCPT_ALPAMAYO_URL=http://127.0.0.1:8090
-    bash receptionist_IsaacSim/run_demo.sh --scenario university --robot g1 --alpamayo
+    /opt/conda/envs/receptionist-mujoco/bin/python -m experiments.nav2_vs_alpamayo.run_experiment \
+        --stage pilot --approaches alpamayo_pure
 """
 
 from __future__ import annotations
@@ -28,10 +30,9 @@ import sys
 import threading
 import zlib
 
-import numpy as np
-
 
 def _parse_waypoints(raw) -> list[list[float]]:
+    import numpy as np
     if hasattr(raw, 'detach'):
         raw = raw.detach().cpu().numpy()
     if isinstance(raw, dict):
@@ -137,7 +138,9 @@ class AlpamayoEngine:
         self._infer_lock = threading.Lock()
         print(f'Alpamayo WaypointPolicy ready: {model_id}', flush=True)
 
-    def _decode_frames(self, payload: dict) -> list[np.ndarray]:
+    def _decode_frames(self, payload: dict) -> list:
+        import numpy as np
+
         if payload.get('frames_rgb_z'):
             frames = []
             for item in payload['frames_rgb_z']:

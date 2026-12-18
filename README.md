@@ -57,7 +57,10 @@ Three paths, from fastest to full reproduction.
 git clone https://github.com/pablovalle/nav2-vs-alpamayo.git
 cd nav2-vs-alpamayo && python3 scripts/verify_paper_tables.py
 ```
-Outputs `OK: all 333 recomputable assertions match the published paper tables.` (exit code `0`). Python 3 standard library only; no GPU, Docker, or third-party packages required.
+Outputs `OK: all 333 recomputable assertions match the published paper tables.` (exit code `0`). Both local analysis scripts are pure Python 3 standard library with zero `pip install` requirements:
+
+- `scripts/verify_paper_tables.py` — recomputes the 333 published assertions.
+- `scripts/generate_paper_report.py` — builds Markdown + CSV summary reports from campaign outputs: `python3 scripts/generate_paper_report.py --inputs data/source/campaign_v2/g1 data/source/campaign_v2/go2 --output-dir /tmp/report`.
 
 ### Option B — Run Full Closed-Loop Simulations via Docker Compose (Automated)
 **Prerequisites**
@@ -66,9 +69,9 @@ Outputs `OK: all 333 recomputable assertions match the published paper tables.` 
 - NVIDIA GPU (48 GB-class VRAM recommended; 2 GPUs allow separate simulator/Alpamayo GPUs) with a CUDA 12.8-compatible driver and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html).
 - Hugging Face **read** token with access to [`nvidia/Alpamayo2-Edge-Robotics`](https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics).
 - Accepted NVIDIA Isaac Sim EULA (`ISAAC_EULA_ACCEPTED=YES`).
-- `GITHUB_TOKEN` only if the upstream `isibek04/receptionist` checkout is private; leave it empty otherwise.
+- `GITHUB_TOKEN` with read access to `isibek04/receptionist` (required while that upstream repository is private; optional only once it is public). Export it in the shell that invokes Compose.
 
-**How the build context works:** `docker/compose.yaml` builds `docker/Dockerfile` with `context: ..` (the repository root). The default `remote_checkout` stage clones upstream `isibek04/receptionist` (`experimental_setup`) and overlays the study files shipped here (`scripts/`, `suites/`, `docker/entrypoint.sh`, `docker/standalone.py`); no external ROS 2 workspace is needed. (`SOURCE_STAGE=local_checkout` in `docker/.env` uses a complete local upstream workspace instead.)
+**How the build context works:** `docker/compose.yaml` builds `docker/Dockerfile` with `context: ..` (the repository root). The default `SOURCE_STAGE=remote_checkout` fetches a pinned `isibek04/receptionist` commit through a BuildKit secret and overlays the exact study files shipped here (`scripts/`, `suites/`, `docker/entrypoint.sh`, `docker/standalone.py`); no external ROS 2 workspace is needed. `SOURCE_STAGE=local_checkout` is only for building from a full upstream `receptionist` checkout (with upstream `src/`, `receptionist_mujoco/`, `receptionist_IsaacSim/`, `environments/`, `experiments/`, `deploy/` at the build-context root); the package overlay is still applied, and the replication package alone cannot use `local_checkout`.
 
 **Configure `docker/.env`** (Compose reads it automatically from the `docker/` project directory):
 ```bash
@@ -82,13 +85,15 @@ SIM_GPU=0
 ALPAMAYO_GPU=0          # set to 1 on a two-GPU host
 ISAAC_EULA_ACCEPTED=YES
 HF_TOKEN=hf_...         # read token for nvidia/Alpamayo2-Edge-Robotics
-GITHUB_TOKEN=           # optional; only needed for a private upstream checkout
+GITHUB_TOKEN=ghp_...    # required while isibek04/receptionist is private; optional once public
 ```
+Export `GITHUB_TOKEN` in the invoking shell too, because Compose build secrets read the host environment rather than only `.env` (e.g. `export GITHUB_TOKEN=ghp_...`, or `set -a; source docker/.env; set +a`).
+
 **Build and run** (the first build downloads Isaac Sim 4.5, ROS 2 Humble, PyTorch, and Miniforge; the first Alpamayo start downloads the checkpoint):
 ```bash
 docker compose -f docker/compose.yaml up --build
 ```
-`experiment` waits for the `alpamayo` service to become healthy, then runs the 360-run default-camera pilot (`--stage pilot`). If Compose reports `GITHUB_TOKEN` as unset, run `export GITHUB_TOKEN=""` before invoking `docker compose`. Optional preflight: `docker compose -f docker/compose.yaml run --rm --no-deps experiment check-isaac`.
+`experiment` waits for the `alpamayo` service to become healthy, then runs the 360-run default-camera pilot (`--stage pilot`). Optional preflight: `docker compose -f docker/compose.yaml run --rm --no-deps experiment check-isaac`.
 
 Logs stream in the foreground; `Ctrl-C` stops cleanly and the run is resumable with `docker compose -f docker/compose.yaml up -d experiment`. Host outputs land in `docker/results/pilot/`: `runs.csv`, `trajectories/`, `logs/`, `videos/`. Full GPU splits and troubleshooting are in [`docker/README.md`](docker/README.md).
 
@@ -102,10 +107,10 @@ docker compose -f docker/compose.yaml run --rm --entrypoint bash experiment
 docker compose -f docker/compose.yaml exec experiment bash
 # or: docker exec -it receptionist-nav-study-experiment-1 bash
 ```
-Inside the container (`/opt/receptionist`), activate the ROS 2 / Python environment and check the stack:
+Inside the container (`/opt/receptionist`), use the `receptionist-mujoco` environment explicitly (the container's default `/opt/conda/bin/python3` lacks `pyyaml`) and check the stack:
 ```bash
 source /opt/conda/etc/profile.d/conda.sh
-conda activate receptionist-isaacsim
+conda activate receptionist-mujoco
 cd /opt/receptionist
 curl -fsS http://alpamayo:8090/health
 ```
@@ -113,7 +118,7 @@ curl -fsS http://alpamayo:8090/health
 **Run a single case or subset** with the general runner (`--robots g1|go2`, `--simulators mujoco|isaacsim`, `--approaches nav2|alpamayo_pure|alpamayo_shield`, `--scenarios S0 ...`, repeatable `--case-id`; omit `--case-id` for the whole selected slice; runs are resumable):
 ```bash
 export RCPT_G1_CAMERA_PRESET=normal  # normal | tilted_up | alpamayo_g1_d455 | alpamayo_benchmark
-python3 -m experiments.nav2_vs_alpamayo.run_experiment \
+/opt/conda/envs/receptionist-mujoco/bin/python -m experiments.nav2_vs_alpamayo.run_experiment \
   --stage pilot \
   --simulators mujoco \
   --robots g1 \
@@ -128,7 +133,18 @@ python3 -m experiments.nav2_vs_alpamayo.run_experiment \
   --alpamayo-url http://alpamayo:8090 \
   --output-dir /results
 ```
-For example, add `--simulators isaacsim`, use `--robots go2`, or set `RCPT_G1_CAMERA_PRESET=alpamayo_benchmark` with `--robots g1 --approaches alpamayo_pure` for the camera ablation.
+For Isaac Sim, change `--simulators mujoco` to `--simulators isaacsim` (or `--simulators mujoco isaacsim`); use `--robots go2` for the quadruped. For the G1 camera ablation, give each preset its own `--output-dir` so runs never mix (the runner also records the preset in `protocol.json` and rejects a mismatch in the same directory):
+```bash
+export RCPT_G1_CAMERA_PRESET=alpamayo_benchmark
+/opt/conda/envs/receptionist-mujoco/bin/python -m experiments.nav2_vs_alpamayo.run_experiment \
+  --stage pilot --simulators mujoco --robots g1 --approaches alpamayo_pure \
+  --reps 1 --jobs 1 --isaacsim-jobs 1 --alpamayo-jobs 1 --video-mode first \
+  --conda-root /opt/conda --mujoco-install /opt/rcpt-ros \
+  --isaacsim-install /opt/rcpt-ros --isaacsim-env receptionist-mujoco \
+  --alpamayo-url http://alpamayo:8090 \
+  --output-dir /results/camera_ablation/benchmark
+```
+Use `RCPT_G1_CAMERA_PRESET=tilted_up` with `--output-dir /results/camera_ablation/tilted_up`, and `RCPT_G1_CAMERA_PRESET=alpamayo_g1_d455` with `--output-dir /results/camera_ablation/d455`.
 
 **Run the full campaign** (Go2 + G1 + the three G1 camera presets, pure + shield; resumable):
 ```bash
@@ -145,11 +161,11 @@ export PATH="$HOME/bin:$PATH"
 export CAMPAIGN_RESULTS_BASE=/results/campaign_v2
 bash experiments/nav2_vs_alpamayo/run_full_campaign_v2.sh all
 ```
-Use `container_g1` / `container_go2` instead of `all` to split the campaign across two GPU containers, or use the `standalone` image where `receptionist` is already on `PATH` (see [`docker/README.md`](docker/README.md)).
+The campaign driver requires explicit `ISAAC_EULA_ACCEPTED=YES` (it fails fast otherwise). Use `container_g1` / `container_go2` instead of `all` to split the campaign across two GPU containers, or use the `standalone` image where `receptionist` is already on `PATH` (see [`docker/README.md`](docker/README.md)).
 
 **Regenerate summary tables and reports:**
 ```bash
-python3 experiments/nav2_vs_alpamayo/generate_paper_report.py \
+/opt/conda/envs/receptionist-mujoco/bin/python experiments/nav2_vs_alpamayo/generate_paper_report.py \
   --inputs /results/pilot \
   --output-dir /results/report
 ```
@@ -170,10 +186,14 @@ assets/        README teaser, environment and camera figures
 data/          paper_540/ analysis CSVs (540 runs), source/ provenance, DATA_DICTIONARY.md
 docker/        ROS 2 + MuJoCo + Isaac Sim + Alpamayo container stack (README.md)
 docs/          GitHub Pages project website source
-scripts/       verify_paper_tables.py, experiment runner, campaign driver, report/analysis tools
+scripts/       local stdlib checks/reports + in-container runner/analysis scripts and campaign driver
 suites/        frozen routes, S0–S4 scenarios, and destination catalogs
 RESULTS.md     full detailed Tables 3–8 and RQ1–RQ4 findings
 ```
+
+| Runs locally (Python 3 stdlib only) | Packaged for transparency; runs inside the Docker container (interactive runner/analysis with `/opt/conda/envs/receptionist-mujoco/bin/python`; `alpamayo_server.py` uses the `alpamayo` env) |
+|---|---|
+| `scripts/verify_paper_tables.py`, `scripts/generate_paper_report.py` | `run_experiment.py`, `analyze_results.py`, `build_suites.py`, `trajectory_metrics.py`, `alpamayo_server.py`, `run_full_campaign_v2.sh` (need `pyyaml`/`numpy`/`scipy`, ROS 2, and upstream `experiments.*` modules) |
 
 ## Results
 | Slice | Nav2 (PASS / COLL) | Alpamayo (PASS / COLL) | Alpamayo + Shield (PASS / COLL) | Takeaway |

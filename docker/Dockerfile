@@ -3,24 +3,40 @@ ARG SOURCE_STAGE=remote_checkout
 
 FROM ubuntu:22.04 AS remote_checkout
 ARG RECEPTIONIST_BRANCH=experimental_setup
+ARG RECEPTIONIST_COMMIT=5548d047797f0d0698f7fbfc143411fe15b48db8
 ARG SOURCE_REFRESH=0
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     ca-certificates git && rm -rf /var/lib/apt/lists/*
 RUN --mount=type=secret,id=github_token <<'CLONE'
 set -eu
+# SOURCE_REFRESH is referenced here so changing it busts this layer cache on demand.
+echo "Fetching isibek04/receptionist @ ${RECEPTIONIST_COMMIT:-$RECEPTIONIST_BRANCH} (SOURCE_REFRESH=${SOURCE_REFRESH})" >&2
 if [ -s /run/secrets/github_token ]; then
     auth=$(printf 'x-access-token:%s' "$(cat /run/secrets/github_token)" | base64 -w0)
     export GIT_CONFIG_COUNT=1
     export GIT_CONFIG_KEY_0=http.https://github.com/.extraHeader
     export GIT_CONFIG_VALUE_0="Authorization: Basic $auth"
 fi
-GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --single-branch \
-    --branch "$RECEPTIONIST_BRANCH" https://github.com/isibek04/receptionist.git /checkout
+rm -rf /checkout
+git init -q /checkout
+git -C /checkout remote add origin https://github.com/isibek04/receptionist.git
+if [ -n "${RECEPTIONIST_COMMIT:-}" ]; then
+    GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 git -C /checkout fetch --depth 1 origin "$RECEPTIONIST_COMMIT"
+else
+    GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 git -C /checkout fetch --depth 1 origin "$RECEPTIONIST_BRANCH"
+fi
+git -C /checkout checkout --detach FETCH_HEAD
 git -C /checkout rev-parse HEAD
 rm -rf /checkout/.git
 CLONE
 
-# Overlay the exact study-specific files shipped in this replication package.
+FROM scratch AS local_checkout
+COPY . /checkout/
+
+FROM ${SOURCE_STAGE} AS checkout
+
+# Overlay the exact study-specific files shipped in this replication package
+# (applied after either checkout source so local_checkout gets the same fixes).
 COPY scripts/ /tmp/replication/scripts/
 COPY suites/ /tmp/replication/suites/
 COPY docker/entrypoint.sh docker/standalone.py /tmp/replication/docker/
@@ -38,11 +54,6 @@ RUN set -eu; \
     cp /tmp/replication/docker/entrypoint.sh /tmp/replication/docker/standalone.py \
        /checkout/deploy/nav2_vs_alpamayo/; \
     rm -rf /tmp/replication
-
-FROM scratch AS local_checkout
-COPY . /checkout/
-
-FROM ${SOURCE_STAGE} AS checkout
 
 FROM ubuntu:22.04 AS common
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -62,7 +73,8 @@ RUN if [[ "$HOST_UID" -ne 0 ]]; then \
         useradd --uid "$HOST_UID" --gid "$HOST_GID" --create-home --shell /bin/bash experiment; \
     fi && \
     install -d -o "$HOST_UID" -g "$HOST_GID" /results \
-    /home/experiment/.cache /home/experiment/.nv/ComputeCache /home/experiment/.local/share/ov && \
+    /home/experiment/.cache /home/experiment/.cache/huggingface \
+    /home/experiment/.nv/ComputeCache /home/experiment/.local/share/ov && \
     chown -R "$HOST_UID:$HOST_GID" /home/experiment
 WORKDIR /opt/receptionist
 
@@ -93,7 +105,7 @@ RUN conda create -y -n receptionist-mujoco --override-channels --strict-channel-
     -c conda-forge -c robostack-humble python=3.12 'cmake<4' 'ceres-solver=*=cpugpl*' \
     ros-humble-ros-base ros-humble-nav2-bringup ros-humble-nav2-collision-monitor \
     ros-humble-rosidl-default-generators ros-humble-rosidl-default-runtime \
-    colcon-common-extensions compilers make pip numpy pyyaml psutil pillow requests libgl libegl glfw \
+    colcon-common-extensions compilers make pip numpy scipy pyyaml psutil pillow requests libgl libegl glfw \
     && conda clean -afy
 RUN /opt/conda/envs/receptionist-mujoco/bin/python -m pip install --no-cache-dir \
     --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 && \

@@ -71,7 +71,7 @@ published numbers. Only the following recipe reproduces all 540 runs and all Tab
 | `normal` | 1.18 m | −10.0° | 87.2° | 320×240 (4:3) |
 | `tilted_up` | 1.18 m | 0.0° | 90.0° | 640×360 (16:9) |
 | `alpamayo_g1_d455` | 1.32 m | −24.5° | 90.0° | 640×360 (16:9) |
-| `alpamayo_benchmark` | 0.88 m | 0.0° | 120.0° | 720×720 (1:1) |
+| `alpamayo_benchmark` | 0.88 m | 0.0° | 120.0° | 512×512 (1:1) |
 
 Environments: `g1_mainfloor` (University Main Floor, 28 routes) and `hall_mu` (University
 Hall, 42 routes). The 30 test cases per robot/simulator are 6 stratified routes (3 per
