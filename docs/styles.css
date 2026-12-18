@@ -326,7 +326,7 @@ code {
 
 .hero-title {
   max-width: 100%;
-  margin: 0 auto 14px;
+  margin: 0 auto 8px;
   font-family: var(--display);
   font-weight: 600;
   font-size: clamp(24px, 3.05vw, 44px);
@@ -336,14 +336,14 @@ code {
   text-wrap: balance;
 }
 .hero-sub {
-  margin: 0;
+  margin: -10px 0 0;
   max-width: 100%;
   font-family: var(--display);
-  font-weight: 500;
-  font-size: clamp(16px, 1.45vw, 20px);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--ink2);
+  font-weight: 600;
+  font-size: clamp(19px, 2.05vw, 29px);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #3a3a3f;
 }
 @media (min-width: 980px) {
   .hero-title { white-space: nowrap; }

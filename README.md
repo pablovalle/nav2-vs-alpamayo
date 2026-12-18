@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2?</h1>
-  <p><em>Lessons from Testing a Vision-Language-Action Model for Indoor Navigation</em></p>
+  <h3>Lessons from Testing a Vision-Language-Action Model for Indoor Navigation</h3>
   <p>
     <strong>Pablo Valle</strong><sup>1</sup> &nbsp;·&nbsp;
     <strong>Paola Roggero</strong><sup>1</sup> &nbsp;·&nbsp;
