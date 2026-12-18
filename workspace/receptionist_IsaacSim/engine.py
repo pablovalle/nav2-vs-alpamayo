@@ -293,6 +293,7 @@ def simulate(app, channel, reader, cfg, cleanup):
     reply(channel, {'ready': True})
     elapsed = 0.
     last_frame = 0.
+    native_physics_steps = 0
     if hall:
         from omni.physx import get_physx_simulation_interface
 
@@ -329,6 +330,7 @@ def simulate(app, channel, reader, cfg, cleanup):
                 physics_step += 1
             else:
                 world.step(render=False)
+            native_physics_steps += 1
             if clearance is not None:
                 stamp = elapsed + (step + 1) * cfg['dt']
                 clearance_steps.append((stamp, clearance.measure()))
@@ -370,6 +372,8 @@ def simulate(app, channel, reader, cfg, cleanup):
         orientation = Gf.Quatd(qw, Gf.Vec3d(qx, qy, qz))
         omega = orientation.GetInverse().Transform(Gf.Vec3d(*velocity[3:]))
         state = {
+            'native_physics_steps': native_physics_steps,
+            'native_physics_dt_s': cfg['dt'],
             'contacts': sorted(sensors.touched),
             'study_contacts': sorted(sensors.study_touched),
             'study_clearance_steps': clearance_steps,
@@ -398,8 +402,11 @@ def main():
             'window_width': 1440,
             'window_height': 900,
             'multi_gpu': False,
+            'fast_shutdown': False,
             'disable_viewport_updates': cfg['headless'] and not (cfg['capture'] or cfg.get('ffmpeg') or cfg.get('rgb_camera')),
         }
+        if os.environ.get('RCPT_ISAAC_THREADS'):
+            options['limit_cpu_threads']=int(os.environ['RCPT_ISAAC_THREADS'])
         if cfg['renderer'] == 'PathTracing':
             options.update(samples_per_pixel_per_frame=32, max_bounces=8,
                            max_specular_transmission_bounces=12, denoiser=True)

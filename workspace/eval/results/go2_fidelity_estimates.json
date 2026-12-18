@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "method": "eval/go2/estimate_fidelity.py",
+  "source": "Existing acquisitions only; no new physical measurement",
+  "assumptions": [
+    "Stationary candidates selected from acquisition context and very small vendor position span; not independent stillness certification",
+    "Plane residual sigma includes roughness, sampling and residual body motion; not intrinsic L1 accuracy",
+    "No metric reference identifies odometry scale, moving drift, range bias or global localization error",
+    "Projected missing returns are dominated by sampling and projection, not independent packet loss"
+  ],
+  "recordings": [
+    {
+      "source_id": "piloto_sin_cable_01",
+      "storage": "sqlite3",
+      "raw_scans": 300,
+      "apparent_delivery_age_s": {
+        "count": 300,
+        "min": -1794904248.3545606,
+        "p05": -1794904248.353127,
+        "median": -1794904248.3513546,
+        "p95": -1794904248.3497584,
+        "p99": -1794904248.3492603,
+        "max": -1794904248.3459342,
+        "std": 0.001080766850507265
+      },
+      "raw_point_time_span_s": {
+        "count": 300,
+        "min": 0.059503667056560516,
+        "p05": 0.06130176112055778,
+        "median": 0.06235221400856972,
+        "p95": 0.06315298527479171,
+        "p99": 0.06331458196043968,
+        "max": 0.06390202045440674,
+        "std": 0.0005930631295987993
+      },
+      "receipt_intervals_s": {
+        "count": 299,
+        "min": 0.05883952,
+        "p05": 0.06365556800000001,
+        "median": 0.064878176,
+        "p95": 0.06614536319999999,
+        "p99": 0.06668001791999997,
+        "max": 0.070349056,
+        "std": 0.0008825318079582372
+      },
+      "planes": {
+        "reference_centre_m": [
+          0.16292265057563782,
+          -0.12428854405879974,
+          0.41942378878593445
+        ],
+        "reference_normal": [
+          -0.1510992795228958,
+          0.2016356736421585,
+          0.9677355289459229
+        ],
+        "frames": 300,
+        "effective_range_sigma_m": {
+          "count": 300,
+          "min": 0.01404052134603262,
+          "p05": 0.01493782508186996,
+          "median": 0.01792359445244074,
+          "p95": 0.020706816297024488,
+          "p99": 0.02182410569861531,
+          "max": 0.022166673094034195,
+          "std": 0.0018415660357358557
+        },
+        "plane_distance_m": {
+          "count": 300,
+          "min": 0.39471855759620667,
+          "p05": 0.3963807612657547,
+          "median": 0.400266095995903,
+          "p95": 0.4054604142904282,
+          "p99": 0.4070036593079567,
+          "max": 0.4076404571533203,
+          "std": 0.0027591542803703847
+        },
+        "interpretation": "Conditional plane-patch variability, not intrinsic sensor accuracy, range bias or independent pose validation"
+      },
+      "pose_reference": "Vendor estimate only; no independent physical truth",
+      "vendor_pose_span_m": [
+        0.0005157766863703728,
+        0.0003330036997795105
+      ],
+      "vendor_pose_std_m": [
+        0.00011064739815105885,
+        5.975957400181832e-05
+      ],
+      "vendor_yaw_std_rad": 0.0032300176296247516,
+      "projected_return_transition": {
+        "beams": 720,
+        "height_m": [
+          0.05,
+          0.5
+        ],
+        "nominal_height_m": 0.32,
+        "miss_after_hit": 0.8601532567049809,
+        "mean_return_fraction": 0.11677814938684504,
+        "interpretation": "Includes changing sampling, nominal-height projection and geometry; not independent hardware dropout probability"
+      },
+      "clock_epochs_comparable": false,
+      "independent_pose_truth": false
+    },
+    {
+      "source_id": "20261130T105608Z_camera_fix_60s_6bc58e",
+      "storage": "mcap",
+      "raw_scans": 300,
+      "apparent_delivery_age_s": {
+        "count": 300,
+        "min": 0.052006757,
+        "p05": 0.061394642049999996,
+        "median": 0.0668165745,
+        "p95": 0.07294900685,
+        "p99": 0.07455113898999999,
+        "max": 0.077633986,
+        "std": 0.0035787453128283647
+      },
+      "raw_point_time_span_s": {
+        "count": 300,
+        "min": 0.05020277947187424,
+        "p05": 0.058379591442644596,
+        "median": 0.06225242093205452,
+        "p95": 0.06307243667542935,
+        "p99": 0.06336676970124244,
+        "max": 0.06408760696649551,
+        "std": 0.0016408393943686908
+      },
+      "receipt_intervals_s": {
+        "count": 299,
+        "min": 0.057672632,
+        "p05": 0.0608314872,
+        "median": 0.064789075,
+        "p95": 0.06924523369999999,
+        "p99": 0.0706076108,
+        "max": 0.072288976,
+        "std": 0.0024445018676387113
+      },
+      "planes": {
+        "reference_centre_m": [
+          0.15676520764827728,
+          -0.09133800119161606,
+          0.4030878245830536
+        ],
+        "reference_normal": [
+          -0.1538717895746231,
+          0.19901253283023834,
+          0.9678416848182678
+        ],
+        "frames": 300,
+        "effective_range_sigma_m": {
+          "count": 300,
+          "min": 0.014926417730748653,
+          "p05": 0.015505477413535118,
+          "median": 0.01863235142081976,
+          "p95": 0.02143396195024252,
+          "p99": 0.022032139655202627,
+          "max": 0.022385230287909508,
+          "std": 0.0017619518948045908
+        },
+        "plane_distance_m": {
+          "count": 300,
+          "min": 0.3987211585044861,
+          "p05": 0.400491738319397,
+          "median": 0.404374435544014,
+          "p95": 0.40714043378829956,
+          "p99": 0.4079059314727783,
+          "max": 0.40839827060699463,
+          "std": 0.002182782098086656
+        },
+        "interpretation": "Conditional plane-patch variability, not intrinsic sensor accuracy, range bias or independent pose validation"
+      },
+      "pose_reference": "Vendor estimate only; no independent physical truth",
+      "vendor_pose_span_m": [
+        0.0003836299292743206,
+        0.00044004805386066437
+      ],
+      "vendor_pose_std_m": [
+        7.434824823948977e-05,
+        8.179851054892697e-05
+      ],
+      "vendor_yaw_std_rad": 0.003848574138637025,
+      "projected_return_transition": {
+        "beams": 720,
+        "height_m": [
+          0.05,
+          0.5
+        ],
+        "nominal_height_m": 0.32,
+        "miss_after_hit": 0.85901776384535,
+        "mean_return_fraction": 0.11156633221850613,
+        "interpretation": "Includes changing sampling, nominal-height projection and geometry; not independent hardware dropout probability"
+      },
+      "clock_epochs_comparable": true,
+      "independent_pose_truth": false
+    }
+  ]
+}

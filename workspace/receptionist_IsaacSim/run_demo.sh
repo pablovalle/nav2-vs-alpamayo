@@ -4,6 +4,10 @@ here=$(cd -- "$(dirname -- "$0")" && pwd -P)
 
 robot=g1
 scenario=university
+fidelity=legacy
+fidelity_config=
+localization_map=auto
+sensor_seed=0
 options=()
 game=()
 alpamayo=()
@@ -11,6 +15,14 @@ safety_shield=()
 mode=default
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        --sensor-seed) sensor_seed=${2:?Missing sensor seed}; shift 2 ;;
+        --fidelity-config) fidelity_config=${2:?Missing fidelity configuration}; shift 2 ;;
+        --localization-map) localization_map=${2:?Missing localization map}; shift 2 ;;
+        --fidelity)
+            fidelity=${2:-}
+            case "$fidelity" in legacy|low|high) ;; *) echo 'Use --fidelity low|high (or legacy for historical behaviour).' >&2; exit 2 ;; esac
+            shift 2
+            ;;
         --nav|--alpamayo|--game-controls|--keyboard)
             requested=${1#--}
             if [[ "$mode" != default && "$mode" != "$requested" ]]; then
@@ -48,6 +60,7 @@ if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
     printf 'Usage: bash %s [--robot g1|go2] [--scenario university|hall] [--nav|--alpamayo [--safety-shield]|--game-controls] [options]\n' "$0"
     printf 'Nav2 is the default in both scenarios (includes collision_monitor and people_tracker).\n'
     printf 'Use --alpamayo (G1 or Go2) for pure vision-only Alpamayo 2 Edge Robotics (no LiDAR safety); add --safety-shield to enable collision_monitor and people_tracker.\n'
+    printf 'Fidelity: --fidelity low|high [--fidelity-config PATH] [--localization-map auto|navigation|PATH] [--sensor-seed N].\n'
     printf 'University: --light, --no-video, --quality/--path-traced, --rebuild, --validate [suite.json]\n'
     printf 'Hall: --keyboard, --demo, --mapping-02 (Go2), --validate [--capture DIR], --build\n'
     exit 0
@@ -68,6 +81,10 @@ if [[ "$mode" == keyboard && "$scenario" != hall ]]; then
 fi
 if [[ ${#safety_shield[@]} -gt 0 && "$mode" != alpamayo ]]; then
     printf 'Use --safety-shield only with --alpamayo (--nav already includes collision_monitor and people_tracker).\n' >&2
+    exit 2
+fi
+if [[ "$mode" == game-controls || "$mode" == keyboard ]] && [[ "$fidelity" != legacy ]]; then
+    printf 'Explicit fidelity modes require --nav; manual driving does not run localization.\n' >&2
     exit 2
 fi
 if [[ "$mode" == game-controls ]]; then
@@ -148,6 +165,6 @@ if [[ "$scenario" == university && ! -r "$here/assets/avatars/arjun_smart.glb" ]
     python -m rcpt_isaacsim.avatars --directory "$here/assets/avatars"
 fi
 if [[ -n "${suite:-}" ]]; then
-    exec python -m rcpt_isaacsim.suite_runner "$suite" --robot "$robot"
+    exec python -m rcpt_isaacsim.suite_runner "$suite" --robot "$robot" --fidelity "$fidelity" --sensor-seed "$sensor_seed" ${fidelity_config:+--fidelity-config "$fidelity_config"}
 fi
-exec python "$here/run_live_demo.py" --runs "$here/runs" --robot "$robot" --scenario "$scenario" "${game[@]}" "${alpamayo[@]}" "${safety_shield[@]}"
+exec python "$here/run_live_demo.py" --runs "$here/runs" --robot "$robot" --scenario "$scenario" --fidelity "$fidelity" --fidelity-config "$fidelity_config" --localization-map "$localization_map" --sensor-seed "$sensor_seed" "${game[@]}" "${alpamayo[@]}" "${safety_shield[@]}"

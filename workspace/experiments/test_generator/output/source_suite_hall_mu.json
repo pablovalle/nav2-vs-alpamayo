@@ -809,6 +809,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 17.734,
           "y_m": 4.562,
           "yaw_deg": 84.6,
@@ -839,6 +840,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 12.825,
           "y_m": 2.428,
           "yaw_deg": 136.86,
@@ -869,6 +871,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 8.919,
           "y_m": 2.187,
           "yaw_deg": -148.29,
@@ -899,6 +902,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 10.543,
           "y_m": 11.351,
           "yaw_deg": 132.04,
@@ -929,6 +933,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 14.608,
           "y_m": 8.173,
           "yaw_deg": 83.88,
@@ -959,6 +964,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 19.581,
           "y_m": 7.599,
           "yaw_deg": 60.81,
@@ -989,6 +995,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 17.266,
           "y_m": 3.738,
           "yaw_deg": -83.4,
@@ -1019,6 +1026,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 11.237,
           "y_m": 2.764,
           "yaw_deg": 170.23,
@@ -1049,6 +1057,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 8.268,
           "y_m": 10.561,
           "yaw_deg": -146.67,
@@ -1079,6 +1088,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 7.072,
           "y_m": 10.608,
           "yaw_deg": -143.14,
@@ -1109,6 +1119,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 12.337,
           "y_m": 10.739,
           "yaw_deg": 94.43,
@@ -1139,6 +1150,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 16.482,
           "y_m": 10.22,
           "yaw_deg": 102.87,
@@ -1169,6 +1181,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 12.974,
           "y_m": 2.42,
           "yaw_deg": 43.56,
@@ -1199,6 +1212,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 11.514,
           "y_m": 2.276,
           "yaw_deg": -40.15,
@@ -1229,6 +1243,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 2.394,
           "y_m": 4.017,
           "yaw_deg": 153.45,
@@ -1259,6 +1274,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 1.752,
           "y_m": 7.755,
           "yaw_deg": 136.8,
@@ -1289,6 +1305,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 2.4,
           "y_m": 7.903,
           "yaw_deg": 130.51,
@@ -1319,6 +1336,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 13.469,
           "y_m": 5.753,
           "yaw_deg": 93.77,
@@ -1349,6 +1367,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 9.018,
           "y_m": 2.213,
           "yaw_deg": 41.03,
@@ -1379,6 +1398,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 8.46,
           "y_m": 11.042,
           "yaw_deg": 29.99,
@@ -1409,6 +1429,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 2.407,
           "y_m": 3.776,
           "yaw_deg": -119.04,
@@ -1439,6 +1460,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 1.142,
           "y_m": 11.313,
           "yaw_deg": 93.06,
@@ -1469,6 +1491,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 3.087,
           "y_m": 11.59,
           "yaw_deg": 59.68,
@@ -1499,6 +1522,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 9.374,
           "y_m": 10.713,
           "yaw_deg": -35.12,
@@ -1529,6 +1553,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 10.523,
           "y_m": 11.004,
           "yaw_deg": 39.42,
@@ -1559,6 +1584,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 7.024,
           "y_m": 10.68,
           "yaw_deg": -52.43,
@@ -1589,6 +1615,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 2.083,
           "y_m": 7.538,
           "yaw_deg": -124.1,
@@ -1619,6 +1646,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 1.014,
           "y_m": 11.391,
           "yaw_deg": 27.97,
@@ -1649,6 +1677,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 2.375,
           "y_m": 10.843,
           "yaw_deg": -42.76,
@@ -1679,6 +1708,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 8.136,
           "y_m": 10.629,
           "yaw_deg": -33.57,
@@ -1709,6 +1739,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 14.838,
           "y_m": 7.959,
           "yaw_deg": -3.31,
@@ -1739,6 +1770,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 12.338,
           "y_m": 10.754,
           "yaw_deg": 9.99,
@@ -1769,6 +1801,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 2.4,
           "y_m": 7.659,
           "yaw_deg": -125.64,
@@ -1799,6 +1832,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 2.946,
           "y_m": 11.455,
           "yaw_deg": 168.41,
@@ -1829,6 +1863,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 2.202,
           "y_m": 10.926,
           "yaw_deg": -139.99,
@@ -1859,6 +1894,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 13.041,
           "y_m": 11.609,
           "yaw_deg": -36.1,
@@ -1889,6 +1925,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 18.719,
           "y_m": 7.201,
           "yaw_deg": -122.85,
@@ -1919,6 +1956,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 17.218,
           "y_m": 9.68,
           "yaw_deg": -76.18,
@@ -1949,6 +1987,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 14.019,
           "y_m": 5.234,
           "yaw_deg": -74.99,
@@ -1979,6 +2018,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 9.234,
           "y_m": 10.834,
           "yaw_deg": -123.21,
@@ -2009,6 +2049,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 7.968,
           "y_m": 10.603,
           "yaw_deg": -134.43,
@@ -2039,6 +2080,7 @@
         {
           "id": "s1-hall_armchair-01",
           "type": "chair",
+          "asset": "hall_armchair",
           "x_m": 13.041,
           "y_m": 11.609,
           "yaw_deg": -123.35,
@@ -2069,6 +2111,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 18.308,
           "y_m": 3.672,
           "yaw_deg": 117.05,
@@ -2079,6 +2122,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 16.592,
           "y_m": 4.739,
           "yaw_deg": 147.05,
@@ -2109,6 +2153,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 14.87,
           "y_m": 1.587,
           "yaw_deg": -168.1,
@@ -2119,6 +2164,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.731,
           "y_m": 2.372,
           "yaw_deg": 161.9,
@@ -2149,6 +2195,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 12.238,
           "y_m": 2.498,
           "yaw_deg": 160.34,
@@ -2159,6 +2206,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 5.649,
           "y_m": 2.473,
           "yaw_deg": -169.66,
@@ -2189,6 +2237,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 13.783,
           "y_m": 8.853,
           "yaw_deg": 116.38,
@@ -2199,6 +2248,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 6.476,
           "y_m": 10.805,
           "yaw_deg": -167.6,
@@ -2229,6 +2279,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 15.739,
           "y_m": 5.785,
           "yaw_deg": 146.38,
@@ -2239,6 +2290,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 12.802,
           "y_m": 9.966,
           "yaw_deg": 116.38,
@@ -2269,6 +2321,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 19.055,
           "y_m": 5.733,
           "yaw_deg": 111.39,
@@ -2279,6 +2332,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 19.228,
           "y_m": 9.216,
           "yaw_deg": 81.39,
@@ -2309,6 +2363,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 17.108,
           "y_m": 5.003,
           "yaw_deg": -32.95,
@@ -2319,6 +2374,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 17.992,
           "y_m": 3.186,
           "yaw_deg": -62.95,
@@ -2349,6 +2405,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 12.769,
           "y_m": 3.452,
           "yaw_deg": -115.76,
@@ -2359,6 +2416,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 9.848,
           "y_m": 2.63,
           "yaw_deg": 165.0,
@@ -2389,6 +2447,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 10.965,
           "y_m": 10.602,
           "yaw_deg": -167.73,
@@ -2399,6 +2458,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 5.762,
           "y_m": 11.411,
           "yaw_deg": 162.27,
@@ -2429,6 +2489,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 10.068,
           "y_m": 10.642,
           "yaw_deg": -167.6,
@@ -2439,6 +2500,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 4.116,
           "y_m": 11.473,
           "yaw_deg": 162.4,
@@ -2469,6 +2531,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 13.179,
           "y_m": 9.493,
           "yaw_deg": 115.54,
@@ -2479,6 +2542,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.683,
           "y_m": 10.581,
           "yaw_deg": -165.67,
@@ -2509,6 +2573,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 16.662,
           "y_m": 8.961,
           "yaw_deg": 48.08,
@@ -2519,6 +2584,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 17.105,
           "y_m": 11.072,
           "yaw_deg": 78.08,
@@ -2549,6 +2615,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 10.88,
           "y_m": 2.363,
           "yaw_deg": 11.9,
@@ -2559,6 +2626,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 15.019,
           "y_m": 1.578,
           "yaw_deg": -18.1,
@@ -2589,6 +2657,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 9.857,
           "y_m": 2.334,
           "yaw_deg": -11.12,
@@ -2599,6 +2668,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 12.562,
           "y_m": 4.023,
           "yaw_deg": 64.7,
@@ -2629,6 +2699,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 3.351,
           "y_m": 3.273,
           "yaw_deg": 132.42,
@@ -2639,6 +2710,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.26,
           "y_m": 5.067,
           "yaw_deg": 121.5,
@@ -2669,6 +2741,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 2.178,
           "y_m": 5.345,
           "yaw_deg": 121.5,
@@ -2679,6 +2752,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.119,
           "y_m": 10.169,
           "yaw_deg": 121.97,
@@ -2709,6 +2783,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 2.57,
           "y_m": 5.658,
           "yaw_deg": 105.0,
@@ -2719,6 +2794,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 3.13,
           "y_m": 10.148,
           "yaw_deg": 75.0,
@@ -2749,6 +2825,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 12.477,
           "y_m": 3.139,
           "yaw_deg": 39.09,
@@ -2759,6 +2836,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 15.189,
           "y_m": 7.838,
           "yaw_deg": 69.09,
@@ -2789,6 +2867,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 5.726,
           "y_m": 2.484,
           "yaw_deg": 12.54,
@@ -2799,6 +2878,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 12.296,
           "y_m": 1.642,
           "yaw_deg": -17.46,
@@ -2829,6 +2909,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 5.73,
           "y_m": 10.748,
           "yaw_deg": -21.04,
@@ -2839,6 +2920,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.979,
           "y_m": 10.756,
           "yaw_deg": 8.96,
@@ -2869,6 +2951,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 2.935,
           "y_m": 5.065,
           "yaw_deg": -65.64,
@@ -2879,6 +2962,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 3.303,
           "y_m": 2.712,
           "yaw_deg": -45.96,
@@ -2909,6 +2993,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 1.787,
           "y_m": 10.479,
           "yaw_deg": 121.97,
@@ -2919,6 +3004,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": -0.296,
           "y_m": 11.188,
           "yaw_deg": 179.93,
@@ -2949,6 +3035,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 3.243,
           "y_m": 10.451,
           "yaw_deg": 59.17,
@@ -2959,6 +3046,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 4.752,
           "y_m": 11.428,
           "yaw_deg": 9.67,
@@ -2989,6 +3077,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 6.353,
           "y_m": 10.831,
           "yaw_deg": -17.94,
@@ -2999,6 +3088,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 12.066,
           "y_m": 11.87,
           "yaw_deg": 29.12,
@@ -3029,6 +3119,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 6.573,
           "y_m": 10.756,
           "yaw_deg": -22.03,
@@ -3039,6 +3130,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 13.905,
           "y_m": 8.769,
           "yaw_deg": -33.84,
@@ -3069,6 +3161,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 4.227,
           "y_m": 10.981,
           "yaw_deg": -16.01,
@@ -3079,6 +3172,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.068,
           "y_m": 10.889,
           "yaw_deg": 7.97,
@@ -3109,6 +3203,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 2.31,
           "y_m": 9.903,
           "yaw_deg": -31.97,
@@ -3119,6 +3214,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.467,
           "y_m": 5.329,
           "yaw_deg": -99.47,
@@ -3149,6 +3245,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": -0.208,
           "y_m": 10.87,
           "yaw_deg": -25.01,
@@ -3159,6 +3256,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 1.916,
           "y_m": 10.322,
           "yaw_deg": -32.12,
@@ -3189,6 +3287,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 0.896,
           "y_m": 11.039,
           "yaw_deg": -16.01,
@@ -3199,6 +3298,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 3.871,
           "y_m": 11.547,
           "yaw_deg": 13.99,
@@ -3229,6 +3329,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 4.822,
           "y_m": 10.971,
           "yaw_deg": -17.79,
@@ -3239,6 +3340,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 11.175,
           "y_m": 11.6,
           "yaw_deg": 29.46,
@@ -3269,6 +3371,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 13.042,
           "y_m": 9.756,
           "yaw_deg": -33.84,
@@ -3279,6 +3382,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 15.859,
           "y_m": 5.682,
           "yaw_deg": -63.84,
@@ -3309,6 +3413,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 10.837,
           "y_m": 10.784,
           "yaw_deg": 8.4,
@@ -3319,6 +3424,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 12.883,
           "y_m": 9.036,
           "yaw_deg": -65.12,
@@ -3349,6 +3455,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 3.13,
           "y_m": 10.037,
           "yaw_deg": -75.0,
@@ -3359,6 +3466,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.57,
           "y_m": 5.281,
           "yaw_deg": -105.0,
@@ -3389,6 +3497,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 4.638,
           "y_m": 11.426,
           "yaw_deg": 159.94,
@@ -3399,6 +3508,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 3.026,
           "y_m": 10.334,
           "yaw_deg": -87.03,
@@ -3429,6 +3539,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 3.743,
           "y_m": 11.517,
           "yaw_deg": 159.75,
@@ -3439,6 +3550,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 0.745,
           "y_m": 11.23,
           "yaw_deg": -170.25,
@@ -3469,6 +3581,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 11.4,
           "y_m": 11.443,
           "yaw_deg": -3.29,
@@ -3479,6 +3592,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 14.646,
           "y_m": 12.687,
           "yaw_deg": 26.71,
@@ -3509,6 +3623,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 18.688,
           "y_m": 9.005,
           "yaw_deg": -98.61,
@@ -3519,6 +3634,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 19.628,
           "y_m": 5.647,
           "yaw_deg": -68.61,
@@ -3549,6 +3665,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 17.038,
           "y_m": 10.939,
           "yaw_deg": -131.92,
@@ -3559,6 +3676,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 16.595,
           "y_m": 8.828,
           "yaw_deg": -101.92,
@@ -3589,6 +3707,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 14.836,
           "y_m": 7.903,
           "yaw_deg": -137.18,
@@ -3599,6 +3718,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 12.356,
           "y_m": 2.911,
           "yaw_deg": -108.83,
@@ -3629,6 +3749,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 11.865,
           "y_m": 12.121,
           "yaw_deg": 176.63,
@@ -3639,6 +3760,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 6.173,
           "y_m": 10.83,
           "yaw_deg": -166.85,
@@ -3669,6 +3791,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 11.092,
           "y_m": 11.39,
           "yaw_deg": -153.37,
@@ -3679,6 +3802,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 4.701,
           "y_m": 11.453,
           "yaw_deg": 159.96,
@@ -3709,6 +3833,7 @@
         {
           "id": "s2-chicane-01",
           "type": "bin",
+          "asset": "hall_recycling_bin",
           "x_m": 14.613,
           "y_m": 12.109,
           "yaw_deg": -153.29,
@@ -3719,6 +3844,7 @@
         {
           "id": "s2-chicane-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 11.141,
           "y_m": 11.961,
           "yaw_deg": 176.71,
@@ -3749,6 +3875,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 17.4,
           "y_m": 4.261,
           "yaw_deg": 138.89,
@@ -3779,6 +3906,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 12.801,
           "y_m": 1.979,
           "yaw_deg": 159.1,
@@ -3809,6 +3937,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 8.943,
           "y_m": 2.486,
           "yaw_deg": -176.44,
@@ -3839,6 +3968,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 10.522,
           "y_m": 10.901,
           "yaw_deg": 167.98,
@@ -3869,6 +3999,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 14.271,
           "y_m": 7.876,
           "yaw_deg": 139.32,
@@ -3899,6 +4030,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 19.133,
           "y_m": 7.549,
           "yaw_deg": 90.61,
@@ -3929,6 +4061,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 17.6,
           "y_m": 4.039,
           "yaw_deg": -47.66,
@@ -3959,6 +4092,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 11.48,
           "y_m": 2.385,
           "yaw_deg": -150.03,
@@ -3989,6 +4123,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 8.289,
           "y_m": 11.01,
           "yaw_deg": -163.3,
@@ -4019,6 +4154,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 7.092,
           "y_m": 11.057,
           "yaw_deg": 168.03,
@@ -4049,6 +4185,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 11.995,
           "y_m": 10.447,
           "yaw_deg": 122.19,
@@ -4079,6 +4216,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 16.884,
           "y_m": 10.016,
           "yaw_deg": 49.48,
@@ -4109,6 +4247,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 12.949,
           "y_m": 1.971,
           "yaw_deg": 0.24,
@@ -4139,6 +4278,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 11.484,
           "y_m": 2.725,
           "yaw_deg": 2.63,
@@ -4169,6 +4309,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 2.826,
           "y_m": 4.145,
           "yaw_deg": 121.57,
@@ -4199,6 +4340,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 2.201,
           "y_m": 7.788,
           "yaw_deg": 113.59,
@@ -4229,6 +4371,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 2.85,
           "y_m": 7.903,
           "yaw_deg": 98.94,
@@ -4259,6 +4402,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 13.833,
           "y_m": 5.489,
           "yaw_deg": 59.01,
@@ -4289,6 +4433,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 9.011,
           "y_m": 2.063,
           "yaw_deg": -14.74,
@@ -4319,6 +4464,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 8.428,
           "y_m": 10.744,
           "yaw_deg": -4.37,
@@ -4349,6 +4495,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 2.851,
           "y_m": 3.849,
           "yaw_deg": -77.88,
@@ -4379,6 +4526,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 0.835,
           "y_m": 10.984,
           "yaw_deg": 155.86,
@@ -4409,6 +4557,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 3.686,
           "y_m": 11.247,
           "yaw_deg": 4.9,
@@ -4439,6 +4588,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 9.346,
           "y_m": 11.162,
           "yaw_deg": 2.54,
@@ -4469,6 +4619,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 10.468,
           "y_m": 10.557,
           "yaw_deg": -4.54,
@@ -4499,6 +4650,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 7.061,
           "y_m": 10.977,
           "yaw_deg": -18.85,
@@ -4529,6 +4681,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 2.531,
           "y_m": 7.581,
           "yaw_deg": -67.08,
@@ -4559,6 +4712,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 0.872,
           "y_m": 10.964,
           "yaw_deg": -29.54,
@@ -4589,6 +4743,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 2.383,
           "y_m": 11.293,
           "yaw_deg": -15.75,
@@ -4619,6 +4774,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 8.123,
           "y_m": 11.079,
           "yaw_deg": 4.46,
@@ -4649,6 +4805,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 14.499,
           "y_m": 7.663,
           "yaw_deg": -53.64,
@@ -4679,6 +4836,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 12.138,
           "y_m": 10.351,
           "yaw_deg": -43.04,
@@ -4709,6 +4867,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 2.85,
           "y_m": 7.659,
           "yaw_deg": -85.08,
@@ -4739,6 +4898,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 3.441,
           "y_m": 11.244,
           "yaw_deg": -145.1,
@@ -4769,6 +4929,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 2.244,
           "y_m": 11.374,
           "yaw_deg": 165.79,
@@ -4799,6 +4960,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 12.95,
           "y_m": 12.05,
           "yaw_deg": 24.48,
@@ -4829,6 +4991,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 19.167,
           "y_m": 7.251,
           "yaw_deg": -99.39,
@@ -4859,6 +5022,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 16.816,
           "y_m": 9.884,
           "yaw_deg": -99.17,
@@ -4889,6 +5053,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 13.638,
           "y_m": 5.474,
           "yaw_deg": -116.63,
@@ -4919,6 +5084,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 9.143,
           "y_m": 11.275,
           "yaw_deg": -177.32,
@@ -4949,6 +5115,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 7.961,
           "y_m": 11.053,
           "yaw_deg": -170.67,
@@ -4979,6 +5146,7 @@
         {
           "id": "s3-hall_queue_post-01",
           "type": "bin",
+          "asset": "hall_queue_post",
           "x_m": 12.95,
           "y_m": 12.05,
           "yaw_deg": 172.63,
@@ -5009,6 +5177,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 17.774,
           "y_m": 4.598,
           "yaw_deg": -137.95,
@@ -5019,6 +5188,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 16.862,
           "y_m": 3.937,
           "yaw_deg": -152.95,
@@ -5049,6 +5219,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 12.773,
           "y_m": 1.476,
           "yaw_deg": -93.1,
@@ -5059,6 +5230,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 12.714,
           "y_m": 2.601,
           "yaw_deg": 101.9,
@@ -5089,6 +5261,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 8.055,
           "y_m": 2.612,
           "yaw_deg": -94.66,
@@ -5099,6 +5272,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 7.845,
           "y_m": 1.506,
           "yaw_deg": -109.66,
@@ -5129,6 +5303,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 10.556,
           "y_m": 11.654,
           "yaw_deg": -92.6,
@@ -5139,6 +5314,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.386,
           "y_m": 10.541,
           "yaw_deg": -107.6,
@@ -5169,6 +5345,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 13.893,
           "y_m": 7.542,
           "yaw_deg": -138.62,
@@ -5179,6 +5356,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 14.654,
           "y_m": 8.373,
           "yaw_deg": 56.38,
@@ -5209,6 +5387,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 19.634,
           "y_m": 7.605,
           "yaw_deg": -173.61,
@@ -5219,6 +5398,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 18.508,
           "y_m": 7.599,
           "yaw_deg": 171.39,
@@ -5249,6 +5429,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 17.974,
           "y_m": 4.377,
           "yaw_deg": 42.05,
@@ -5259,6 +5440,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 17.223,
           "y_m": 3.537,
           "yaw_deg": -122.95,
@@ -5289,6 +5471,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 11.753,
           "y_m": 1.961,
           "yaw_deg": -57.26,
@@ -5299,6 +5482,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 11.046,
           "y_m": 2.839,
           "yaw_deg": 137.74,
@@ -5329,6 +5513,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 6.19,
           "y_m": 10.964,
           "yaw_deg": -92.73,
@@ -5339,6 +5524,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 6.017,
           "y_m": 9.851,
           "yaw_deg": -107.73,
@@ -5369,6 +5555,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 10.219,
           "y_m": 10.661,
           "yaw_deg": -92.6,
@@ -5379,6 +5566,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.15,
           "y_m": 11.785,
           "yaw_deg": 102.4,
@@ -5409,6 +5597,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 12.72,
           "y_m": 11.067,
           "yaw_deg": -139.46,
@@ -5419,6 +5608,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 11.791,
           "y_m": 10.43,
           "yaw_deg": -154.46,
@@ -5449,6 +5639,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 16.434,
           "y_m": 10.244,
           "yaw_deg": 153.08,
@@ -5459,6 +5650,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 17.487,
           "y_m": 9.844,
           "yaw_deg": -11.92,
@@ -5489,6 +5681,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 12.922,
           "y_m": 1.468,
           "yaw_deg": 86.9,
@@ -5499,6 +5692,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 13.103,
           "y_m": 2.58,
           "yaw_deg": 71.9,
@@ -5529,6 +5723,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 11.535,
           "y_m": 1.973,
           "yaw_deg": 93.88,
@@ -5539,6 +5734,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 11.579,
           "y_m": 3.098,
           "yaw_deg": 78.88,
@@ -5569,6 +5765,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 1.719,
           "y_m": 3.817,
           "yaw_deg": -163.5,
@@ -5579,6 +5776,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.759,
           "y_m": 4.25,
           "yaw_deg": 31.5,
@@ -5609,6 +5807,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 1.698,
           "y_m": 7.752,
           "yaw_deg": -175.82,
@@ -5619,6 +5818,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.806,
           "y_m": 7.953,
           "yaw_deg": 19.18,
@@ -5649,6 +5849,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 1.696,
           "y_m": 7.903,
           "yaw_deg": 180.0,
@@ -5659,6 +5860,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.816,
           "y_m": 8.023,
           "yaw_deg": 15.0,
@@ -5689,6 +5891,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 13.425,
           "y_m": 5.784,
           "yaw_deg": 144.09,
@@ -5699,6 +5902,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 14.402,
           "y_m": 5.225,
           "yaw_deg": -20.91,
@@ -5729,6 +5933,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 10.831,
           "y_m": 2.489,
           "yaw_deg": 87.54,
@@ -5739,6 +5944,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.903,
           "y_m": 1.365,
           "yaw_deg": -77.46,
@@ -5769,6 +5975,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 9.757,
           "y_m": 10.549,
           "yaw_deg": 83.96,
@@ -5779,6 +5986,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 9.994,
           "y_m": 11.65,
           "yaw_deg": 68.96,
@@ -5809,6 +6017,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 2.707,
           "y_m": 3.825,
           "yaw_deg": 9.36,
@@ -5819,6 +6028,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 1.622,
           "y_m": 3.525,
           "yaw_deg": -155.64,
@@ -5849,6 +6059,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": -0.117,
           "y_m": 11.279,
           "yaw_deg": -105.07,
@@ -5859,6 +6070,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": -0.524,
           "y_m": 10.228,
           "yaw_deg": -120.07,
@@ -5889,6 +6101,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 1.985,
           "y_m": 11.273,
           "yaw_deg": 164.17,
@@ -5899,6 +6112,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 3.096,
           "y_m": 11.083,
           "yaw_deg": -0.83,
@@ -5929,6 +6143,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 10.122,
           "y_m": 10.706,
           "yaw_deg": 93.58,
@@ -5939,6 +6154,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.172,
           "y_m": 11.831,
           "yaw_deg": 78.58,
@@ -5969,6 +6185,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 10.585,
           "y_m": 11.504,
           "yaw_deg": 82.97,
@@ -5979,6 +6196,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.567,
           "y_m": 10.378,
           "yaw_deg": -82.03,
@@ -6009,6 +6227,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 10.324,
           "y_m": 10.521,
           "yaw_deg": 82.97,
@@ -6019,6 +6238,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.58,
           "y_m": 11.618,
           "yaw_deg": 67.97,
@@ -6049,6 +6269,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 1.78,
           "y_m": 7.509,
           "yaw_deg": 5.53,
@@ -6059,6 +6280,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.907,
           "y_m": 7.497,
           "yaw_deg": -9.47,
@@ -6089,6 +6311,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 1.206,
           "y_m": 10.888,
           "yaw_deg": 42.88,
@@ -6099,6 +6322,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.109,
           "y_m": 11.563,
           "yaw_deg": 27.88,
@@ -6129,6 +6353,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 2.388,
           "y_m": 11.547,
           "yaw_deg": 88.99,
@@ -6139,6 +6364,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.488,
           "y_m": 10.425,
           "yaw_deg": -76.01,
@@ -6169,6 +6395,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 10.55,
           "y_m": 11.67,
           "yaw_deg": 103.14,
@@ -6179,6 +6406,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 10.922,
           "y_m": 10.607,
           "yaw_deg": -61.86,
@@ -6209,6 +6437,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 14.879,
           "y_m": 7.994,
           "yaw_deg": 41.16,
@@ -6219,6 +6448,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 14.115,
           "y_m": 7.167,
           "yaw_deg": -123.84,
@@ -6249,6 +6479,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 12.202,
           "y_m": 10.482,
           "yaw_deg": 63.57,
@@ -6259,6 +6490,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 12.808,
           "y_m": 11.432,
           "yaw_deg": 48.57,
@@ -6289,6 +6521,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 2.704,
           "y_m": 7.659,
           "yaw_deg": 0.0,
@@ -6299,6 +6532,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 1.584,
           "y_m": 7.539,
           "yaw_deg": -165.0,
@@ -6329,6 +6563,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 2.646,
           "y_m": 11.318,
           "yaw_deg": -52.7,
@@ -6339,6 +6574,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 3.229,
           "y_m": 10.355,
           "yaw_deg": -67.7,
@@ -6369,6 +6605,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 2.175,
           "y_m": 10.623,
           "yaw_deg": -95.25,
@@ -6379,6 +6616,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 2.158,
           "y_m": 11.749,
           "yaw_deg": 99.75,
@@ -6409,6 +6647,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 13.052,
           "y_m": 11.556,
           "yaw_deg": 101.71,
@@ -6419,6 +6658,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 12.943,
           "y_m": 12.678,
           "yaw_deg": 86.71,
@@ -6449,6 +6689,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 18.666,
           "y_m": 7.195,
           "yaw_deg": 6.39,
@@ -6459,6 +6700,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 19.792,
           "y_m": 7.201,
           "yaw_deg": -8.61,
@@ -6489,6 +6731,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 17.266,
           "y_m": 9.656,
           "yaw_deg": -26.92,
@@ -6499,6 +6742,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 16.213,
           "y_m": 10.056,
           "yaw_deg": 168.08,
@@ -6529,6 +6773,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 14.065,
           "y_m": 5.205,
           "yaw_deg": -32.18,
@@ -6539,6 +6784,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 13.053,
           "y_m": 5.7,
           "yaw_deg": 162.82,
@@ -6569,6 +6815,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 9.864,
           "y_m": 11.478,
           "yaw_deg": -78.37,
@@ -6579,6 +6826,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 9.972,
           "y_m": 10.357,
           "yaw_deg": -93.37,
@@ -6609,6 +6857,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 6.164,
           "y_m": 10.965,
           "yaw_deg": -91.85,
@@ -6619,6 +6868,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 6.008,
           "y_m": 9.849,
           "yaw_deg": -106.85,
@@ -6649,6 +6899,7 @@
         {
           "id": "s4-block-01",
           "type": "table",
+          "asset": "hall_round_table",
           "x_m": 13.052,
           "y_m": 11.556,
           "yaw_deg": -78.29,
@@ -6659,6 +6910,7 @@
         {
           "id": "s4-block-02",
           "type": "chair",
+          "asset": "hall_chair",
           "x_m": 12.708,
           "y_m": 12.629,
           "yaw_deg": 116.71,

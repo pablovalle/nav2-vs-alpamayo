@@ -222,6 +222,11 @@ class CaseObserver(Validation):
         self.execute_instruction(config)
 
     def execute_instruction(self, config):
+        from rcpt_common.fidelity import resolve_fidelity
+        _, mode, _ = resolve_fidelity(config.fidelity, config.robot, localization_mode=config.localization_mode)
+        if mode == 'sensor_based':
+            from rcpt_robot_interface.localization_ready import require_measured_localization
+            require_measured_localization(self)
         timeout = config.case_timeout_wall_s
         self.request_pose = self.xy
         self.requested_at = time.monotonic()
@@ -328,6 +333,15 @@ def run_case(case: Case, config: RunConfig, log_path: Path,
                f'controller:={config.controller}', f'safety_shield:={str(config.safety_shield).lower()}']
     if config.controller == 'alpamayo':
         command.extend((f'alpamayo_url:={config.alpamayo_url}', f'alpamayo_model:={config.alpamayo_model}'))
+    from rcpt_common.fidelity import resolve_fidelity
+    fidelity_level, _, _ = resolve_fidelity(config.fidelity, config.robot, localization_mode=config.localization_mode)
+    command.append(f'fidelity:={fidelity_level}')
+    command.append(f'record_sensors:={str(config.record_sensors).lower()}')
+    if config.fidelity_config:
+        command.append(f'fidelity_config:={config.fidelity_config}')
+    command.append(f'sensor_seed:={config.sensor_seed}')
+    command.append(f'localization_initial_pose:={json.dumps(case.start, separators=(",", ":"))}')
+    command.append(f'localization_log:={log_path.with_suffix(".localization.csv").resolve()}')
 
     if speed_mps is not None:
         command.append(f'study_speed_mps:={speed_mps}')

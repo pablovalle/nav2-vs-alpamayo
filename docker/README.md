@@ -8,7 +8,7 @@ The Dockerfile builds three targets:
 | Target | Purpose |
 |---|---|
 | `alpamayo` | Alpamayo2-Edge-Robotics inference HTTP server (`scripts/alpamayo_server.py`) on port 8090 |
-| `experiment` | Headless evaluation worker: ROS 2 Humble + Nav2, MuJoCo, Isaac Sim 4.5, FFmpeg, G1/Go2 assets, ROS overlay, and frozen study suites |
+| `experiment` | Headless evaluation worker: ROS 2 Humble + Nav2 (including high-fidelity `--fidelity high` stack: RKO-LIO + SLAM Toolbox, Point-LIO + AMCL, `pointcloud_to_laserscan`, 3 bundled SLAM maps, FastDDS UDP), MuJoCo, Isaac Sim 4.5, FFmpeg, G1/Go2 assets, ROS overlay, and frozen study suites |
 | `standalone` | Single-container image with the `receptionist` CLI (`pilot` / `full` / `analyze` / `check-isaac`) and a local Alpamayo server |
 
 **Scripts — local vs in-container:**
@@ -20,8 +20,9 @@ The Dockerfile builds three targets:
 **Build context (100% self-contained):** `docker/compose.yaml` builds `docker/Dockerfile` with
 `context: ..` (the repository root). All runtime sources are vendored under `workspace/` in this
 repository (`src/`, `receptionist_mujoco/`, `receptionist_IsaacSim/`, `environments/`,
-`experiments/`, `deploy/` plus the hardened `scripts/`, `suites/`, and `docker/entrypoint.sh` /
-`docker/standalone.py`), and `docker/Dockerfile` copies them directly from the local build
+`experiments/`, `eval/`, `deploy/nav2_vs_alpamayo/{entrypoint.sh,standalone.py,fastdds_udp.xml}`
+plus the hardened `scripts/`, `suites/`, and `docker/patches/`), and `docker/Dockerfile` copies
+them directly from the local build
 context. `docker/Dockerfile.dockerignore` whitelists only `workspace/`, `scripts/`, `suites/`,
 and `docker/` and excludes VCS/cache/media junk. No remote checkout, no private repository, and
 no GitHub token or BuildKit secret is required.
@@ -167,9 +168,25 @@ export RCPT_G1_CAMERA_PRESET=normal  # normal | tilted_up | alpamayo_g1_d455 | a
 ```
 
 For Isaac Sim, change `--simulators mujoco` to `--simulators isaacsim` (or
-`--simulators mujoco isaacsim`); switch `--robots go2` for the quadruped. For the G1 camera
-ablation, give each preset its own `--output-dir` so runs never mix (the runner also records
-the preset in `protocol.json` and rejects a mismatch in the same directory):
+`--simulators mujoco isaacsim`); switch `--robots go2` for the quadruped.
+
+To reproduce the **120 paper Nav2 runs** (which used high-fidelity LiDAR/IMU noise, occlusion, and
+pre-built SLAM localization — RKO-LIO + SLAM Toolbox on G1, Point-LIO + AMCL on Go2, with the 3
+bundled maps under `workspace/src/rcpt_bringup/maps/` and FastDDS UDP automatically configured via
+`FASTRTPS_DEFAULT_PROFILES_FILE`), pass `--fidelity high --sensor-seed 0`:
+
+```bash
+/opt/conda/envs/receptionist-mujoco/bin/python -m experiments.nav2_vs_alpamayo.run_experiment \
+  --stage pilot --simulators mujoco isaacsim --robots g1 --approaches nav2 \
+  --fidelity high --sensor-seed 0 \
+  --reps 1 --jobs 1 --isaacsim-jobs 1 --video-mode first \
+  --conda-root /opt/conda --mujoco-install /opt/rcpt-ros \
+  --isaacsim-install /opt/rcpt-ros --isaacsim-env receptionist-mujoco \
+  --output-dir /results/nav2_hf
+```
+
+For the G1 camera ablation, give each preset its own `--output-dir` so runs never mix (the runner
+also records the preset in `protocol.json` and rejects a mismatch in the same directory):
 
 ```bash
 export RCPT_G1_CAMERA_PRESET=alpamayo_benchmark

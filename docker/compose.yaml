@@ -51,6 +51,8 @@ services:
     environment:
       ISAAC_EULA_ACCEPTED: "${ISAAC_EULA_ACCEPTED:-NO}"
       NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics
+      FASTRTPS_DEFAULT_PROFILES_FILE: "${FASTRTPS_DEFAULT_PROFILES_FILE:-/opt/receptionist/deploy/nav2_vs_alpamayo/fastdds_udp.xml}"
+      ROS_LOCALHOST_ONLY: "${ROS_LOCALHOST_ONLY:-0}"
     volumes:
       - type: bind
         source: "${RESULTS_DIR:-./results}"

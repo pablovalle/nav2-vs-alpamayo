@@ -1,0 +1,67 @@
+{
+  "description": "Canonical goal poses extracted from the executed campaign map YAMLs (g1_mainfloor.yaml and hall_mu_places.yaml). OSR(R) uses these exact x/y coordinates.",
+  "source": {
+    "g1_mainfloor": "workspace/src/rcpt_bringup/maps/g1_mainfloor.yaml",
+    "hall_mu": "workspace/experiments/test_generator/hall_mu_places.yaml"
+  },
+  "g1_mainfloor": {
+    "start": {
+      "x": 44.68,
+      "y": -11.2
+    },
+    "entrance": {
+      "x": -4.34,
+      "y": 1.3
+    },
+    "toilets": {
+      "x": -3.69,
+      "y": -0.79
+    },
+    "secretariat": {
+      "x": 9.49,
+      "y": -2.36
+    },
+    "lounge": {
+      "x": 25.16,
+      "y": -6.01
+    },
+    "vending_machines": {
+      "x": 42.0,
+      "y": -8.88
+    },
+    "storage_room": {
+      "x": 57.53,
+      "y": -14.37
+    }
+  },
+  "hall_mu": {
+    "reception": {
+      "x": 19.8,
+      "y": 1.6
+    },
+    "bleachers": {
+      "x": 15.2,
+      "y": 6.7
+    },
+    "toilets": {
+      "x": 5.95,
+      "y": 2.35
+    },
+    "cafe": {
+      "x": 2.2,
+      "y": 7.8
+    },
+    "vending_machines": {
+      "x": -2.5,
+      "y": 12.4
+    },
+    "lounge": {
+      "x": 7.4,
+      "y": 10.9
+    },
+    "rear_entry": {
+      "x": 18.5,
+      "y": 13.2
+    }
+  }
+}

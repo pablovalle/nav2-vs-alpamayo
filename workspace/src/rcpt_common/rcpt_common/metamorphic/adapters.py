@@ -15,14 +15,27 @@ from .trace import read_trace
 
 
 class RosSimulator:
-    def __init__(self, name, config_file, g1_root=None, domain_id=None):
+    def __init__(self, name, config_file, g1_root=None, domain_id=None, *,
+                 fidelity=None, fidelity_config='', sensor_seed=None):
         package = {'mujoco': 'rcpt_mujoco', 'isaac': 'rcpt_isaacsim'}[name]
         self.name = name
         self.suite = import_module(package + '.suite')
         self.sites = import_module(package + '.sites')
         self.runner = import_module(package + '.case_runner')
         self.suite_runner = import_module(package + '.suite_runner')
-        self.config = replace(self.suite.load_config(config_file), record_trajectory=False, video='all')
+        overrides = {'record_trajectory': False, 'video': 'all'}
+        if fidelity is not None:
+            overrides['fidelity'] = fidelity
+            overrides['localization_mode'] = 'legacy'
+        if fidelity_config:
+            overrides['fidelity_config'] = fidelity_config
+        if sensor_seed is not None:
+            if sensor_seed < 0:
+                raise ValueError('--sensor-seed must be a nonnegative integer')
+            overrides['sensor_seed'] = sensor_seed
+        self.config = replace(self.suite.load_config(config_file), **overrides)
+        from rcpt_common.fidelity import resolve_fidelity
+        resolve_fidelity(self.config.fidelity, self.config.robot, localization_mode=self.config.localization_mode)
         self.g1_root = g1_root
         if name == 'mujoco' and (self.config.robot == 'g1') != (g1_root is not None):
             raise ValueError('MuJoCo requires --g1-root exactly when the harness config selects robot "g1"')

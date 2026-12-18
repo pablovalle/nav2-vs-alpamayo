@@ -11,7 +11,7 @@ import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, EmitEvent, GroupAction, IncludeLaunchDescription, OpaqueFunction
-from launch.actions import RegisterEventHandler
+from launch.actions import RegisterEventHandler, TimerAction
 from launch.event_handlers import OnProcessExit, OnShutdown
 from launch.events import Shutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -19,9 +19,10 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node, SetParameter
 
 from rcpt_bringup.nav_params import apply_study_speed, replan_bt, robot_params
+from rcpt_bringup.localization import FIDELITY_LEVELS, MODES, initial_prior, nodes as localization_nodes, resolve_fidelity
 from rcpt_common.floor_map import load_floor_map
 from rcpt_mujoco.scene import write_scene
-from rcpt_mujoco.embodiment import resolve_models, resolve_robot
+from rcpt_mujoco.embodiment import resolve_models, resolve_robot, verify_g1_assets
 from rcpt_mujoco.sites import SITES, load_site
 from rcpt_mujoco.suite import parse_objects, parse_pedestrians
 from rcpt_mujoco.video import FPS
@@ -50,23 +51,22 @@ def _setup(context):
             raise ValueError('start_pose must be a JSON array of three finite numbers (x, y, yaw in radians)')
         start_pose = list(map(float, values))
     g1_root, g1_model = arg('g1_root'), None
-    robot = resolve_robot(arg('robot'), g1_root)
+    fidelity_arg, mode_arg = arg('fidelity'), arg('localization_mode')
+    robot = resolve_robot(arg('robot'), g1_root, fidelity=fidelity_arg if fidelity_arg != 'legacy' else ('low' if mode_arg == 'ground_truth' else 'high' if mode_arg == 'sensor_based' else 'legacy'))
+    fidelity_level, localization_mode, _ = resolve_fidelity(fidelity_arg, robot, localization_mode=mode_arg)
     controller = arg('controller')
     use_alpamayo = controller == 'alpamayo'
     safety_shield = arg('safety_shield') == 'true'
-    depth_camera = arg('depth_camera') == 'true' and robot == 'g1' and (not use_alpamayo or safety_shield)
+    depth_camera = arg('depth_camera') == 'true' and robot == 'g1' and (not use_alpamayo or safety_shield) and localization_mode == 'legacy'
     motion_model, scan_model = resolve_models(robot, arg('motion_model'), arg('scan_model'), depth_camera)
     robot_model = None
     if robot == 'go2':
         from rcpt_mujoco.go2_control import MODEL, load_config
         robot_model = share / MODEL
         go2_config = load_config(share)
-    if g1_root:
-        from rcpt_mujoco.g1 import MODEL
-        g1_root = str(Path(g1_root).expanduser().resolve())
-        g1_model = Path(g1_root) / MODEL
-        if not g1_model.is_file():
-            raise ValueError(f'could not find the Unitree RL Gym G1 model at {g1_model}')
+    if robot == 'g1':
+        g1_root_path, g1_model, _, _ = verify_g1_assets(g1_root)
+        g1_root = str(g1_root_path)
 
     temporary = TemporaryDirectory(prefix='rcpt_mujoco_')
     work = Path(temporary.name)
@@ -79,6 +79,8 @@ def _setup(context):
         pipeline_site.setdefault('people_tracker', {}).setdefault('ros__parameters', {}).update(
             cruise_mps=go2_config['limits']['max_vx'], clear_m=0.85,
             scan_timeout_s=go2_config['limits']['cmd_timeout_s'])
+    if localization_mode!='legacy':
+        pipeline_site.setdefault('people_tracker',{}).setdefault('ros__parameters',{})['require_scan_tf']=True
     pipeline_site_params = work / 'pipeline_site.yaml'
     pipeline_site_params.write_text(yaml.safe_dump(pipeline_site), encoding='utf-8')
     objects_file = arg('objects_file')
@@ -116,6 +118,10 @@ def _setup(context):
         temporary.cleanup()
 
     sim_params = {'scene': str(scene), 'start_pose': start_pose, 'g1_root': g1_root, 'robot': robot,
+                  'fidelity': fidelity_level, 'localization_mode': localization_mode,
+                  'fidelity_config': arg('fidelity_config'),
+                  'fidelity_trace': arg('record_sensors') == 'true',
+                  'sensor_seed': int(arg('sensor_seed')),
                   'trace_dir': arg('trace_dir'),
                   'trace_fps': int(arg('trace_fps')),
                   'report_file': arg('report_file'), 'depth_camera': depth_camera,
@@ -150,8 +156,8 @@ def _setup(context):
         Node(package='nav2_collision_monitor', executable='collision_monitor', name='collision_monitor',
              output='screen', parameters=[str(params_file)]),
         *mask_nodes,
-        Node(package='nav2_lifecycle_manager', executable='lifecycle_manager', name='lifecycle_manager_sim',
-             output='screen', parameters=[{'use_sim_time': True, 'autostart': True, 'node_names': nodes}]),
+        TimerAction(period=3.0, actions=[Node(package='nav2_lifecycle_manager', executable='lifecycle_manager', name='lifecycle_manager_sim',
+             output='screen', parameters=[{'use_sim_time': True, 'autostart': True, 'bond_timeout': 20.0, 'attempt_respawn_reconnection': True, 'node_names': nodes}])]),
     ]
     pipeline_arguments = dict(robot='alpamayo' if use_alpamayo else 'nav2', map_file=str(map_file),
                               site_params=str(pipeline_site_params), nlu_backend=nlu_backend, llama_url=llama_url)
@@ -163,7 +169,7 @@ def _setup(context):
             alpamayo_dtype=arg('alpamayo_dtype'),
             alpamayo_safety='true' if safety_shield else 'false',
         )
-    if robot == 'go2' and not use_alpamayo:
+    if robot == 'go2' and not use_alpamayo and localization_mode=='legacy':
         from rcpt_mujoco.go2_pipeline import pipeline
         pipeline_nodes = pipeline(context, receptionist, pipeline_site_params, **pipeline_arguments)
     else:
@@ -178,8 +184,20 @@ def _setup(context):
             EmitEvent(event=Shutdown(reason='MuJoCo simulator exited')),
         ])),
         simulator,
+        *localization_nodes(
+            fidelity_level,
+            initial_prior(arg('localization_initial_pose'), start_pose),
+            log_file=arg('localization_log'),
+            robot=robot,
+            site=arg('site'),
+            nav_map=site.nav_map,
+            fidelity_config=arg('fidelity_config'),
+            map_override=arg('localization_map'),
+            navigation=nav_actions if localization_mode == 'sensor_based' else None,
+            record_sensors=arg('record_sensors') == 'true',
+        ),
         *infra_actions,
-        *nav_actions,
+        *(nav_actions if localization_mode!='sensor_based' else []),
         GroupAction([
             SetParameter(name='use_sim_time', value=True),
             *pipeline_nodes,
@@ -189,6 +207,15 @@ def _setup(context):
 
 def generate_launch_description():
     return LaunchDescription([
+        DeclareLaunchArgument('fidelity', default_value='legacy', choices=list(FIDELITY_LEVELS),
+                              description='Perception/localization fidelity: low (ground_truth), high (sensor_based), or legacy'),
+        DeclareLaunchArgument('localization_mode', default_value='legacy', choices=list(MODES)),
+        DeclareLaunchArgument('fidelity_config', default_value=''),
+        DeclareLaunchArgument('record_sensors', default_value='false', choices=['false', 'true']),
+        DeclareLaunchArgument('localization_map', default_value='auto'),
+        DeclareLaunchArgument('localization_initial_pose', default_value=''),
+        DeclareLaunchArgument('localization_log', default_value=''),
+        DeclareLaunchArgument('sensor_seed', default_value='0'),
         DeclareLaunchArgument('site', default_value='validation', choices=list(SITES)),
         DeclareLaunchArgument('map_file', default_value='', description='override the site’s named places file'),
         DeclareLaunchArgument('site_params', default_value='', description='override the site’s pipeline parameters'),

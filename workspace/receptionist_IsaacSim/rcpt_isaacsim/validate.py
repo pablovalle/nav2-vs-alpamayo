@@ -48,7 +48,7 @@ class Validation(Node):
         self.typed = self.create_publisher(String, '/asr/typed', 10)
         self.escort = ActionClient(self, Escort, '/robot/escort')
         self.obstacle = self.create_client(SetBool, '/simulation/obstacle')
-        self.create_subscription(Odometry, '/odom', self._on_pose, 10)
+        self.create_subscription(Odometry, '/simulation/true_odom', self._on_pose, 10)
         self.create_subscription(LaserScan, '/scan', self._on_scan, qos_profile_sensor_data)
         self.create_subscription(UInt64, '/simulation/contact_steps', self._on_contact_steps, 10)
         self.create_subscription(Say, '/dialogue/say', self._on_reply, 10)
@@ -115,11 +115,17 @@ class Validation(Node):
 
     def _wait_active(self, name):
         client = self.create_client(GetState, f'/{name}/get_state')
-        self.wait(client.service_is_ready, f'{name} lifecycle service')
-        deadline = time.monotonic() + 30.0
+        self.wait(client.service_is_ready, f'{name} lifecycle service', timeout=90.0)
+        deadline = time.monotonic() + 90.0
         while time.monotonic() < deadline:
             future = client.call_async(GetState.Request())
-            self.wait(future.done, f'{name} lifecycle response', timeout=3.0)
+            try:
+                self.wait(future.done, f'{name} lifecycle response', timeout=5.0)
+            except RuntimeError:
+                if not rclpy.ok() or time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.2)
+                continue
             if future.result().current_state.id == State.PRIMARY_STATE_ACTIVE:
                 return
             time.sleep(0.1)

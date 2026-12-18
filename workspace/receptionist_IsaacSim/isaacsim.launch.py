@@ -9,7 +9,7 @@ import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, EmitEvent, GroupAction, IncludeLaunchDescription, OpaqueFunction
-from launch.actions import RegisterEventHandler
+from launch.actions import RegisterEventHandler, TimerAction
 from launch.event_handlers import OnProcessExit, OnShutdown
 from launch.events import Shutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -17,6 +17,7 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node, SetParameter
 
 from rcpt_bringup.nav_params import apply_study_speed, replan_bt, robot_params
+from rcpt_bringup.localization import FIDELITY_LEVELS, MODES, initial_prior, nodes as localization_nodes, resolve_fidelity
 from rcpt_common.floor_map import load_floor_map
 from rcpt_isaacsim.sites import SITES, load_site
 
@@ -30,6 +31,10 @@ def _setup(context):
         return LaunchConfiguration(name).perform(context)
 
     receptionist = Path(get_package_share_directory('rcpt_bringup'))
+    robot = arg('robot')
+    fidelity_level, localization_mode, _ = resolve_fidelity(
+        arg('fidelity'), robot, localization_mode=arg('localization_mode')
+    )
     nav2 = Path(get_package_share_directory('nav2_bringup'))
     hall = arg('site') == 'hall_mu'
     site = load_site(arg('site'))
@@ -50,10 +55,11 @@ def _setup(context):
     pipeline_site = yaml.safe_load(Path(site_params).read_text(encoding='utf-8')) or {}
     pipeline_site.setdefault('nlu', {}).setdefault('ros__parameters', {}).update(
         backend=nlu_backend, llama_url=llama_url)
+    if localization_mode!='legacy':
+        pipeline_site.setdefault('people_tracker',{}).setdefault('ros__parameters',{})['require_scan_tf']=True
     pipeline_site_params = work / 'pipeline_site.yaml'
     pipeline_site_params.write_text(yaml.safe_dump(pipeline_site), encoding='utf-8')
     defaults = yaml.safe_load((nav2 / 'params' / 'nav2_params.yaml').read_text())
-    robot = arg('robot')
     controller = arg('controller')
     use_alpamayo = controller == 'alpamayo'
     safety_shield = arg('safety_shield') == 'true'
@@ -69,7 +75,7 @@ def _setup(context):
     keepout = site.nav_map.with_name('keepout.yaml') if not hall else None
     if keepout is not None and not keepout.is_file():
         raise FileNotFoundError(f'the main-floor scenario needs its original keep-out mask at {keepout}')
-    depth_camera = arg('depth_camera') == 'true' and robot == 'g1' and (not use_alpamayo or safety_shield)
+    depth_camera = arg('depth_camera') == 'true' and robot == 'g1' and (not use_alpamayo or safety_shield) and localization_mode=='legacy'
     params = robot_params(defaults, robot_config, initial_pose=None, use_sim_time=True,
                           keepout_mask=str(keepout) if keepout else None,
                           depth_topic='/depth/points' if depth_camera else None)
@@ -97,6 +103,11 @@ def _setup(context):
         temporary.cleanup()
 
     sim_params = {
+        'fidelity': fidelity_level,
+        'localization_mode': localization_mode,
+        'fidelity_config': arg('fidelity_config'),
+        'fidelity_trace': arg('record_sensors') == 'true',
+        'sensor_seed': int(arg('sensor_seed')),
         'start_pose': start_pose, 'robot': robot, 'hall': hall, 'report_file': arg('report_file'),
         'depth_camera': depth_camera, 'rgb_camera': use_alpamayo,
         'pedestrians_file': arg('pedestrians_file'), 'objects_file': arg('objects_file'),
@@ -124,8 +135,8 @@ def _setup(context):
         Node(package='nav2_collision_monitor', executable='collision_monitor', name='collision_monitor',
              output='screen', parameters=[str(params_file)]),
         *mask_nodes,
-        Node(package='nav2_lifecycle_manager', executable='lifecycle_manager', name='lifecycle_manager_sim',
-             output='screen', parameters=[{'use_sim_time': True, 'autostart': True, 'node_names': nodes}]),
+        TimerAction(period=3.0, actions=[Node(package='nav2_lifecycle_manager', executable='lifecycle_manager', name='lifecycle_manager_sim',
+             output='screen', parameters=[{'use_sim_time': True, 'autostart': True, 'bond_timeout': 20.0, 'attempt_respawn_reconnection': True, 'node_names': nodes}])]),
     ]
     nav_actions = [] if use_alpamayo else [
         GroupAction([_include(nav2 / 'launch' / 'navigation_launch.py', params_file=str(params_file),
@@ -152,8 +163,20 @@ def _setup(context):
             EmitEvent(event=Shutdown(reason='Isaac Sim exited')),
         ])),
         simulator,
+        *localization_nodes(
+            fidelity_level,
+            initial_prior(arg('localization_initial_pose'), start_pose),
+            log_file=arg('localization_log'),
+            robot=robot,
+            site=arg('site'),
+            nav_map=site.nav_map,
+            fidelity_config=arg('fidelity_config'),
+            map_override=arg('localization_map'),
+            navigation=nav_actions if localization_mode == 'sensor_based' else None,
+            record_sensors=arg('record_sensors') == 'true',
+        ),
         *infra_actions,
-        *nav_actions,
+        *(nav_actions if localization_mode!='sensor_based' else []),
         GroupAction([
             SetParameter(name='use_sim_time', value=True),
             _include(receptionist / 'launch' / 'pipeline.launch.py', **pipeline_kwargs),
@@ -163,6 +186,15 @@ def _setup(context):
 
 def generate_launch_description():
     return LaunchDescription([
+        DeclareLaunchArgument('fidelity', default_value='legacy', choices=list(FIDELITY_LEVELS),
+                              description='Perception/localization fidelity: low (ground_truth), high (sensor_based), or legacy'),
+        DeclareLaunchArgument('localization_mode', default_value='legacy', choices=list(MODES)),
+        DeclareLaunchArgument('fidelity_config', default_value=''),
+        DeclareLaunchArgument('record_sensors', default_value='false', choices=['false', 'true']),
+        DeclareLaunchArgument('localization_map', default_value='auto'),
+        DeclareLaunchArgument('localization_initial_pose', default_value=''),
+        DeclareLaunchArgument('localization_log', default_value=''),
+        DeclareLaunchArgument('sensor_seed', default_value='0'),
         DeclareLaunchArgument('robot', default_value='g1', choices=['g1', 'go2']),
         DeclareLaunchArgument('controller', default_value='nav2', choices=['nav2', 'alpamayo']),
         DeclareLaunchArgument('safety_shield', default_value='false', choices=['false', 'true'],

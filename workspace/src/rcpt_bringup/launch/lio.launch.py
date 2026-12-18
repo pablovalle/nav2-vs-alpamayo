@@ -50,9 +50,10 @@ def _setup(context):
     else:
         actions.append(Node(package='fast_lio', executable='fastlio_mapping', name='laser_mapping', output='screen',
                             parameters=[arg('fastlio_config'), sim_time]))
+    imu_topic = arg('imu_topic') or cfg['imu']
     actions += [
         Node(package='rcpt_robot_interface', executable='lio_odom_node', name='lio_odom', output='screen',
-             parameters=[lio_params, {'lio_topic': cfg['odom'], 'imu_topic': cfg['imu'], 'cloud_topic': cfg['level']},
+             parameters=[lio_params, {'lio_topic': cfg['odom'], 'imu_topic': imu_topic, 'cloud_topic': cfg['level']},
                          sim_time]),
         Node(package='pointcloud_to_laserscan', executable='pointcloud_to_laserscan_node', name='cloud_to_scan',
              output='screen', parameters=[lio_params, sim_time],
@@ -81,6 +82,8 @@ def generate_launch_description():
                               description='lio_odom and cloud_to_scan parameters (mount pose, scan height band)'),
         DeclareLaunchArgument('use_sim_time', default_value='false', description='true when replaying a bag'),
         DeclareLaunchArgument('relay', default_value='true', description='false when the input comes from a bag'),
+        DeclareLaunchArgument('imu_topic', default_value='',
+                              description='override IMU topic for lio_odom GapBridge (empty uses LIO default)'),
         DeclareLaunchArgument('leg_odom', default_value='false',
                               description='leg_odom: /odommodestate -> /leg_odom (needs the unitree_go messages; off by '
                                           'default since 2026-11-24: ~0.4 Orin core in Python and nothing fuses it yet)'),

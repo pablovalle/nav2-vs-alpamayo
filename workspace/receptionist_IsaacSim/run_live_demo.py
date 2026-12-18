@@ -103,8 +103,16 @@ def run(args):
         'ros2', 'launch', str(workspace / 'isaacsim.launch.py'),
         f'site:={case.map}', f'start_pose:={json.dumps(case.start, separators=(",", ":"))}',
         f'pedestrians_file:={people_path}', f'robot:={args.robot}',
+        f'fidelity:={args.fidelity}',
+        f'sensor_seed:={args.sensor_seed}',
+        f'localization_initial_pose:={json.dumps(case.start)}',
+        f'localization_log:={run_dir / "localization.csv"}',
+        f'report_file:={run_dir / "contacts.json"}',
         f'controller:={"alpamayo" if args.alpamayo else "nav2"}',
     ]
+    if args.fidelity_config:
+        launch_command.append(f'fidelity_config:={args.fidelity_config}')
+    launch_command.append(f'localization_map:={args.localization_map}')
     if args.alpamayo:
         launch_command.append(f'safety_shield:={str(args.safety_shield).lower()}')
         if os.environ.get('RCPT_ALPAMAYO_MODEL'):
@@ -147,6 +155,10 @@ def interrupted(_signum, _frame):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--robot', choices=('g1', 'go2'), default='g1')
+    parser.add_argument('--fidelity', choices=('legacy', 'low', 'high'), default='legacy')
+    parser.add_argument('--sensor-seed', type=int, default=0)
+    parser.add_argument('--fidelity-config', default='')
+    parser.add_argument('--localization-map', default='auto')
     parser.add_argument('--runs', type=Path, required=True)
     parser.add_argument('--scenario', choices=('university', 'hall'), default='university')
     parser.add_argument('--game-controls', action='store_true')

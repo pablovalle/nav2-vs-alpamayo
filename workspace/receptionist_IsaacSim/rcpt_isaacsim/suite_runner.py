@@ -106,7 +106,8 @@ def _run_suite(suite: Path, config: RunConfig, output: Path, domain_id: int | No
         preflight_error = str(exc)
     if not preflight_error:
         os.environ['ROS_DOMAIN_ID'] = str(random.randrange(60, 101) if domain_id is None else domain_id)
-        os.environ['ROS_LOCALHOST_ONLY'] = '1'
+        if 'NetworkInterface' not in os.environ.get('CYCLONEDDS_URI', ''):
+            os.environ['ROS_LOCALHOST_ONLY'] = '1'
         rclpy.init(args=[], signal_handler_options=SignalHandlerOptions.NO)
 
     failures = 0
@@ -143,6 +144,10 @@ def main(argv=None):
     parser.add_argument('suite', type=Path, help='JSON suite file')
     root = Path(__file__).resolve().parents[1]
     parser.add_argument('--robot', choices=('g1', 'go2'))
+    parser.add_argument('--fidelity', choices=('legacy', 'low', 'high'))
+    parser.add_argument('--fidelity-config', default='')
+    parser.add_argument('--sensor-seed', type=int)
+    parser.add_argument('--record-sensors', action='store_true')
     parser.add_argument('--config', type=Path, default=root / 'validation.json')
     parser.add_argument('--output-dir', type=Path, default=root / 'runs')
     parser.add_argument('--ros-domain-id', type=int)
@@ -151,8 +156,24 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         config = load_config(args.config)
+        overrides = {}
         if args.robot:
-            config = replace(config, robot=args.robot)
+            overrides['robot'] = args.robot
+        if args.fidelity is not None:
+            overrides['fidelity'] = args.fidelity
+            overrides['localization_mode'] = 'legacy'
+        if args.fidelity_config:
+            overrides['fidelity_config'] = args.fidelity_config
+        if args.sensor_seed is not None:
+            if args.sensor_seed < 0:
+                raise ValueError('--sensor-seed must be a nonnegative integer')
+            overrides['sensor_seed'] = args.sensor_seed
+        if args.record_sensors:
+            overrides['record_sensors'] = True
+        if overrides:
+            from rcpt_common.fidelity import resolve_fidelity
+            config = replace(config, **overrides)
+            resolve_fidelity(config.fidelity, config.robot, localization_mode=config.localization_mode)
         return _run_suite(args.suite.resolve(), config, args.output_dir.resolve(),
                           args.ros_domain_id, args.case_id, args.video_path)
     except (ValueError, OSError) as exc:

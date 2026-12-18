@@ -17,7 +17,7 @@ class PlacedObject:
     """Canonical portable/movable obstacle placed for a test case."""
 
     id: str
-    asset: str  # semantic asset: 'box', 'low_box', 'chair', 'table', 'armchair', 'bin'
+    asset: str  # native furniture identity
     sim_type: str  # simulator suite.py type: 'box', 'chair', 'table', 'bin', 'cylinder'
     x_m: float
     y_m: float
@@ -36,6 +36,7 @@ class PlacedObject:
         return {
             "id": self.id,
             "type": self.sim_type,
+            "asset": self.asset,
             "x_m": round(float(self.x_m), 3),
             "y_m": round(float(self.y_m), 3),
             "yaw_deg": round(float(self.yaw_deg), 2),
@@ -47,7 +48,6 @@ class PlacedObject:
     def to_manifest_dict(self) -> dict:
         return {
             **self.to_suite_dict(),
-            "asset": self.asset,
             "role": self.role,
         }
 

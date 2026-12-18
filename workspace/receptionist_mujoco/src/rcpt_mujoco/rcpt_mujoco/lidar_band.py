@@ -24,13 +24,13 @@ hits (the 0.4 m minimum drops them on the robot too), glass and black surfaces.
 """
 from __future__ import annotations
 
-from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 import math
 import random
 
 import numpy as np
+from rcpt_common.sensor_errors import DeliveryQueue, perturb_ranges
 
 
 @dataclass(frozen=True)
@@ -111,28 +111,14 @@ class BandLidar:
         horizontal = d * ce
         ok = (d >= 0) & (z >= p.min_height_m) & (z <= p.max_height_m) & (horizontal >= p.range_min)
         ranges = np.where(ok, horizontal, np.inf).min(axis=1)
-        hit = np.isfinite(ranges)
-        ranges[hit] += rng.normal(0.0, 1.0, hit.sum()) * (p.noise_std_m + p.noise_per_m * ranges[hit])
-        ranges[hit & (rng.random(self.beams) < p.dropout)] = np.inf
+        ranges=perturb_ranges(ranges,rng,p.noise_std_m,p.noise_per_m,p.dropout)
         ranges[(ranges < p.range_min) | (ranges > p.range_max)] = np.inf
         return ranges
 
 
-class DelayLine:
+class DelayLine(DeliveryQueue):
     """Holds each scan until its publish time; publish order stays the stamp order."""
 
     def __init__(self, params: BandParams | None = None, rng: random.Random | None = None):
         self.p = params or BandParams()
-        self.rng = rng or random.Random(3)
-        self.queue: deque[tuple[float, float, object]] = deque()   # (publish at, stamp, payload)
-
-    def push(self, stamp: float, payload) -> None:
-        at = stamp + self.p.latency_s + self.rng.expovariate(1.0 / self.p.latency_jitter_s)
-        if self.queue:
-            at = max(at, self.queue[-1][0])
-        self.queue.append((at, stamp, payload))
-
-    def due(self, now: float):
-        while self.queue and self.queue[0][0] <= now + 1e-9:
-            _, stamp, payload = self.queue.popleft()
-            yield stamp, payload
+        super().__init__(self.p.latency_s,self.p.latency_jitter_s,'exponential',rng)

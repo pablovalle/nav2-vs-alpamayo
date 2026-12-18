@@ -26,7 +26,7 @@ from sensor_msgs.msg import Imu, PointCloud2
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
 
 from rcpt_common.events import EventPublisher
@@ -54,6 +54,7 @@ class LioOdom(Node):
         self.declare_parameter('imu_in_base', [0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
         self.declare_parameter('odom_frame', 'odom')
         self.declare_parameter('base_frame', 'base_footprint')
+        self.declare_parameter('base_link_frame', '')  # opt-in: measured base-centre attitude, never simulator pose
         self.declare_parameter('lio_frame', 'camera_init')
         self.declare_parameter('lio_topic', '/Odometry')
         self.declare_parameter('velocity_smoothing', 0.5)   # exponential smoothing of the differenced velocity
@@ -84,6 +85,7 @@ class LioOdom(Node):
         self._last_rx = None     # monotonic time of the previous LIO message
         self._bridge = GapBridge()
 
+        self._base_link_frame=p('base_link_frame')
         self._level_z = bool(p('level_z'))
         self._static = StaticTransformBroadcaster(self)
         if not self._level_z:     # else odom -> camera_init is sent with every LIO message (below)
@@ -94,7 +96,7 @@ class LioOdom(Node):
         self._event = EventPublisher(self, 'lio_odom')   # telemetry/event `lio_reset`
         self.create_subscription(Odometry, p('lio_topic'), self._on_lio, 20)
         if p('imu_topic'):
-            self.create_subscription(Imu, p('imu_topic'), self._on_imu, 400)
+            self.create_subscription(Imu, p('imu_topic'), self._on_imu, QoSProfile(depth=400, reliability=ReliabilityPolicy.BEST_EFFORT, durability=DurabilityPolicy.VOLATILE))
         self._level_clouds = []
         self._level_sub = None
         self._level_manual = False   # the running measurement was asked for (robot/level_floor), not the start-up one
@@ -220,6 +222,10 @@ class LioOdom(Node):
         flat = transform(np.array([[math.cos(yaw), -math.sin(yaw), 0], [math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]]),
                          (x, y, 0.0))
         self._tf.sendTransform(_tf(msg.header.stamp, self._odom_frame, self._base_frame, flat))
+        if self._base_link_frame:
+            origin=(t_odom_ci if self._level_z else planar_matrix(self._stitch.offset) @ self._ci)
+            relative=np.linalg.inv(flat) @ origin @ t_ci_b
+            self._tf.sendTransform(_tf(msg.header.stamp,self._base_frame,self._base_link_frame,relative))
         out = Odometry()
         out.header.stamp, out.header.frame_id, out.child_frame_id = msg.header.stamp, self._odom_frame, self._base_frame
         out.pose.pose.position.x, out.pose.pose.position.y = x, y
@@ -229,11 +235,22 @@ class LioOdom(Node):
 
 
 def main(args=None):
-    rclpy.init(args=args)
+    # Keep middleware teardown on the spinning thread, including ROS launch SIGINT.
+    import signal
+    from rclpy.signals import SignalHandlerOptions
+    stopping = False
+
+    def request_stop(*_):
+        nonlocal stopping
+        stopping = True
+
+    rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
+    signal.signal(signal.SIGINT, request_stop)
+    signal.signal(signal.SIGTERM, request_stop)
     node = LioOdom()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
-    node.destroy_node()
-    rclpy.try_shutdown()
+        while rclpy.ok() and not stopping:
+            rclpy.spin_once(node, timeout_sec=0.1)
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()

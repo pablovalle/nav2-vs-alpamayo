@@ -632,9 +632,27 @@ class AlpamayoEscort(Node):
             self._publish_twist(*STOP)
             self._goal_lock.release()
 
+    def _wait_initial_pose(self, goal_handle, timeout_s=10.0):
+        # The TF listener runs in another callback group. No movement until TF is ready.
+        deadline = time.monotonic() + timeout_s
+        pose = self._pose()
+        if pose is None:
+            self.get_logger().info('Retry22: waiting for initial TF map -> base_footprint')
+        while pose is None and rclpy.ok() and not goal_handle.is_cancel_requested:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or self._halted:
+                break
+            self._publish_twist(*STOP)
+            time.sleep(min(0.05, remaining))
+            pose = self._pose()
+        return pose
+
     def _run_escort(self, goal_handle):
         place = goal_handle.request.destination
-        pose = self._pose()
+        pose = self._wait_initial_pose(goal_handle)
+        if goal_handle.is_cancel_requested:
+            goal_handle.canceled()
+            return Escort.Result(success=False, message='cancelled')
         if pose is None:
             return self._fail(goal_handle, 'robot pose unavailable (TF map -> base_footprint)', refused=True)
         if self._halted:

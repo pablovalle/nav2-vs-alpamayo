@@ -222,6 +222,11 @@ class CaseObserver(Validation):
         self.execute_instruction(config)
 
     def execute_instruction(self, config):
+        from rcpt_common.fidelity import resolve_fidelity
+        _, mode, _ = resolve_fidelity(config.fidelity, config.robot, localization_mode=config.localization_mode)
+        if mode == 'sensor_based':
+            from rcpt_robot_interface.localization_ready import require_measured_localization
+            require_measured_localization(self)
         timeout = config.case_timeout_wall_s
         self.request_pose = self.xy
         self.requested_at = time.monotonic()
@@ -298,19 +303,45 @@ class CaseObserver(Validation):
         return row
 
 
-def _stop_launch(process):
-    for sig, timeout in ((signal.SIGINT, 8), (signal.SIGTERM, 3), (signal.SIGKILL, None)):
-        if process.poll() is not None:
+def _stop_launch(process,grace_s=8):
+    # ros2 launch may exit while a lifecycle manager still owns the process
+    # group. Check the group, not just the launcher, before starting another run.
+    def alive():
+        proc = Path('/proc')
+        if proc.is_dir():
+            for entry in proc.iterdir():
+                if not entry.name.isdigit():
+                    continue
+                try:
+                    fields = (entry / 'stat').read_text().rsplit(')', 1)[1].split()
+                    if fields[0] != 'Z' and int(fields[2]) == process.pid:
+                        return True
+                except (FileNotFoundError, ProcessLookupError, PermissionError):
+                    continue
+            return False
+        try:
+            os.killpg(process.pid, 0)
+            return True
+        except ProcessLookupError:
+            return False
+
+    for sig, timeout in ((signal.SIGINT, grace_s), (signal.SIGTERM, 3), (signal.SIGKILL, None)):
+        process.poll()
+        if not alive():
             return
         try:
             os.killpg(process.pid, sig)
-            process.wait(timeout)
-            return
         except ProcessLookupError:
-            process.wait()
+            process.poll()
             return
-        except subprocess.TimeoutExpired:
-            pass
+        deadline = time.monotonic() + (timeout if timeout is not None else 3)
+        while time.monotonic() < deadline:
+            process.poll()
+            if not alive():
+                return
+            time.sleep(.05)
+    if alive():
+        raise RuntimeError(f'Launch process group {process.pid} did not terminate')
 
 
 def run_case(case: Case, config: RunConfig, log_path: Path, g1_root: str, trace_dir: str,
@@ -339,6 +370,15 @@ def run_case(case: Case, config: RunConfig, log_path: Path, g1_root: str, trace_
         command += [f'site:={case.map}', f'motion_model:={config.motion_model}', f'scan_model:={config.scan_model}']
         if config.depth_camera:
             command.append('depth_camera:=true')
+    from rcpt_common.fidelity import resolve_fidelity
+    fidelity_level, _, _ = resolve_fidelity(config.fidelity, config.robot, localization_mode=config.localization_mode)
+    command.append(f'fidelity:={fidelity_level}')
+    command.append(f'record_sensors:={str(config.record_sensors).lower()}')
+    if config.fidelity_config:
+        command.append(f'fidelity_config:={config.fidelity_config}')
+    command.append(f'sensor_seed:={config.sensor_seed}')
+    command.append(f'localization_initial_pose:={json.dumps(case.start, separators=(",", ":"))}')
+    command.append(f'localization_log:={log_path.with_suffix(".localization.csv").resolve()}')
     if trace_dir:
         command.append(f'trace_dir:={trace_dir}')
         if trace_fps is not None:

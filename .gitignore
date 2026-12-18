@@ -21,6 +21,8 @@ docker/.env.*
 
 # Campaign outputs and large media
 results/
+!workspace/eval/results/
+!workspace/eval/results/**
 output_runs/
 docker/results/
 data/source/**/videos/

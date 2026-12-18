@@ -7,6 +7,8 @@
 !suites/**
 !docker/
 !docker/**
+!docker/patches/
+!docker/patches/**
 
 **/.git
 **/.env
@@ -34,3 +36,6 @@ workspace/experiments/nav2_vs_alpamayo/results
 workspace/experiments/nav2_vs_alpamayo/output_runs
 workspace/experiments/test_generator/output/asset_examples
 workspace/experiments/test_generator/output/plots
+# Keep fidelity provenance data under workspace/eval/results/ (not runtime results)
+!workspace/eval/results/
+!workspace/eval/results/**

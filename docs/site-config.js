@@ -47,7 +47,10 @@ window.SITE_CONFIG = {
     paperPdf: "", // URL to paper PDF (external link or hosted PDF)
     arxiv: "", // URL to arXiv abstract page
     code: "https://github.com/pablovalle/nav2-vs-alpamayo", // Replication package / GitHub
-    dataset: "" // URL to the 540-run dataset archive (optional; falls back to code)
+    dataset: "", // URL to the 540-run dataset archive (optional; falls back to code)
+    // Zenodo DOI / record URL for the 540-run raw videos & telemetry archive.
+    // Empty string falls back gracefully to data/ZENODO_ARCHIVE.md on GitHub.
+    zenodoUrl: ""
   },
 
   /* ------------------------------------------------------------------------

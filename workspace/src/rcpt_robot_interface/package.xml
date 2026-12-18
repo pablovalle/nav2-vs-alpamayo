@@ -8,6 +8,8 @@
   <license>TODO</license>
 
   <exec_depend>rclpy</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <exec_depend>lifecycle_msgs</exec_depend>
   <exec_depend>rcpt_msgs</exec_depend>
   <exec_depend>rcpt_common</exec_depend>
   <exec_depend>rcpt_routing</exec_depend>

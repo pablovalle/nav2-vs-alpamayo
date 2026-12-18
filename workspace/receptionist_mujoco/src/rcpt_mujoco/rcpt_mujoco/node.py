@@ -24,10 +24,11 @@ from std_srvs.srv import SetBool
 from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
 
 from rcpt_robot_interface.g1_cmd import G1Driver
+from rcpt_robot_interface.sim_fidelity import configure as configure_fidelity, snapshot
 
 from .avatars import AVATAR_ROOT_ENV, DEFAULT_AVATAR_ROOT
 from .depth_camera import HeadDepthCamera
-from .embodiment import resolve_models, resolve_robot
+from .embodiment import resolve_models, resolve_robot, verify_g1_assets
 from .g1_motion import G1Motion, OdometryModel
 from .lidar_band import BandLidar, DelayLine
 from .suite import parse_pedestrians
@@ -60,6 +61,9 @@ class Simulator(Node):
         avatar_root = self.declare_parameter('avatar_root', '').value
         g1_root = self.declare_parameter('g1_root', '').value
         self.robot = resolve_robot(self.declare_parameter('robot', 'auto').value, g1_root)
+        self.fidelity = configure_fidelity(self, self.robot)
+        if self.fidelity_level in ('low', 'high'):
+            resolve_robot(self.robot, g1_root, fidelity=self.fidelity_level)
         trace_dir = self.declare_parameter('trace_dir', '').value
         trace_fps = self.declare_parameter('trace_fps', FPS).value
         report_file = self.declare_parameter('report_file', '').value
@@ -68,8 +72,9 @@ class Simulator(Node):
         depth_camera = self.declare_parameter('depth_camera', False).value
         rgb_camera = bool(self.declare_parameter('rgb_camera', False).value)
         pedestrians_file = self.declare_parameter('pedestrians_file', '').value
-        # 'g1': the real G1's response, odometry and localisation errors (g1_motion.py); 'ideal': exact commands,
-        # ground-truth odometry at 50 Hz and an identity map -> odom, as before.
+        # Preserve the measured G1 plant response. localization_mode independently
+        # selects navigation state; legacy alone retains the G1 truth-error model.
+        # Articulated robots always keep their physics and locomotion policy.
         motion_model = self.declare_parameter('motion_model', 'auto').value
         seed = int(self.declare_parameter('seed', 0).value)
         # 'g1': the head MID-360's cloud cut to the 0.25-1.4 m band as on the robot, with its noise and latency
@@ -84,10 +89,13 @@ class Simulator(Node):
             from .go2 import Go2World
             share = Path(get_package_share_directory('rcpt_mujoco'))
             self.world = Go2World(scene, start, obstacle_xy, share, pedestrians=pedestrians, seed=seed)
-        elif g1_root:
+        elif self.robot == 'g1':
             from .g1 import G1World
-            self.world = G1World(scene, start, obstacle_xy, Path(g1_root), pedestrians=pedestrians)
+            root, _, _, _ = verify_g1_assets(g1_root)
+            self.world = G1World(scene, start, obstacle_xy, root, pedestrians=pedestrians)
         else:
+            if self.fidelity_level != 'legacy':
+                raise ValueError('PlanarWorld is forbidden under explicit Low/High Fidelity')
             self.world = PlanarWorld(scene, start, obstacle_xy, pedestrians=pedestrians)
         if obstacle:
             self.world.set_obstacle(True)
@@ -97,10 +105,22 @@ class Simulator(Node):
         realistic = motion_model == 'g1'
         # The articulated G1's policy has its own response to commands; the planar model gets the measured one.
         self.motion = G1Motion(self.world.dt, rng=random.Random(seed)) if realistic and not g1_root else None
-        self.odometry = OdometryModel(self.world.pose, rng=random.Random(seed + 1)) if realistic else None
+        self.odometry = (OdometryModel(self.world.pose, rng=random.Random(seed + 1))
+                         if realistic and self.localization_mode == 'legacy' else None)
+        self.sensors = None
+        if self.robot in ('g1','go2') and self.localization_mode != 'legacy':
+            from rcpt_robot_interface.simulated_sensors import Sensors
+            def raycast(origin, directions, limit):
+                ids = np.empty(len(directions), dtype=np.int32)
+                distances = np.empty(len(directions))
+                viewer=getattr(self,"viewer",None)
+                with viewer.handle.lock() if viewer else nullcontext():
+                    self.world.sensor_raycast(origin,directions,ids,distances,limit,self.robot)
+                return distances
+            self.sensors = Sensors(self, raycast, self.fidelity)
         self._odom_stamp = None
         self.lidar = self.scan_delay = None
-        if scan_model == 'g1':
+        if scan_model == 'g1' and self.localization_mode == 'legacy':
             self.lidar = BandLidar(self.world.raycast, rng=random.Random(seed + 2))
             self.scan_delay = DelayLine(self.lidar.p, random.Random(seed + 3))
             front = np.flatnonzero(np.abs(self.lidar.azimuths) <= math.radians(40) + 1e-9)
@@ -115,11 +135,14 @@ class Simulator(Node):
 
         clock_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
         self.clock_pub = self.create_publisher(ClockMsg, '/clock', clock_qos)
-        self.odom_pub = self.create_publisher(Odometry, '/odom', 10)
+        self.odom_pub = (None if self.localization_mode == 'sensor_based'
+                         else self.create_publisher(Odometry, '/odom', 10))
         # Ground truth in the map frame, for the validators' oracles (/odom is the robot's own estimate).
         self.true_pub = self.create_publisher(Odometry, '/simulation/true_odom', 10)
-        self.scan_pub = self.create_publisher(LaserScan, '/scan', qos_profile_sensor_data)
-        self.front_pub = self.create_publisher(LaserScan, '/scan_front', qos_profile_sensor_data)
+        self.scan_pub = (None if self.sensors and self.sensors.owns_navigation_scans else
+            self.create_publisher(LaserScan, '/scan', qos_profile_sensor_data))
+        self.front_pub = (None if self.sensors and self.sensors.owns_navigation_scans else
+            self.create_publisher(LaserScan, '/scan_front', qos_profile_sensor_data))
         self.depth = HeadDepthCamera() if depth_camera else None
         if self.depth:
             self.depth_pub = self.create_publisher(PointCloud2, '/depth/points', qos_profile_sensor_data)
@@ -146,11 +169,21 @@ class Simulator(Node):
             static = [mount]
         else:
             static = [self._static_transform('base_footprint', 'sim_laser', (0.0, 0.0, LASER_HEIGHT))]
-        if not self.odometry:
+        if self.sensors and self.robot=='g1':
+            model=self.sensors.model
+            if not self.sensors.owns_base_attitude:
+                static.append(self._static_transform('base_footprint','base_link',(0.,0.,model.nominal_height)))
+            mount=self._static_transform('base_link',model.frame,tuple(map(float,model.mount)))
+            from rcpt_robot_interface.lio_odom_math import matrix_to_quat
+            mount.transform.rotation.x,mount.transform.rotation.y,mount.transform.rotation.z,mount.transform.rotation.w=map(float,matrix_to_quat(model.mount_rotation))
+            static.append(mount)
+        if not self.odometry and self.localization_mode != 'sensor_based':
             static.append(self._static_transform('map', 'odom', (0.0, 0.0, 0.0)))
         self.static_tf.sendTransform(static)
 
         self.create_subscription(Twist, '/cmd_vel_safe', self._command, 10)
+        if self.localization_mode == 'sensor_based':
+            self.create_subscription(Odometry, '/odom', self._estimated_odom, 10)
         self.create_subscription(Bool, '/localization/halt', lambda msg: self.driver.set_halt(msg.data),
                                  QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL))
         self.create_service(SetBool, '/simulation/obstacle', self._obstacle)
@@ -162,6 +195,8 @@ class Simulator(Node):
         self.recorder = None
         if trace_dir:
             self.recorder = TraceRecorder(Path(trace_dir), scene, self.world, pedestrians=pedestrians, fps=trace_fps)
+        from rcpt_robot_interface.sim_trace import SimTrace
+        self.fidelity_trace=SimTrace(self)
         self.report_file = Path(report_file) if report_file else None
         self._report_state = None
         self._write_report()
@@ -182,6 +217,11 @@ class Simulator(Node):
             velocity = (0.0, 0.0, 0.0)
         self.driver.on_cmd_vel(*velocity, self.world.data.time)
 
+    def _estimated_odom(self, msg):
+        q = msg.pose.pose.orientation
+        yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
+        self.driver.on_odom(yaw, msg.header.stamp.sec + msg.header.stamp.nanosec/1e9)
+
     def _obstacle(self, request, response):
         try:
             with self.viewer.handle.lock() if self.viewer else nullcontext():
@@ -199,7 +239,9 @@ class Simulator(Node):
             self.viewer = None
         if self.world.steps % 5 == 0:  # G1Driver runs at the hardware bridge's 20 Hz cadence.
             t = self.world.data.time
-            if self.odometry is None:
+            if self.localization_mode == 'sensor_based':
+                pass  # Only an estimator message may refresh the odometry watchdog.
+            elif self.odometry is None:
                 self.driver.on_odom(self.world.pose[2], t)
             elif self.odometry.published:
                 self.driver.on_odom(self.odometry.published[1][2], t)
@@ -210,6 +252,7 @@ class Simulator(Node):
                 self.world.study_contacts.clear()
                 self.world.study_clearance_steps.clear()
             self.world.step(velocity)
+            self.fidelity_trace.sample(self.world,velocity,self.driver)
             if self.study_trace:
                 self.study_trace.sample(
                     self.world.data.time, self.world.pose, contacts=sorted(self.world.study_contacts),
@@ -227,7 +270,12 @@ class Simulator(Node):
         self.clock_pub.publish(ClockMsg(clock=stamp))
         if self.world.steps % 2 == 0:
             self._publish_pose(stamp)
-        if self.world.steps % 10 == 0 and self.lidar is None:
+        if self.sensors:
+            self.sensors.inertial(self.world.data.qpos, self.world.data.qvel, self.world.data.time)
+            self.sensors.sample(self.world.data.qpos,self.world.data.time)
+            for measured, ranges in self.sensors.due(self.world.data.time):
+                self._publish_scans(measured, ranges)
+        elif self.world.steps % 10 == 0 and self.lidar is None:
             self._publish_scans(stamp)
         if self.lidar is not None:
             if self.world.steps % 10 == 0:
@@ -260,7 +308,16 @@ class Simulator(Node):
                  bool(getattr(self.world, 'fallen', False)))
         if state != self._report_state:
             temporary = self.report_file.with_suffix('.tmp')
-            temporary.write_text(json.dumps(self.world.simulation_report()), encoding='utf-8')
+            temporary.write_text(json.dumps(dict(self.world.simulation_report(),
+                fidelity_level=self.fidelity_level,
+                localization_mode=self.localization_mode,
+                localization_backend=self.localization_backend,
+                sensor_based_estimator=(
+                    ('point_lio_ros2_a8e2d0d' if self.localization_backend == 'point_lio_amcl' else 'rko_lio_0.4.2')
+                    if self.localization_mode == 'sensor_based' else None
+                ),
+                fidelity=snapshot(self),
+                sensor_calibration='pending')), encoding='utf-8')
             temporary.replace(self.report_file)
             self._report_state = state
 
@@ -286,8 +343,9 @@ class Simulator(Node):
         return msg
 
     def _publish_pose(self, stamp):
-        if self.robot == 'go2':
-            height, rotation = self.world.base_in_footprint
+        if self.robot == 'go2' and not getattr(getattr(self,'sensors',None),'owns_base_attitude',False):
+            height, rotation = (self.world.base_in_footprint if self.localization_mode == 'legacy'
+                                else (.32, (1., 0., 0., 0.)))
             base = self._static_transform('base_footprint', 'base_link', (0.0, 0.0, height))
             base.header.stamp = stamp
             (base.transform.rotation.w, base.transform.rotation.x,
@@ -295,6 +353,8 @@ class Simulator(Node):
             self.tf.sendTransform(base)
         truth = self._transform(stamp, 'map', 'base_footprint', self.world.pose)
         self.true_pub.publish(self._odometry(truth))
+        if self.localization_mode == 'sensor_based':
+            return  # No simulator pose, twist or navigation TF enters this mode.
         if self.odometry is None:
             transform = self._transform(stamp, 'odom', 'base_footprint', self.world.pose)
             self.tf.sendTransform(transform)
@@ -311,19 +371,21 @@ class Simulator(Node):
             self.odom_pub.publish(self._odometry(transform))
         self.tf.sendTransform(transforms)
 
-    def _publish_scans(self, stamp):
-        ranges = self.world.scan()
+    def _publish_scans(self, stamp, ranges=None):
+        ranges = self.world.scan() if ranges is None else ranges
         for publisher, start, distances in (
             (self.scan_pub, ANGLE_MIN, ranges),
             (self.front_pub, ANGLE_MIN + FRONT_INDICES.start * ANGLE_STEP, ranges[FRONT_INDICES]),
         ):
             msg = LaserScan()
-            msg.header.stamp, msg.header.frame_id = stamp, getattr(self.world, 'scan_frame', 'sim_laser')
+            msg.header.stamp = stamp
+            msg.header.frame_id = ('base_footprint' if self.localization_mode != 'legacy'
+                                   else getattr(self.world, 'scan_frame', 'sim_laser'))
             msg.angle_min, msg.angle_increment = start, ANGLE_STEP
             msg.angle_max = start + (len(distances) - 1) * ANGLE_STEP
             msg.scan_time = self.world.dt * 10
-            msg.range_min = getattr(self.world, 'range_min', RANGE_MIN)
-            msg.range_max = getattr(self.world, 'range_max', RANGE_MAX)
+            msg.range_min = self.sensors.model.range_min if self.sensors else getattr(self.world, 'range_min', RANGE_MIN)
+            msg.range_max = self.sensors.model.range_max if self.sensors else getattr(self.world, 'range_max', RANGE_MAX)
             msg.ranges = distances.tolist()
             publisher.publish(msg)
 

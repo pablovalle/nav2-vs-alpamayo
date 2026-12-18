@@ -51,6 +51,11 @@ class NavigationExperimentTest(unittest.TestCase):
                     self.assertTrue(all(case["max_arrival_s"] <= 180 for case in cases))
                 suite = json.loads((self.suites / manifest["suites"][env]).read_text())
                 self.assertEqual({case["id"] for case in suite["cases"]}, {case["id"] for case in cases})
+                exported = {case["id"]: case["objects"] for case in suite["cases"]}
+                for case in cases:
+                    self.assertEqual([obj["asset"] for obj in exported[case["id"]]],
+                                     [obj["asset"] for obj in case["objects"]])
+                    self.assertEqual(not exported[case["id"]], case["scenario_id"] == "S0")
                 if stage == "pilot":
                     self.assertEqual({case["oracle"]["max_arrival_s"] for case in suite["cases"]}, {300.0})
         self.assertTrue(all(case["feasible_by_robot"] == {"g1": True, "go2": True}
@@ -332,6 +337,66 @@ class NavigationExperimentTest(unittest.TestCase):
                 continuous = paired["both", "go2", "alpamayo_pure", "alpamayo_pure", "arrival_sim_s"]
                 self.assertEqual((continuous["a12"], continuous["paired_median_difference"]), ("0.0", "-2.0"))
                 self.assertIn("mujoco / alpamayo_pure", (root / "report.md").read_text())
+
+    def test_fidelity_low_and_high_integration(self):
+        out_dir = self.root / "fidelity-runs"
+        argv = [
+            "--stage", "pilot", "--simulators", "mujoco", "isaacsim",
+            "--robots", "g1", "go2", "--approaches", "nav2",
+            "--envs", "g1_mainfloor", "hall_mu",
+            "--fidelity", "high", "--reps", "2", "--video-mode", "none",
+            "--output-dir", str(out_dir), "--suites-dir", str(self.suites), "--jobs", "1",
+        ]
+        report = io.StringIO()
+        with patch.object(run_experiment, "runtime_for") as runtime, \
+             patch.object(run_experiment.subprocess, "run"):
+            runtime.return_value.command.side_effect = lambda env, *cmd: [
+                *(f"{k}={v}" for k, v in env.items()), *map(str, cmd),
+            ]
+            with redirect_stdout(report), patch.object(run_experiment, "execute"):
+                self.assertEqual(run_experiment.main([*argv, "--dry-run"]), 0)
+            lines = report.getvalue().splitlines()
+            self.assertTrue(any("--sensor-seed 0" in line for line in lines))
+            self.assertTrue(any("--sensor-seed 1" in line for line in lines))
+            cfg_dir = out_dir / "pilot/.configs"
+            for robot in ("g1", "go2"):
+                cfg = json.loads((cfg_dir / f"{robot}_nav2.json").read_text())
+                self.assertEqual(cfg["robot"], robot)
+                self.assertEqual(cfg["fidelity"], "high")
+                self.assertNotIn("localization_backend", cfg)
+
+        # Verify fidelity artifacts are preserved before work cleanup and incompatible fidelity levels cannot mix.
+        root = out_dir / "pilot"
+        (root / "fidelity.json").write_text(json.dumps({"fidelity": "high", "fidelity_config": ""}))
+        with patch.object(run_experiment, "runtime_for"), patch.object(run_experiment.subprocess, "run"), \
+             redirect_stderr(io.StringIO()):
+            self.assertEqual(run_experiment.main([
+                "--stage", "pilot", "--simulators", "mujoco", "--robots", "go2", "--approaches", "nav2",
+                "--envs", "hall_mu", "--fidelity", "low", "--output-dir", str(out_dir),
+                "--suites-dir", str(self.suites), "--dry-run",
+            ]), 2)
+
+        sample_case = self.manifests["pilot"]["cases"][0]
+        config = run_experiment.Configuration("mujoco", "g1", "nav2", sample_case, 0)
+        args = Namespace(stage="pilot", video_mode="none", reps=2, adaptive_max_reps=None, timeout_s=240,
+                         fidelity="high", fidelity_config="", record_sensors=False, g1_root=Path("/assets/g1"))
+        suite = self.suites / "pilot_suite_g1_mainfloor.json"
+        with patch.object(run_experiment, "DOMAIN_LOCKS", self.root / "domains-fid"), \
+             patch.object(run_experiment, "_stop_descendants"), patch.object(run_experiment, "_run_worker"):
+            _, work, _, _, _ = run_experiment.command_for(config, 2, root, Mock(), {}, suite, args)
+            native = work / "native/finished"
+            (native / "logs").mkdir(parents=True)
+            cid = sample_case["id"]
+            (native / "results.csv").write_text(f"case_id,status\n{cid},PASS\n")
+            (native / f"logs/{cid}.localization.csv").write_text("sim_time_s,status\n1.0,matched\n")
+            (native / f"logs/{cid}.localization.parameters.json").write_text('{"verified": true}\n')
+            (native / f"logs/{cid}.simulation.json").write_text('{"fidelity_level": "high"}\n')
+            row, _ = run_experiment.execute(config, 2, root, Mock(), {}, suite, args)
+        self.assertEqual(row["status"], "PASS")
+        saved_dir = root.joinpath("fidelity", *config.key[:-1], f"{cid}_rep02")
+        self.assertTrue((saved_dir / "localization.csv").is_file())
+        self.assertTrue((saved_dir / "localization.parameters.json").is_file())
+        self.assertTrue((saved_dir / "simulation.json").is_file())
 
 
 class ParallelSchedulingTest(unittest.TestCase):

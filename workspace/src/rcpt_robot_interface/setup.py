@@ -22,6 +22,10 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'localization_metrics_node = rcpt_robot_interface.localization_metrics:main',
+            'localization_prior_node = rcpt_robot_interface.localization_prior:main',
+            'localization_ready_node = rcpt_robot_interface.localization_ready:main',
+            'localization_supervisor_node = rcpt_robot_interface.localization_supervisor:main',
             'mock_robot_node = rcpt_robot_interface.mock_robot:main',
             'nav2_escort_node = rcpt_robot_interface.nav2_escort:main',
             'alpamayo_escort_node = rcpt_robot_interface.alpamayo_escort:main',

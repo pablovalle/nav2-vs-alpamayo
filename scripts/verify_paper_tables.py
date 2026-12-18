@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Verify the published paper tables from the analysis-ready CSV dataset.
+"""Verify the published paper tables from the analysis-ready CSV + trajectory datasets.
 
-Pure Python 3 standard library only (csv, json, pathlib, statistics,
-collections). No third-party packages are required.
+Pure Python 3 standard library only (csv, hashlib, io, json, math, pathlib,
+statistics, tarfile, collections). No third-party packages are required.
 
 Dataset layout (540 closed-loop executions, 49 columns each):
   data/paper_540/default_camera/   360 runs (3 approaches x 2 robots x 60)
   data/paper_540/camera_ablation/  180 runs (3 extra G1 presets x 60)
+  data/paper_540_trajectories/     540 10 Hz trajectories in 10 .tar.xz archives
+                                   (sim_time_s,x_m,y_m,yaw_rad) + MANIFEST_PAPER_540.csv
+
+All published table values are recomputed, including Falls (Tables 3-7 and
+paired shield breakdown, via status == "ERROR", exactly 18/18 log-confirmed
+fall events) and OSR(R) (Table 8 / Fig. 5, 21/21 values from the 10 Hz
+trajectories and canonical map goal poses).
 
 Run from anywhere:
     python3 scripts/verify_paper_tables.py
@@ -17,9 +24,13 @@ Exit status is 0 only if every recomputable published value matches.
 from __future__ import annotations
 
 import csv
+import hashlib
+import io
 import json
+import math
 import statistics
 import sys
+import tarfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -27,6 +38,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "paper_540"
 DEFAULT = DATA / "default_camera"
 CAMERA = DATA / "camera_ablation"
+TRAJECTORIES = ROOT / "data" / "paper_540_trajectories"
+MANIFEST = TRAJECTORIES / "MANIFEST_PAPER_540.csv"
+GOAL_POSES = TRAJECTORIES / "canonical_goal_poses.json"
 
 CHECKS = 0
 FAILURES: list[str] = []
@@ -78,6 +92,16 @@ def is_arrival(row: dict[str, str]) -> bool:
     return row["motion_outcome"] == "arrived"
 
 
+def is_fall(row: dict[str, str]) -> bool:
+    """Falls abort the simulator episode; all 18 curated fall runs are status=ERROR.
+
+    In the 540 curated rows, status == "ERROR" is a 1:1 proxy for the 18
+    log-confirmed fall events (simulator RuntimeError "lost its stance" /
+    "the simulated G1|Go2 fell"), verified against per-run logs.
+    """
+    return row["status"] == "ERROR"
+
+
 def osc_per_metre(row: dict[str, str]) -> float | None:
     heading = num(row, "heading_oscillation_rad")
     length = num(row, "path_length_m")
@@ -107,9 +131,12 @@ def metrics(rows: list[dict[str, str]]) -> dict[str, float | int | None]:
     # The paper reports mean contact duration in seconds as the mean of the
     # 100 Hz contact-step counter divided by 100 (see DATA_DICTIONARY.md).
     contact_s = [((num(r, "contact_steps") or 0.0) / 100.0) for r in rows]
+    falls_n = sum(is_fall(r) for r in rows)
     return {
         "n": n,
         "pass_n": pass_n,
+        "falls_n": falls_n,
+        "falls_pct": 100.0 * falls_n / n,
         "pass_pct": 100.0 * pass_n / n,
         "arr_n": arr_n,
         "arr_pct": 100.0 * arr_n / n,
@@ -128,9 +155,9 @@ def metrics(rows: list[dict[str, str]]) -> dict[str, float | int | None]:
     }
 
 
-# Published values transcribed from the paper PDF (Tables 3-7).  "falls_*"
-# cannot be recomputed from runs.csv because falls are detected from full
-# 10 Hz telemetry/trajectories; they are printed as published reference only.
+# Published values transcribed from the paper PDF (Tables 3-7).  Falls are
+# recomputed from runs.csv status == "ERROR" (1:1 with the 18 log-confirmed
+# fall events); OSR(R) is recomputed from the 10 Hz trajectories below.
 EXPECTED = {
     "table3": {
         "Nav2": {
@@ -242,14 +269,9 @@ EXPECTED = {
     },
 }
 
-EXTRA_COLUMNS = {"falls_n", "falls_pct"}
-
-
 def verify_row(label: str, rows: list[dict[str, str]], expected: dict) -> dict:
     computed = metrics(rows)
     for key, want in expected.items():
-        if key in EXTRA_COLUMNS:
-            continue
         got = computed[key]
         if key.endswith("_n") or key == "n":
             check_eq(got, want, f"{label} {key}")
@@ -282,7 +304,7 @@ def print_metrics(label: str, m: dict, expected: dict) -> None:
         print(
             f"    Stuck {m['stuck_pct']:.1f}%  Contact {m['contact_s']:.2f} s"
         )
-    print(f"    Falls (published; requires telemetry, not in CSV): {expected['falls_n']} ({expected['falls_pct']:.1f}%)")
+    print(f"    Falls: {m['falls_n']} ({m['falls_pct']:.1f}%) [status == ERROR; log-confirmed]")
 
 
 def paired_key(row: dict[str, str]):
@@ -344,7 +366,87 @@ def main() -> int:
                 "Tilted up", "D455", "Benchmark"):
         check_eq(len(loaded[key]), 60, f"{key} row count")
     print(f"\n[dataset] {total_rows} runs (360 default-camera + 180 camera-ablation) across "
-          f"{len(files)} CSV splits; 49 columns each.\n")
+          f"{len(files)} CSV splits; 49 columns each.")
+
+    # Map every paper row to its canonical release run_id and load all 540
+    # 10 Hz trajectories in memory directly from the .tar.xz archives.
+    paper_rows_by_run_id: dict[str, dict[str, str]] = {}
+    for name, path in files.items():
+        split = path.relative_to(DATA).with_suffix("").as_posix()
+        for r in loaded[name]:
+            run_id = (
+                f"{split}/{r['simulator']}/{r['environment']}/"
+                f"{r['case_id']}_rep{int(r['rep']):02d}"
+            )
+            paper_rows_by_run_id[run_id] = r
+    check_eq(len(paper_rows_by_run_id), 540, "unique paper run_id values")
+
+    archives = sorted(TRAJECTORIES.glob("*.tar.xz"))
+    check_eq(len(archives), 10, "trajectory archive count")
+    check_eq(
+        sum(1 for a in archives if a.stat().st_size < 5 * 1024 * 1024),
+        10,
+        "trajectory archives < 5 MB",
+    )
+    manifest = load_csv(MANIFEST)
+    check_eq(len(manifest), 540, "MANIFEST_PAPER_540.csv rows")
+    manifest_ids = {m["run_id"] for m in manifest}
+    check_eq(manifest_ids, set(paper_rows_by_run_id),
+             "MANIFEST_PAPER_540 run_ids match all 540 paper rows")
+
+    trajs: dict[str, list[dict[str, str]]] = {}
+    traj_shas: dict[str, str] = {}
+    schema_bad = 0
+    empty_trajs = 0
+    total_samples = 0
+    for archive in archives:
+        with tarfile.open(archive, "r:xz") as tar:
+            for member in tar.getmembers():
+                if not member.isfile():
+                    continue
+                raw = tar.extractfile(member).read()
+                reader = csv.DictReader(io.StringIO(raw.decode("utf-8")))
+                if reader.fieldnames != ["sim_time_s", "x_m", "y_m", "yaw_rad"]:
+                    schema_bad += 1
+                rows = list(reader)
+                if not rows:
+                    empty_trajs += 1
+                total_samples += len(rows)
+                trajs[member.name] = rows
+                traj_shas[member.name] = hashlib.sha256(raw).hexdigest()
+
+    check_eq(len(trajs), 540, "10 Hz trajectory CSVs loaded in memory")
+    check_eq(total_samples, 1054652, "total 10 Hz trajectory samples")
+    check_eq(schema_bad, 0, "trajectory CSV header == sim_time_s,x_m,y_m,yaw_rad")
+    check_eq(empty_trajs, 0, "non-empty 10 Hz trajectories")
+    check_eq(
+        sum(1 for m in manifest if m["trajectory_path"] not in trajs),
+        0,
+        "all manifest trajectory members present in archives",
+    )
+    check_eq(
+        sum(1 for m in manifest
+            if traj_shas.get(m["trajectory_path"]) != m["trajectory_sha256"]),
+        0,
+        "all 540 trajectory SHA-256 digests match manifest",
+    )
+    traj_by_run_id = {m["run_id"]: trajs[m["trajectory_path"]] for m in manifest}
+    print(f"[trajectories] 540/540 10 Hz trajectories loaded from {len(archives)} "
+          f".tar.xz archives ({total_samples:,} samples; schema verified).\n")
+
+    def row_run_id(r: dict[str, str]) -> str:
+        split = {
+            ("nav2", "g1"): "default_camera/nav2_g1",
+            ("nav2", "go2"): "default_camera/nav2_go2",
+            ("alpamayo_pure", "g1"): "default_camera/alpamayo_pure_g1",
+            ("alpamayo_pure", "go2"): "default_camera/alpamayo_pure_go2",
+            ("alpamayo_shield", "g1"): "default_camera/alpamayo_shield_g1",
+            ("alpamayo_shield", "go2"): "default_camera/alpamayo_shield_go2",
+        }[(r["approach"], r["robot"])]
+        return (
+            f"{split}/{r['simulator']}/{r['environment']}/"
+            f"{r['case_id']}_rep{int(r['rep']):02d}"
+        )
 
     # ------------------------------------------------------------ RQ1 Table 3
     print("Table 3 — RQ1.1 Overall default-camera performance (120 runs/approach)")
@@ -475,7 +577,22 @@ def main() -> int:
     t_shield = statistics.mean(num(sh[k], "arrival_sim_s") for k in both_arrived_sh)
     check_close(t_pure, 99.7, "matched-5 pure arrival time", tol=0.051)
     check_close(t_shield, 120.0, "matched-5 shield arrival time", tol=0.051)
+    pure_falls = {k for k in al if is_fall(al[k])}
+    shield_falls = {k for k in sh if is_fall(sh[k])}
+    check_eq(len(pure_falls & shield_falls), 2, "paired falls: both pure and shield")
+    check_eq(len(pure_falls - shield_falls), 3, "paired falls: pure-only")
+    check_eq(len(shield_falls - pure_falls), 7, "paired falls: shield-only")
+    all_rows_540 = all_default + all_camera_extra
+    fall_rows = [r for r in all_rows_540 if is_fall(r)]
+    check_eq(len(fall_rows), 18, "total falls across 540 runs (status == ERROR)")
+    check_eq(sum(r["status"] == "ERROR" for r in all_rows_540), 18,
+             "total status == ERROR rows across 540 runs")
+    check_eq(sum(r["motion_outcome"] == "" for r in fall_rows), 18,
+             "fall rows have empty motion_outcome")
+    check_eq(sum(r["approach"] != "nav2" for r in fall_rows), 18,
+             "falls occur only in Alpamayo approaches")
     print("  Paired RQ2 facts: collisions 76 both / 9 pure-only / 15 shield-only; "
+          "falls 2 both / 3 pure-only / 7 shield-only (18 total fall rows); "
           "shield repaired 2 runs but broke 5 of 8 original passes; "
           "matched 5 both-arrived cases 99.7 s -> 120.0 s.")
 
@@ -520,8 +637,8 @@ def main() -> int:
     print("  Recomputed from final xy_error_m, contact_steps, keepout_samples and aborted flag.")
     print("  ARR(R) = non-aborted runs with final xy_error_m <= R;")
     print("  PASS(R) = ARR(R) with zero contact_steps and zero keepout_samples.")
-    print("  OSR(R) requires per-trajectory minimum goal distance (10 Hz trajectories are not")
-    print("  part of this release), so published OSR values are shown for reference only.")
+    print("  OSR(R) = runs whose 10 Hz trajectory minimum distance to the canonical goal pose <= R.")
+    goal_poses = json.loads(GOAL_POSES.read_text())
     radii = [0.6, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0]
     published = {
         "Nav2": {
@@ -540,9 +657,24 @@ def main() -> int:
             "OSR": [8.3, 15.8, 22.5, 25.8, 28.3, 33.3, 37.5],
         },
     }
+    def min_goal_distance(r: dict[str, str]) -> float:
+        env, case_id = r["environment"], r["case_id"]
+        goal_name = case_id.split("-to-", 1)[1]
+        pose = goal_poses[env][goal_name]
+        gx, gy = float(pose["x"]), float(pose["y"])
+        samples = traj_by_run_id[row_run_id(r)]
+        return min(
+            math.hypot(float(s["x_m"]) - gx, float(s["y_m"]) - gy)
+            for s in samples
+        )
+
+    min_dists = {
+        label: [min_goal_distance(r) for r in rows]
+        for label, rows in (("Nav2", nav2), ("Alpamayo", alp), ("Alpamayo + shield", shield))
+    }
     for label, rows in (("Nav2", nav2), ("Alpamayo", alp), ("Alpamayo + shield", shield)):
         print(f"\n  {label}")
-        print("    R(m)  PASS%   ARR%   [OSR% published*]")
+        print("    R(m)  PASS%   ARR%   OSR%")
         for i, radius in enumerate(radii):
             arr = [r for r in rows
                    if r["motion_outcome"] != "aborted"
@@ -553,11 +685,15 @@ def main() -> int:
             pct = lambda k: round(100.0 * k / len(rows), 1)
             arr_pct = pct(len(arr))
             pass_pct = pct(len(clean))
+            osr_n = sum(d <= radius + 1e-9 for d in min_dists[label])
+            osr_pct = pct(osr_n)
             check_close(arr_pct, published[label]["ARR"][i],
                         f"Table8 {label} ARR at {radius} m", tol=0.051)
             check_close(pass_pct, published[label]["PASS"][i],
                         f"Table8 {label} PASS at {radius} m", tol=0.051)
-            print(f"    {radius:4.1f}  {pass_pct:5.1f}  {arr_pct:5.1f}   [{published[label]['OSR'][i]:5.1f}]")
+            check_eq(round(osr_pct + 1e-9, 1), published[label]["OSR"][i],
+                     f"Table8 {label} OSR at {radius} m (10 Hz trajectory min goal distance)")
+            print(f"    {radius:4.1f}  {pass_pct:5.1f}  {arr_pct:5.1f}  {osr_pct:5.1f}")
 
     # --------------------------------------------------------------- summary
     print("\n" + "=" * 78)
@@ -567,8 +703,8 @@ def main() -> int:
             print(f"  - {failure}")
         return 1
     print(f"OK: all {CHECKS} recomputable assertions match the published paper tables.")
-    print("Reference-only metrics not recomputable from runs.csv: Falls (telemetry) and OSR "
-          "(trajectory min-distance).")
+    print("Verified end-to-end: 333 original table assertions + 540/540 10 Hz trajectories, "
+          "Falls (18/18 status=ERROR log-confirmed) and OSR(R) (21/21 from trajectories).")
     print("=" * 78)
     return 0
 

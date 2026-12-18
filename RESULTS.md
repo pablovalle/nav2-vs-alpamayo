@@ -1,9 +1,10 @@
 # Detailed Results (Tables 3–8)
 
-All values below are recomputed and asserted from `data/paper_540/` by
-`python3 scripts/verify_paper_tables.py` (333 assertions, exit code `0`).
-`Falls` (robot base telemetry) and `OSR` (per-trajectory minimum goal distance) are reported from
-the paper and cannot be reconstructed from `runs.csv`; see [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md).
+All values below are recomputed and asserted directly from raw data in `data/paper_540/` and
+`data/paper_540_trajectories/` by `python3 scripts/verify_paper_tables.py` (404 assertions, exit code `0`),
+including **Falls** (18/18 fall rows, `status == "ERROR"` 1:1 with log-confirmed fall events) and
+**OSR(R)** (21/21 values from the 540 bundled 10 Hz trajectories and canonical map goal poses);
+see [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md).
 
 ## Table 3 — Overall Navigation Performance (120 default-camera cases per approach)
 
@@ -69,11 +70,12 @@ Cross-simulator agreement:
 - Normal and D455 passes are disjoint: 4/5 Normal passes are on `lounge → storage_room`; 4/5 D455 passes are on `toilets → rear_entry`.
 - Benchmark preserves 4/5 baseline passes and solves 22 new cases (20 previously collided); passes rise 1 → 13 in MuJoCo and 4 → 13 in IsaacSim.
 - Even the best preset (43.3%) remains far below the Nav2 G1 reference on the same 60 cases (70.0% PASS, 6.7% collisions; Table 4).
-- Camera presets: Normal = 1.18 m / −10.0° pitch / 87.2° HFOV / 320×240; Tilted up = 1.18 m / 0.0° / 90.0° / 640×360; D455 = 1.32 m / −24.5° / 90.0° / 640×360; Benchmark = 0.88 m / 0.0° / 120.0° / 720×720.
+- Camera presets (as executed): Normal = 1.18 m / −10.0° pitch / 320×240 (HFOV 87.2° in IsaacSim, 57.8° in MuJoCo via default 45° vertical FOV); Tilted up = 1.18 m / 0.0° / 90.0° / 640×360; D455 = 1.32 m / −24.5° / 90.0° / 640×360; Benchmark = 0.88 m / 0.0° / 120.0° / **512×512**.
+- Executed-camera caveat: all 540 archived runs used the executed values above. The paper PDF / Table 2 prints `720×720` for Benchmark and a uniform 87.2° (G1) / 57.8° (Go2) HFOV; those are the post-run patched values (a 2026-12-16 patch changed Benchmark 512→720, MuJoCo `normal` None→87.2, MuJoCo Go2 to explicit 57.8 (same math), and IsaacSim Go2 87.2→57.8). During the archived runs MuJoCo G1 `normal` and Go2 used the default 45° vertical FOV = 57.8° HFOV at 320×240, while IsaacSim used 87.2° for both G1 `normal` and Go2.
 
 ## Table 8 — Arrival-Oracle Sensitivity (360 default-camera executions, RQ4)
 
-Rates (%) as the arrival radius `R` relaxes from 0.60 m to 5.0 m; `PASS(R)` requires final position within `R`, zero contact, and no keep-out violation. `OSR(R)` is reported from trajectory telemetry (not recomputable from `runs.csv`).
+Rates (%) as the arrival radius `R` relaxes from 0.60 m to 5.0 m; `PASS(R)` requires final position within `R`, zero contact, and no keep-out violation. `OSR(R)` is recomputed directly from the 540 bundled 10 Hz trajectories (minimum Euclidean distance to canonical goal poses; all 21/21 values asserted by `verify_paper_tables.py`).
 
 | R (m) | Nav2 PASS | Nav2 ARR | Nav2 OSR | Alpamayo PASS | Alpamayo ARR | Alpamayo OSR | Shield PASS | Shield ARR | Shield OSR |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -98,3 +100,13 @@ Rates (%) as the arrival radius `R` relaxes from 0.60 m to 5.0 m; `PASS(R)` requ
 - **RQ2 Shield:** A stop-only LiDAR shield without replanning or policy feedback worsens collisions (70.8% → 75.8%), falls (5 → 9), stuck time (43.0 → 63.7 s), contact duration (17.75 → 24.10 s), and PASS (8 → 5).
 - **RQ3 Camera:** Matching the G1 camera to Alpamayo's benchmark setup raises PASS from 8.3% to 43.3% (5 → 26) and drops median error from 9.30 m to 0.54 m, but still trails Nav2 (70.0%).
 - **RQ4 Oracle:** Relaxing arrival tolerance from 0.6 m to 5.0 m does not change conclusions; relaxed oracles and OSR hide collisions, falls, and non-intentional stops.
+
+## 540-Run Raw Simulation Videos & Telemetry Archive (Zenodo)
+
+The companion Zenodo record (~**20.99 GB**, documented in [`data/ZENODO_ARCHIVE.md`](data/ZENODO_ARCHIVE.md)) preserves every raw artifact for the 540 curated paper runs:
+
+- **Videos — 540 / 540 runs accounted for:** **527 finalized MP4s** (valid ISO-BMFF `ftyp`, 20.30 GB payload, archived byte-for-byte in uncompressed `.tar` parts) + **13 unfinalized `.part.mp4`** recordings (transparently included, not playable finalized videos; 527 + 13 = 540/540).
+- **Logs & telemetry:** **540 / 540 raw simulator logs** (including all 18/18 fall events) and **120 / 120 Nav2 fidelity telemetry bundles** (780 per-run fidelity files for the 60 Go2 + 60 G1 curated Nav2 runs).
+- **Trajectories & metadata:** 10 trajectory archives (identical to `data/paper_540_trajectories/`), 12 source pilot metadata directories, **`MANIFEST_PAPER_540.csv`** (per-run archive member + SHA-256 mapping), and **`SHA256SUMS.txt`**.
+
+The Zenodo DOI/URL will be added here and to `zenodoUrl` in [`docs/site-config.js`](docs/site-config.js) once the record is published.

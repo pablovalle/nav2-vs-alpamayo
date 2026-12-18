@@ -1605,6 +1605,30 @@
     if (facts) {
       facts.innerHTML = (d.facts || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("");
     }
+    var artifactsWrap = $("#artifact-cards");
+    if (artifactsWrap && Array.isArray(d.artifacts)) {
+      var links = CONFIG.links || {};
+      var codeBase = String(links.code || d.repo || "").replace(/\/$/, "");
+      var zenodoHref = links.zenodoUrl || (codeBase ? codeBase + "/blob/main/data/ZENODO_ARCHIVE.md" : "#replicate");
+      var zenodoPublished = Boolean(links.zenodoUrl);
+      artifactsWrap.innerHTML = d.artifacts.map(function (card) {
+        var href = card.id === "zenodo" ? zenodoHref : (card.href || "");
+        var label = card.id === "zenodo"
+          ? (zenodoPublished ? (card.linkLabel || "Open Zenodo archive") : (card.linkLabelFallback || card.linkLabel || "Archive notes"))
+          : (card.linkLabel || "Learn more");
+        var bullets = (card.bullets || []).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
+        var desc = card.body ? '<p class="artifact-desc">' + esc(card.body) + "</p>" : "";
+        var link = href
+          ? '<a class="btn btn-outline btn-sm artifact-link" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + "</a>"
+          : "";
+        return '<article class="artifact-card" id="artifact-' + esc(card.id || "") + '">' +
+          '<div class="artifact-head"><p class="artifact-eyebrow">' + esc(card.eyebrow || "") + "</p>" +
+          '<span class="artifact-stat">' + esc(card.stat || "") + "</span></div>" +
+          '<h3 class="artifact-title">' + esc(card.title || "") + "</h3>" + desc +
+          (bullets ? '<ul class="artifact-list">' + bullets + "</ul>" : "") +
+          '<div class="artifact-foot">' + link + "</div></article>";
+      }).join("");
+    }
   }
 
   /* ========================================================================

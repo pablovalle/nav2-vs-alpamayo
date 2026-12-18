@@ -1,0 +1,56 @@
+{
+  "source_run": "independent_university_full_corridor_mapping_seed99",
+  "source_bags": {
+    "measurements_0.db3": "025330a402c66c21039a952e46cba657d38031511085dde2019b650ad300ddd5"
+  },
+  "robot": "g1",
+  "scenario": "university",
+  "operator_anchor": [
+    -4.34,
+    1.3,
+    -0.2478
+  ],
+  "anchor_source": "explicit operator pose",
+  "replay_topics": {
+    "/tf": 3740,
+    "/tf_static": 0,
+    "/localization/scan": 1870
+  },
+  "replay_tf_edges": [
+    [
+      "base_footprint",
+      "base_link"
+    ],
+    [
+      "odom",
+      "base_footprint"
+    ]
+  ],
+  "truth_replayed": false,
+  "amcl_replayed": false,
+  "graph_prior": "fixed measured mapping trajectory with declared map registration; not rebuilt per navigation test",
+  "coverage": "full surveyed University main floor corridor spanning entrance, toilets, secretariat, lounge, vending_machines, start, and storage_room (63.6 m measured traversal)",
+  "source_commit": "5533c03045ab14a1d1117db9d4c5c64944474c78",
+  "build_script_sha256": "95b2dcade997749eeaee7630f03530ccae4d02e3abc04619776a2a401d627da8",
+  "slam_version": "2.6.10-1jammy.20261123.222934",
+  "site": "g1_mainfloor_realistic",
+  "resources_sha256": {
+    ".posegraph": "a41dd214ba78293c6abf9a4ae2c749e4f92a2c7909a0c1707174d083dd65b03a",
+    ".data": "194e249de86983a0e19e3afd8b4872e50635d5f71e64d649d46d1bdff25458c6"
+  },
+  "mapping_result": {
+    "success": true,
+    "processed_poses": 237,
+    "first_pose_anchor_error_m": 0.0,
+    "resources_sha256": {
+      "graph.posegraph": "a41dd214ba78293c6abf9a4ae2c749e4f92a2c7909a0c1707174d083dd65b03a",
+      "graph.data": "194e249de86983a0e19e3afd8b4872e50635d5f71e64d649d46d1bdff25458c6"
+    },
+    "known_cells": 146020,
+    "map_dimensions": [
+      1384,
+      462
+    ]
+  },
+  "model_revision": "fixed measured SLAM Toolbox pose graph; built offline from independent measured traversal"
+}

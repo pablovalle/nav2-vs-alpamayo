@@ -120,11 +120,17 @@ class Validation(Node):
 
     def _wait_active(self, name):
         client = self.create_client(GetState, f'/{name}/get_state')
-        self.wait(client.service_is_ready, f'{name} lifecycle service')
-        deadline = time.monotonic() + 30.0
+        self.wait(client.service_is_ready, f'{name} lifecycle service', timeout=90.0)
+        deadline = time.monotonic() + 90.0
         while time.monotonic() < deadline:
             future = client.call_async(GetState.Request())
-            self.wait(future.done, f'{name} lifecycle response', timeout=3.0)
+            try:
+                self.wait(future.done, f'{name} lifecycle response', timeout=5.0)
+            except RuntimeError:
+                if not rclpy.ok() or time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.2)
+                continue
             if future.result().current_state.id == State.PRIMARY_STATE_ACTIVE:
                 return
             time.sleep(0.1)

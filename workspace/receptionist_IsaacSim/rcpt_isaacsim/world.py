@@ -109,7 +109,12 @@ class IsaacWorld:
             ]
             if kept_ld:
                 env['LD_LIBRARY_PATH'] = os.pathsep.join(kept_ld)
+        # A worker venv may reuse a Conda interpreter. Keep its own native
+        # libraries (GLU/Vulkan), never the ROS process's LD_LIBRARY_PATH.
+        base_prefix=Path(subprocess.check_output([str(runner),'-c','import sys; print(sys.base_prefix)'],
+            env=env,text=True,timeout=15).strip())
         env.update(CONDA_PREFIX=str(runner.parent.parent), PATH=str(runner.parent) + ':/usr/local/bin:/usr/bin:/bin',
+                   LD_LIBRARY_PATH=os.pathsep.join(dict.fromkeys([str(runner.parent.parent / 'lib'),str(base_prefix/'lib')]+env.get('LD_LIBRARY_PATH','').split(os.pathsep))),
                    PYTHONNOUSERSITE='1')
         out = Path(output or os.environ.get('RCPT_STAGE_DIR', os.getcwd())).resolve()
         out.mkdir(parents=True, exist_ok=True)
@@ -128,6 +133,10 @@ class IsaacWorld:
                 resolution = (3840, 2160)
             else:
                 resolution = (960, 540) if light else (1920, 1080)
+            if video_file and os.environ.get('RCPT_ISAAC_VIDEO_RESOLUTION'):
+                resolution=tuple(int(v) for v in os.environ['RCPT_ISAAC_VIDEO_RESOLUTION'].lower().split('x'))
+                if len(resolution)!=2 or any(v<128 or v%2 for v in resolution):
+                    raise ValueError('Observer video resolution requires two even dimensions >=128')
             answer = self.exchange(dict(
                 scene=str(ROOT / ('hall_mu/hall.usdc' if hall else 'scene/reception.usdc')),
                 start=list(start), out=str(out), robot=robot, hall=hall,
@@ -146,7 +155,10 @@ class IsaacWorld:
                 game_controls=game_controls, rgb_camera=self.rgb_camera))
             if not answer.get('ready'):
                 raise RuntimeError(f'Unexpected response from Isaac Sim: {answer}')
-            self.peer.settimeout(60)
+            # The first physical/render frame can compile RTX pipelines after
+            # Kit reports ready. This is still pre-navigation initialization.
+            # Keep the normal watchdog after the initial two simulation seconds.
+            self.peer.settimeout(300)
         except BaseException:
             self.close()
             raise
@@ -222,6 +234,9 @@ class IsaacWorld:
             command.update(kp=self.stiffness.tolist(), kd=self.damping.tolist())
         frame_started = monotonic() if self.game_controls and command['render'] else None
         state = self.exchange(command)
+        # Report completed calls from the native physics worker, rather than
+        # deriving a nominal count from ROS adapter ticks.
+        self._physics_steps = int(state['native_physics_steps'])
         if self.game_controls:
             if state.get('closed'):
                 return False
@@ -234,6 +249,8 @@ class IsaacWorld:
         self.qpos[:] = state['qpos']
         self.qvel[:] = state['qvel']
         self.steps += 1
+        if self.steps == round(2. / self.dt):
+            self.peer.settimeout(60)
         if not np.isfinite(self.qpos).all() or self.qpos[2] < self.fall_height:
             raise RuntimeError(f'{self.robot.upper()} lost its stance at {self.time:.2f} simulation seconds '
                                f'(base height {self.qpos[2]:.3f} m)')
@@ -272,9 +289,10 @@ class IsaacWorld:
             raise ValueError('The obstacle would overlap the robot')
         self.obstacle_z = 0. if enabled else -5.
 
-    def raycast(self, origin, directions, max_range):
+    def raycast(self, origin, directions, max_range, *, full_sensors=False):
         encoded = base64.b64encode(np.asarray(directions, dtype='<f4').tobytes()).decode('ascii')
-        result = self.exchange(dict(rays=encoded, origin=origin.tolist(), limit=max_range))
+        result = self.exchange(dict(rays=encoded, origin=origin.tolist(), limit=max_range, full_sensors=full_sensors))
+        if full_sensors:self.sensor_occlusion=result.get('sensor_occlusion')
         return np.frombuffer(base64.b64decode(result['distances']), dtype='<f4')
 
     def scan(self):
@@ -300,3 +318,4 @@ class IsaacWorld:
         finally:
             self.reader.close()
             self.peer.close()
+

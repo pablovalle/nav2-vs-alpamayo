@@ -9,6 +9,8 @@ import xml.etree.ElementTree as ET
 import numpy as np
 import yaml
 
+from .furniture import SCAN_COLLIDER_RGBA
+
 OVERHEAD_GROUP = 2
 CEILING_GEOM = 'mf_ceiling'
 Interval = tuple[float, float]
@@ -615,15 +617,16 @@ class _Layout:
         for index, u in enumerate(along):
             self.sofa(f'sofa_{index}_aisle', u, near, flip=False)
             self.sofa(f'sofa_{index}_wall', u, far, flip=True)
-            v = coffee_tables_across
-            name = f'lounge_table_{index}'
-            self.prop_mesh(f'{name}_top', 'lounge_table_top', u, v, 0.409, 'table')
-            for side, du in enumerate((-0.375, 0.375)):
-                x = u + du
-                for leg, dv in enumerate((-0.19, 0.19)):
-                    self.rod(f'{name}_leg_{side}_{leg}', (x, v + 1.1 * dv, 0.016),
-                             (x, v + dv, 0.391), 0.014, 'powder_coat')
-                self.rod(f'{name}_rail_{side}', (x, v - 0.21, 0.023), (x, v + 0.21, 0.023), 0.014, 'powder_coat')
+            self.lounge_table(f'lounge_table_{index}', u, coffee_tables_across)
+
+    def lounge_table(self, name, u, v):
+        self.prop_mesh(f'{name}_top', 'lounge_table_top', u, v, 0.409, 'table')
+        for side, du in enumerate((-0.375, 0.375)):
+            x = u + du
+            for leg, dv in enumerate((-0.19, 0.19)):
+                self.rod(f'{name}_leg_{side}_{leg}', (x, v + 1.1 * dv, 0.016),
+                         (x, v + dv, 0.391), 0.014, 'powder_coat')
+            self.rod(f'{name}_rail_{side}', (x, v - 0.21, 0.023), (x, v + 0.21, 0.023), 0.014, 'powder_coat')
 
     def sofa(self, name, u, v, *, flip):
         self.prop_mesh(f'{name}_body', 'sofa_upholstered', u, v, 0, 'upholstery', angle=math.pi if flip else 0)
@@ -632,28 +635,31 @@ class _Layout:
                 self.rod(f'{name}_leg_{side}_{leg}', (u + du, v + dv, 0.016),
                          (u + 0.94 * du, v + 0.92 * dv, 0.19), 0.020, 'powder_coat')
 
+    def cafe_table(self, name, u, v):
+        self.prop_mesh(f'{name}_base', 'cafe_base', u, v, 0.022, 'steel')
+        self.cylinder(f'{name}_post', u, v, (0.034, 1.054), 0.039, 'steel')
+        self.prop_mesh(f'{name}_edge', 'cafe_edge', u, v, 1.056, 'powder_coat')
+        self.prop_mesh(f'{name}_top', 'cafe_top', u, v, 1.065, 'cafe_laminate')
+
+    def cafe_stool(self, name, x, y, *, facing):
+        c, s = math.cos(facing), math.sin(facing)
+        self.prop_mesh(f'{name}_base', 'stool_base', x, y, 0.022, 'steel', angle=facing)
+        self.prop_mesh(f'{name}_stem', 'stool_stem', x, y, 0.368, 'steel', angle=facing)
+        self.prop_mesh(f'{name}_footrest', 'stool_footrest', x + 0.095 * c, y + 0.095 * s,
+                       0.248, 'steel', angle=facing)
+        self.prop_mesh(f'{name}_seat', 'stool_seat', x, y, 0.721, 'stool_seat', angle=facing)
+        self.prop_mesh(f'{name}_lip', 'stool_lip', x - 0.147 * c, y - 0.147 * s,
+                       0.748, 'stool_seat', angle=facing)
+
     def cafe_seating(self, tables):
         for index, u in enumerate(tables):
             name, v = f'cafe_{index}', 2.27
-            self.prop_mesh(f'{name}_base', 'cafe_base', u, v, 0.022, 'steel')
-            self.cylinder(f'{name}_post', u, v, (0.034, 1.054), 0.039, 'steel')
-            self.prop_mesh(f'{name}_edge', 'cafe_edge', u, v, 1.056, 'powder_coat')
-            self.prop_mesh(f'{name}_top', 'cafe_top', u, v, 1.065, 'cafe_laminate')
+            self.cafe_table(name, u, v)
             # Diagonal seating preserves a gap between neighbouring sets of stools.
             for stool in range(4):
                 angle = (2 * stool + 1) * math.pi / 4
-                x = u + 0.54 * math.cos(angle)
-                y = v + 0.54 * math.sin(angle)
-                prefix = f'{name}_stool_{stool}'
-                facing = angle + math.pi
-                self.prop_mesh(f'{prefix}_base', 'stool_base', x, y, 0.022, 'steel', angle=facing)
-                self.prop_mesh(f'{prefix}_stem', 'stool_stem', x, y, 0.368, 'steel', angle=facing)
-                foot_x, foot_y = x - 0.095 * math.cos(angle), y - 0.095 * math.sin(angle)
-                self.prop_mesh(f'{prefix}_footrest', 'stool_footrest', foot_x, foot_y, 0.248, 'steel', angle=facing)
-                self.prop_mesh(f'{prefix}_seat', 'stool_seat', x, y, 0.721, 'stool_seat', angle=facing)
-                self.prop_mesh(f'{prefix}_lip', 'stool_lip',
-                               x + 0.147 * math.cos(angle), y + 0.147 * math.sin(angle),
-                               0.748, 'stool_seat', angle=facing)
+                self.cafe_stool(f'{name}_stool_{stool}', u + 0.54 * math.cos(angle), v + 0.54 * math.sin(angle),
+                                facing=angle + math.pi)
 
     def architecture(self):
         self.box('ceiling', (-7.14, 64), (-3.79, 0.86), (2.72, 2.88), 'ceiling', overhead=True)
@@ -711,6 +717,27 @@ class _Layout:
         right /= np.linalg.norm(right)
         up = np.cross(right, forward)
         ET.SubElement(self.world, 'camera', name=f'mf_{name}', pos=_values(*p), xyaxes=_values(*right, *up), fovy='54')
+
+
+def add_native_furniture(body, assets, asset, body_name, scan_group):
+    """Place a copy of the surveyed University furniture in the case."""
+    layout = _Layout(body, assets, 0.0, scan_group)
+    builders = {
+        'lounge_sofa': (layout.sofa, {'flip': False}),
+        'lounge_table': (layout.lounge_table, {}),
+        'cafe_table': (layout.cafe_table, {}),
+        'cafe_stool': (layout.cafe_stool, {'facing': 0.0}),
+    }
+    try:
+        build, options = builders[asset]
+    except KeyError:
+        raise ValueError(f'unknown University furniture asset {asset!r}') from None
+    build(body_name, 0.0, 0.0, **options)
+    for geom in body.findall('geom'):
+        collider = dict(geom.attrib, name=geom.get('name') + '_collision',
+                        group=str(scan_group), contype='1', conaffinity='1', rgba=SCAN_COLLIDER_RGBA)
+        collider.pop('material', None)
+        ET.SubElement(body, 'geom', collider)
 
 
 def add_mainfloor(tree: ET.ElementTree, spec: Path, scan_group: int) -> SurveyFit:

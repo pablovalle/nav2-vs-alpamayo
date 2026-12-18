@@ -28,9 +28,13 @@
   <exec_depend>rcpt_common</exec_depend>
   <!-- sim_nav.launch.py only -->
   <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>nav2_amcl</exec_depend>
+  <exec_depend>nav2_collision_monitor</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
   <exec_depend>turtlebot3_gazebo</exec_depend>
-  <!-- lio.launch.py only (Containerfile image) -->
+  <!-- lio.launch.py / High Fidelity odometry (Containerfile image) -->
   <exec_depend>rko_lio</exec_depend>
+  <exec_depend>point_lio</exec_depend>
   <exec_depend>fast_lio</exec_depend>
   <exec_depend>pointcloud_to_laserscan</exec_depend>
 

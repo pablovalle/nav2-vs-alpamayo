@@ -8,6 +8,7 @@ Decisions are logged with their reason, and go to telemetry/event: `wait` / `go_
 their closest approach), `excuse_me`, and `tracks` (every confirmed track, at most every `event_period_s`, and once when
 the last one goes)."""
 import math
+from collections import deque
 
 import rclpy
 from geometry_msgs.msg import Point
@@ -46,6 +47,12 @@ class PeopleTrackerNode(Node):
         self.declare_parameter('max_wait_s', YieldParams.max_wait_s)
         self.declare_parameter('static_margin_m', TrackerParams.static_margin_m)
         self.declare_parameter('event_period_s', 1.0)    # `tracks` events at most this often
+        self._timed_scans = self.declare_parameter('require_scan_tf', False).value
+        self._scan_age_s = float(self.declare_parameter('scan_stamp_timeout_s', .5).value)
+        if not math.isfinite(self._scan_age_s) or self._scan_age_s <= 0:
+            raise ValueError('scan_stamp_timeout_s must be positive')
+        self._scan_pending = deque()
+        self._last_scan_ns = None
         p = lambda n: self.get_parameter(n).value  # noqa: E731
         self._frame, self._base = p('map_frame'), p('base_frame')
         self._tracker_params = TrackerParams(static_margin_m=float(p('static_margin_m')))
@@ -67,6 +74,7 @@ class PeopleTrackerNode(Node):
         self.create_subscription(OccupancyGrid, 'map', self._on_map, LATCHED)
         self.create_subscription(Path, 'plan', self._on_plan, 10)
         self.create_subscription(LaserScan, 'scan', self._on_scan, qos_profile_sensor_data)
+        if self._timed_scans:self.create_timer(.02,self._drain_timed_scans)
         self._publish_wait(False, 'start')
         self.get_logger().info('people tracker ready' + ('' if p('enabled') else ' (waiting disabled)'))
 
@@ -87,6 +95,7 @@ class PeopleTrackerNode(Node):
         try:
             tf = self._tf.lookup_transform(self._frame, frame, stamp, timeout=Duration(seconds=0.05))
         except Exception:  # noqa: BLE001 - not at that stamp: take the latest
+            if self._timed_scans:return None
             try:
                 tf = self._tf.lookup_transform(self._frame, frame, Time())
             except Exception:  # noqa: BLE001 - no transform yet
@@ -95,6 +104,26 @@ class PeopleTrackerNode(Node):
         return t.translation.x, t.translation.y, _yaw(t.rotation)
 
     def _on_scan(self, msg: LaserScan):
+        if self._timed_scans:
+            self._scan_pending.append(msg)
+        else:self._consume_scan(msg)
+
+    def _drain_timed_scans(self):
+        now=self.get_clock().now().nanoseconds
+        expired=processed=False
+        while self._scan_pending:
+            msg=self._scan_pending[0];stamp=Time.from_msg(msg.header.stamp)
+            if now-stamp.nanoseconds > self._scan_age_s*1e9:
+                self._scan_pending.popleft();expired=True;continue
+            if not all(self._tf.can_transform(self._frame,frame,stamp)
+                       for frame in (msg.header.frame_id,self._base)):break
+            self._scan_pending.popleft();self._consume_scan(msg)
+            self._last_scan_ns=stamp.nanoseconds
+            processed=True
+        if not processed and (expired or (self._last_scan_ns is not None and now-self._last_scan_ns>self._scan_age_s*1e9)):
+            self._publish_wait(True,'scan transform timeout')
+
+    def _consume_scan(self, msg: LaserScan):
         stamp = Time.from_msg(msg.header.stamp)
         sensor = self._lookup(msg.header.frame_id, stamp)
         robot = self._lookup(self._base, stamp)

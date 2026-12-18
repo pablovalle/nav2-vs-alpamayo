@@ -222,9 +222,74 @@ class MujocoWorld:
             mujoco.mj_forward(self.model, self.data)
             raise ValueError('the obstacle would overlap the robot')
 
-    def raycast(self, origin, directions, hit_ids, distances, max_range):
-        mujoco.mj_multiRay(self.model, self.data, origin, directions.ravel(), self._ray_groups,
-                           True, -1, hit_ids, distances, len(directions), max_range)
+    def raycast(self, origin, directions, hit_ids, distances, max_range, *, exclude_robot=False):
+        # Match PhysX's environment-only ray queries. Filtering the first hit
+        # afterwards cannot recover a wall hidden by the sensor's own housing.
+        # Groups only filter the query; restore them before physics or rendering.
+        robot_ids=np.fromiter(self._robot_geoms,dtype=np.int32) if exclude_robot else np.empty(0,dtype=np.int32)
+        original=self.model.geom_group[robot_ids].copy()
+        if len(robot_ids):
+            unused=np.flatnonzero(self._ray_groups==0)
+            if not len(unused):raise RuntimeError('No excluded geometry group for environment-only sensor rays')
+            self.model.geom_group[robot_ids]=unused[0]
+        try:
+            mujoco.mj_multiRay(self.model, self.data, origin, directions.ravel(), self._ray_groups,
+                               True, -1, hit_ids, distances, len(directions), max_range)
+        finally:
+            self.model.geom_group[robot_ids]=original
+
+    def sensor_raycast(self, origin, directions, hit_ids, distances, max_range, robot):
+        """Environment rays remain occluded by collidable robot surfaces.
+
+        Closed emitter proxies have a bounded, declared optical aperture. Ray
+        materials are separate from visibility: transparent collision proxies
+        are still opaque. All model attributes are restored before stepping.
+        """
+        from rcpt_common.sensor_occlusion import APERTURE_M, aperture_hit
+        robot_ids=np.array(sorted(self._robot_geoms),dtype=np.int32)
+        groups=self.model.geom_group.copy()
+        materials=self.model.geom_matid.copy();rgba=self.model.geom_rgba.copy()
+        # Full 3D LiDAR uses physical environment surfaces, including the floor.
+        # Legacy planar scan/oracle groups are deliberately not reused here.
+        included,excluded=1,0
+        mask=np.zeros(6,dtype=np.uint8);mask[included]=1
+        collidable=(self.model.geom_contype!=0)|(self.model.geom_conaffinity!=0)
+        environment=collidable.copy();environment[robot_ids]=False
+        self.model.geom_group[:]=np.where(environment,included,excluded)
+        self.model.geom_matid[collidable]=-1;self.model.geom_rgba[collidable,3]=1.
+        try:
+            mujoco.mj_multiRay(self.model,self.data,origin,directions.ravel(),mask,True,-1,
+                hit_ids,distances,len(directions),max_range)
+        except BaseException:
+            self.model.geom_group[:]=groups;self.model.geom_matid[:]=materials;self.model.geom_rgba[:]=rgba
+            raise
+        self.model.geom_group[:]=excluded
+        self.model.geom_group[robot_ids[collidable[robot_ids]]]=included
+        apertures=blocked=0
+        try:
+            # mj_multiRay's body broad-phase missed near self-geometries in the
+            # asymmetric-body regression. Single rays test robot colliders only;
+            # the environment stays batched and the physical model is unchanged.
+            one=np.empty(1,dtype=np.int32)
+            for index,direction in enumerate(directions):
+                own=mujoco.mj_ray(self.model,self.data,origin,direction,mask,True,-1,one)
+                geom=int(one[0])
+                if geom<0:continue
+                name=self.model.geom(geom).name+'/'
+                if int(self.model.geom_type[geom])==7:name+=self.model.mesh(int(self.model.geom_dataid[geom])).name
+                if aperture_hit(robot,name,float(own)):
+                    own=mujoco.mj_ray(self.model,self.data,origin+APERTURE_M*direction,
+                        direction,mask,True,-1,one)
+                    geom=int(one[0]);own=own+APERTURE_M if own>=0 else -1.
+                    apertures+=1
+                if own>=0 and own<=max_range and (distances[index]<0 or own<distances[index]):
+                    hit_ids[index]=geom;distances[index]=-1.;blocked+=1
+            self.sensor_occlusion=dict(rays=len(directions),robot_blocked=blocked,
+                                       aperture_requeries=apertures,optical_aperture_m=APERTURE_M)
+        finally:
+            self.model.geom_group[:]=groups
+            self.model.geom_matid[:]=materials
+            self.model.geom_rgba[:]=rgba
 
     def scan(self) -> np.ndarray:
         x, y, yaw = self.pose

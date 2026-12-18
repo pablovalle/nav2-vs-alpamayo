@@ -78,6 +78,23 @@ class Observer(Node):
             and any(s.node_name=='nlu' for s in self.get_subscriptions_info_by_topic('/asr/transcript'))),100):
             raise RuntimeError('Simulator/controller/NLU readiness timeout; inspect launch.log')
         if launch.poll() is not None:raise RuntimeError('Launch exited; inspect launch.log')
+        if require_nav2:
+            from lifecycle_msgs.srv import GetState
+            for name in ('controller_server','planner_server','bt_navigator'):
+                client=self.create_client(GetState,'/'+name+'/get_state')
+                if not self.wait(client.service_is_ready,90):raise RuntimeError(name+' lifecycle service not ready')
+                deadline=time.monotonic()+90
+                while True:
+                    future=client.call_async(GetState.Request())
+                    answered=self.wait(future.done,min(10,max(0,deadline-time.monotonic())))
+                    if answered and future.result() is not None and future.result().current_state.label=='active':break
+                    if not answered:
+                        client.remove_pending_request(future)
+                        future.cancel()
+                    if time.monotonic()>deadline or launch.poll() is not None:
+                        raise RuntimeError(name+' did not activate; inspect localization and launch.log')
+                    self.wait(lambda:False,.1)
+                self.destroy_client(client)
         print('READY: simulator, map, Alpamayo and NLU' if not require_nav2 else 'READY: simulator, map, Nav2 and NLU',flush=True)
 
     def pose_msg(self,place,pose=None):
@@ -96,7 +113,42 @@ class Observer(Node):
     def say(self,text):
         msg=Transcript(text=text,language=self.language,confidence=1.0);msg.header.stamp=self.get_clock().now().to_msg();self.transcript.publish(msg)
 
-    def run_case(self,level,place,text='',replies=None):
+    def observe_after_action(self,goal=None):
+        # Evaluation only: never commands the robot or adjusts an oracle threshold.
+        if goal is None:
+            until=self.sim_time+2.
+            if not self.wait(lambda:self.sim_time>=until,60):
+                raise TimeoutError('Simulation clock did not advance during post-action observation')
+            return {'status':'OBSERVED_FIXED_WINDOW','duration_sim_s':2.}
+        import numpy as np
+        from rcpt_common.metamorphic.executor import DEFAULT_CHECKS
+        from rcpt_common.metamorphic.oracles import goal_completion
+        began=self.sim_time;deadline=getattr(self,'task_deadline',None) or began+30.
+        checks={key:DEFAULT_CHECKS[key] for key in ('goal_tolerance_m','goal_yaw_tolerance_deg','settle_s','settle_drift_m')}
+        checks['deadline_s']=max(0.,deadline-began)
+        samples=[];last=None
+        while self.sim_time<=deadline+1e-8:
+            if self.pose is not None and (not samples or self.sim_time>samples[-1][0]):
+                samples.append((self.sim_time,*self.pose))
+            if len(samples)>1:
+                rows=np.array(samples)
+                last=goal_completion(rows[:,0]-began,rows[:,1:],goal,checks)
+                if last['status']=='PASS':
+                    return {'status':'STABILIZATION_DEMONSTRATED','duration_sim_s':self.sim_time-began,'oracle':last}
+            if self.sim_time>=deadline-1e-8:
+                return {'status':'CRITERION_NOT_MET','duration_sim_s':self.sim_time-began,'oracle':last}
+            until=min(deadline,self.sim_time+.1)
+            try:
+                progressed=self.wait(lambda:self.sim_time>=until,60)
+            except TimeoutError:
+                if self.sim_time>=deadline:
+                    return {'status':'CRITERION_NOT_MET','duration_sim_s':self.sim_time-began,'oracle':last}
+                return {'status':'INSUFFICIENT_OBSERVATION','duration_sim_s':self.sim_time-began,'oracle':last}
+            if not progressed:
+                return {'status':'INSUFFICIENT_OBSERVATION','duration_sim_s':self.sim_time-began,'oracle':last}
+        return {'status':'CRITERION_NOT_MET','duration_sim_s':self.sim_time-began,'oracle':last}
+
+    def run_case(self,level,place,text='',replies=None,action_timeout_s=240):
         self.raw=self.safe=None;self.said=[];self.plans=[];old=set(self.status);initial=self.pose;contacts=self.contacts
         t0=time.monotonic();sim0=self.sim_time;report=dict(level=level,destination=place,initial=list(initial))
         try:
@@ -116,9 +168,9 @@ class Observer(Node):
             _,selected=min(available);target=candidates[selected];goal=self.pose_msg(place,target)
             report.update(candidate=selected,path_lengths_m=costs,goal=list(target),path_poses=len(plans[selected]))
             if level=='coordinates':
-                result=self.action(self.nav,NavigateToPose.Goal(pose=goal));status=result.status;success=status==4
+                result=self.action(self.nav,NavigateToPose.Goal(pose=goal),action_timeout_s);status=result.status;success=status==4
             elif level=='semantic':
-                result=self.action(self.escort,Escort.Goal(destination=place));status=result.status;success=status==4 and result.result.success
+                result=self.action(self.escort,Escort.Goal(destination=place),action_timeout_s);status=result.status;success=status==4 and result.result.success
             else:
                 request=text or TRANSLATED.get(self.language,TEXT)[place]
                 first=len(self.safe_history);self.say(request)
@@ -131,9 +183,12 @@ class Observer(Node):
                     if not self.wait(lambda:len(self.said)>count or any(m.action=='escort' and m.destination==place for m in self.safe_history[index:]),10):raise RuntimeError('No clarification result')
                 if not self.wait(lambda:any(m.action=='escort' and m.destination==place for m in self.safe_history[first:]),10):raise RuntimeError('Wrong or unresolved semantic interpretation; supply --reply for choices')
                 report['intents']=[dict(action=m.action,destination=m.destination,source=m.source,text=m.raw_text) for m in self.safe_history[first:]]
-                if not self.wait(lambda:any(k not in old and v in [4,5,6] for k,v in self.status.items()),240):raise TimeoutError('Language escort timeout')
+                if not self.wait(lambda:any(k not in old and v in [4,5,6] for k,v in self.status.items()),action_timeout_s):raise TimeoutError('Language escort wall-time timeout')
                 status=next(v for k,v in self.status.items() if k not in old and v in [4,5,6]);success=status==4
-            self.wait(lambda:False,2)
+            terminal=self.sim_time
+            stabilization=self.observe_after_action(goal=target)
+            report['stabilization_observation']=stabilization
+            report.update(action_terminal_sim_s=terminal,post_action_observation_sim_s=self.sim_time-terminal)
             x,y,yaw=target;dist=math.dist(self.pose[:2],[x,y]);angle=math.remainder(self.pose[2]-yaw,math.tau)
             report.update(status=status,success=success,final=list(self.pose),distance_m=dist,yaw_error_rad=angle,
                           nonfloor_contact_steps=self.contacts-contacts,wall_s=time.monotonic()-t0,sim_s=self.sim_time-sim0,

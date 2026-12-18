@@ -284,6 +284,9 @@ def main(argv=None):
     parser.add_argument('--docker-workspace', type=Path, help=argparse.SUPPRESS)
     parser.add_argument('--output-dir', type=Path, help=argparse.SUPPRESS)
     parser.add_argument('--g1-root', type=Path, help=argparse.SUPPRESS)
+    parser.add_argument('--fidelity', choices=('legacy', 'low', 'high'))
+    parser.add_argument('--fidelity-config', default='')
+    parser.add_argument('--sensor-seed', type=int)
     args = parser.parse_args(argv)
     workspace = args.docker_workspace or Path.cwd()
     try:
@@ -294,6 +297,20 @@ def main(argv=None):
             if not path.is_file():
                 raise ValueError(f'expected a JSON file at {path}')
         config = load_config(args.config)
+        overrides = {}
+        if args.fidelity is not None:
+            overrides['fidelity'] = args.fidelity
+            overrides['localization_mode'] = 'legacy'
+        if args.fidelity_config:
+            overrides['fidelity_config'] = args.fidelity_config
+        if args.sensor_seed is not None:
+            if args.sensor_seed < 0:
+                raise ValueError('--sensor-seed must be a nonnegative integer')
+            overrides['sensor_seed'] = args.sensor_seed
+        if overrides:
+            from rcpt_common.fidelity import resolve_fidelity
+            config = replace(config, **overrides)
+            resolve_fidelity(config.fidelity, config.robot, localization_mode=config.localization_mode)
         output = (args.output_dir or workspace / Path(config.output_dir).expanduser()).resolve()
         assets = (args.g1_root or workspace / Path(config.g1_root).expanduser()).resolve() if config.robot == 'g1' else None
         if args.docker_workspace:

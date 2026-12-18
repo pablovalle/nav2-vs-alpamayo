@@ -172,7 +172,7 @@ window.PAPER_DATA = {
         subtitle: "2 legged robots",
         chips: ["Unitree G1 humanoid", "Unitree Go2 quadruped"],
         note:
-          "G1: 1.32 m tall, footprint radius 0.34 m, RL walking policy, default head camera 1.18 m at −10° pitch, 87.2° HFOV, 320×240. Go2: 0.40 m tall, footprint radius 0.36 m, camera ≈0.38 m high, 57.8° HFOV, 320×240."
+          "G1: 1.32 m tall, footprint radius 0.34 m, RL walking policy, default head camera 1.18 m at −10° pitch, 320×240; executed HFOV 87.2° in IsaacSim and 57.8° in MuJoCo (MuJoCo default 45° vertical FOV). Go2: 0.40 m tall, footprint radius 0.36 m, camera ≈0.38 m high, 320×240; executed HFOV 57.8° in MuJoCo and 87.2° in IsaacSim."
       },
       {
         index: "03",
@@ -546,8 +546,8 @@ window.PAPER_DATA = {
         name: "normal (baseline)",
         image: "assets/img/fig4a_camera_normal.png",
         figureRef: "Fig. 4(a)",
-        geometry: "1.18 m · −10.0° pitch · HFOV 87.2° · VFOV 71.1° · 320×240 (4:3)",
-        geometryShort: "1.18 m · −10° · 87.2° HFOV · 320×240",
+        geometry: "1.18 m · −10.0° pitch · HFOV 87.2° (IsaacSim) / 57.8° (MuJoCo) · 320×240 (4:3)",
+        geometryShort: "1.18 m · −10° · 87.2° (IsaacSim) / 57.8° (MuJoCo) HFOV · 320×240",
         passPct: 8.3,
         pass: "8.3 (5)",
         arr: "18.3 (11)",
@@ -562,7 +562,7 @@ window.PAPER_DATA = {
         jerk: 3.69,
         osc: 1.81,
         color: "#d93829",
-        note: "Baseline head-mounted RGB camera on the Unitree G1."
+        note: "Baseline head-mounted RGB camera on the Unitree G1. Executed HFOV: 87.2° in IsaacSim, 57.8° in MuJoCo (default 45° vertical FOV at 320×240)."
       },
       {
         id: "tilted_up",
@@ -618,8 +618,8 @@ window.PAPER_DATA = {
         name: "alpamayo_benchmark",
         image: "assets/img/fig4d_camera_alpamayo_benchmark.png",
         figureRef: "Fig. 4(d)",
-        geometry: "0.88 m · 0.0° pitch · HFOV 120.0° · VFOV 120.0° · 720×720 (1:1)",
-        geometryShort: "0.88 m · 0° · 120.0° HFOV · 720×720",
+        geometry: "0.88 m · 0.0° pitch · HFOV 120.0° · VFOV 120.0° · 512×512 (1:1, as executed)",
+        geometryShort: "0.88 m · 0° · 120.0° HFOV · 512×512",
         passPct: 43.3,
         pass: "43.3 (26)",
         arr: "56.7 (34)",
@@ -634,7 +634,7 @@ window.PAPER_DATA = {
         jerk: 3.46,
         osc: 1.2,
         color: "#16894b",
-        note: "Matched to Alpamayo's benchmark setup: PASS jumps 8.3% → 43.3% (5 → 26)."
+        note: "Matched to Alpamayo's benchmark setup: PASS jumps 8.3% → 43.3% (5 → 26). Archived 540-run configuration = 512×512 (1:1); the paper PDF / Table 2 and the post-run patched code list 720×720."
       }
     ],
     captionFig4:
@@ -846,14 +846,14 @@ window.PAPER_DATA = {
     steps: [
       {
         number: "01",
-        title: "Verify paper tables (5 s)",
-        description: "Clone the repository and run the zero-dependency verification script against the archived 540-run CSVs.",
+        title: "Verify tables & trajectories (5 s)",
+        description: "Clone the repository and run the zero-dependency verification script against all 540 archived CSVs and 540 bundled 10 Hz trajectories — every table metric, including Falls and OSR(R).",
         command: "git clone https://github.com/pablovalle/nav2-vs-alpamayo.git && cd nav2-vs-alpamayo && python3 scripts/verify_paper_tables.py"
       },
       {
         number: "02",
         title: "Launch via Docker Compose",
-        description: "Prepare the environment file and bring up the ROS 2 + MuJoCo / IsaacSim + Alpamayo containers.",
+        description: "Prepare the environment file and bring up the self-contained ROS 2 + MuJoCo / IsaacSim + Alpamayo stack, including high-fidelity Nav2 localization.",
         command: "cp docker/.env.example docker/.env && docker compose -f docker/compose.yaml up --build"
       },
       {
@@ -863,10 +863,62 @@ window.PAPER_DATA = {
         command: "docker compose -f docker/compose.yaml run --rm --entrypoint bash experiment"
       }
     ],
+    artifacts: [
+      {
+        id: "trajectories",
+        eyebrow: "Dataset · Trajectories & Verification",
+        title: "540 / 540 trajectories bundled",
+        stat: "1.05M samples · 10 .tar.xz archives",
+        body:
+          "Every curated paper run ships its 10 Hz trajectory (sim_time_s, x_m, y_m, yaw_rad) inside data/paper_540_trajectories/ with MANIFEST_PAPER_540.csv and canonical goal poses. verify_paper_tables.py recomputes 100% of the published values directly from raw data — 404 assertions, exit code 0.",
+        bullets: [
+          "540/540 runs · 1,054,652 samples · 22.7 MB compressed (all archives < 5 MB)",
+          "All table metrics recomputed, including Falls (18/18 status=ERROR, log-confirmed) and OSR(R) (21/21 at R = 0.6–5.0 m)",
+          "Canonical map goal poses and manifest SHA-256 digests verified in memory"
+        ],
+        href: "https://github.com/pablovalle/nav2-vs-alpamayo/tree/main/data/paper_540_trajectories",
+        linkLabel: "Open trajectory dataset"
+      },
+      {
+        id: "stack",
+        eyebrow: "Replication · Simulation Stack",
+        title: "Self-contained high-fidelity stack",
+        stat: "--fidelity high · 3 prebuilt SLAM maps",
+        body:
+          "The Docker image vendors the complete ROS 2 + MuJoCo + IsaacSim + Alpamayo stack. Nav2 runs its paper configuration with --fidelity high: simulated LiDAR/IMU error and occlusion, RKO-LIO + SLAM Toolbox for G1, Point-LIO + AMCL for Go2, and all prebuilt localization maps.",
+        bullets: [
+          "G1: Mid-360 simulation → RKO-LIO → 2D scan → SLAM Toolbox localization",
+          "Go2: L1 simulation → Point-LIO → 2D scans → AMCL (operator prior)",
+          "3 bundled SLAM maps: university_localization/g1, hall_mu_localization/g1, hall_mu_localization/go2",
+          "Ground truth restricted to evaluation; localization readiness gate and supervisor halts"
+        ],
+        href: "https://github.com/pablovalle/nav2-vs-alpamayo",
+        linkLabel: "Inspect replication package"
+      },
+      {
+        id: "zenodo",
+        eyebrow: "Archive · Raw Videos & Telemetry",
+        title: "540-run Zenodo archive",
+        stat: "20.99 GB · 527 finalized MP4s + 13 partial",
+        body:
+          "The companion Zenodo record preserves all raw simulation artifacts for the 540 curated paper runs: byte-for-byte MP4 videos, simulator logs, trajectories, Nav2 fidelity telemetry and source metadata with SHA-256 checksums.",
+        bullets: [
+          "527 finalized MP4s + 13 unfinalized .part.mp4 = 540/540 paper runs accounted for",
+          "540 raw simulator logs (including all 18 fall events) and 120 Nav2 fidelity telemetry bundles",
+          "10 trajectory archives, metadata tarballs, MANIFEST_PAPER_540.csv and SHA256SUMS.txt"
+        ],
+        hrefFallback: "https://github.com/pablovalle/nav2-vs-alpamayo/blob/main/data/ZENODO_ARCHIVE.md",
+        linkLabel: "Open Zenodo archive",
+        linkLabelFallback: "Archive notes · DOI pending"
+      }
+    ],
     facts: [
       "540 closed-loop runs: 360 default-camera + 180 G1 camera-configuration runs",
-      "Every episode logs 10 Hz ground-truth trajectories, metrics, logs and videos",
-      "Hardware reference: Ubuntu 24.04.5 · AMD EPYC 7773X (48 logical CPUs) · 251 GiB RAM · 2× NVIDIA RTX A6000 48 GB",
+      "540/540 10 Hz trajectories bundled in data/paper_540_trajectories/ (1,054,652 samples)",
+      "verify_paper_tables.py asserts all 404 checks: every table metric incl. Falls (18/18) and OSR(R) (21/21)",
+      "High-fidelity Nav2 (--fidelity high): RKO-LIO + SLAM Toolbox (G1), Point-LIO + AMCL (Go2), 3 prebuilt SLAM maps",
+      "Raw videos, logs & telemetry (20.99 GB, 540/540 runs) archived on Zenodo",
+      "Hardware reference: Ubuntu 24.04.5 · AMD EPYC 7773X · 251 GiB RAM · 2× NVIDIA RTX A6000 48 GB",
       "ROS 2 Humble · Python 3.12 · PyTorch 2.8.0 · CUDA 12.8 · deterministic seeds"
     ]
   },

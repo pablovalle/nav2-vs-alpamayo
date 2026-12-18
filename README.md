@@ -26,6 +26,7 @@
     <!-- Replace #citation--license with the paper PDF / arXiv URL once published. -->
     <a href="#citation--license"><img src="https://img.shields.io/badge/Paper-Coming_Soon-B31B1B?style=flat-square" alt="Paper (Coming Soon)"></a>
     <a href="data/paper_540"><img src="https://img.shields.io/badge/Dataset-540_Runs-FFD21E?style=flat-square" alt="Dataset · 540 Runs"></a>
+    <a href="#raw-videos--telemetry-zenodo"><img src="https://img.shields.io/badge/Raw_Videos_%26_Telemetry-Zenodo_(20.99_GB)-A6CE39?style=flat-square" alt="Raw Videos & Telemetry · Zenodo Archive"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-287745?style=flat-square" alt="License · MIT"></a>
   </p>
   <p>
@@ -57,9 +58,9 @@ Three paths, from fastest to full reproduction.
 git clone https://github.com/pablovalle/nav2-vs-alpamayo.git
 cd nav2-vs-alpamayo && python3 scripts/verify_paper_tables.py
 ```
-Outputs `OK: all 333 recomputable assertions match the published paper tables.` (exit code `0`). Both local analysis scripts are pure Python 3 standard library with zero `pip install` requirements:
+Outputs `OK: all 404 recomputable assertions match the published paper tables.` (exit code `0`). Both local analysis scripts are pure Python 3 standard library with zero `pip install` requirements:
 
-- `scripts/verify_paper_tables.py` — recomputes the 333 published assertions.
+- `scripts/verify_paper_tables.py` — recomputes **100% of the published tables directly from raw data**: 404 assertions covering all Tables 3–8, **Falls (18/18, `status == "ERROR"` 1:1 with log-confirmed fall events)**, and **OSR(R) (21/21 from the 540 bundled 10 Hz trajectories + canonical map goal poses)**. Trajectories are loaded in memory from `data/paper_540_trajectories/*.tar.xz` (no temp extraction clutter).
 - `scripts/generate_paper_report.py` — builds Markdown + CSV summary reports from campaign outputs: `python3 scripts/generate_paper_report.py --inputs data/source/campaign_v2/g1 data/source/campaign_v2/go2 --output-dir /tmp/report`.
 
 ### Option B — Run Full Closed-Loop Simulations via Docker Compose (Automated)
@@ -96,6 +97,8 @@ docker compose -f docker/compose.yaml up --build
 `experiment` waits for the `alpamayo` service to become healthy, then runs the 360-run default-camera pilot (`--stage pilot`). Optional preflight: `docker compose -f docker/compose.yaml run --rm --no-deps experiment check-isaac`.
 
 Logs stream in the foreground; `Ctrl-C` stops cleanly and the run is resumable with `docker compose -f docker/compose.yaml up -d experiment`. Host outputs land in `docker/results/pilot/`: `runs.csv`, `trajectories/`, `logs/`, `videos/`. Full GPU splits and troubleshooting are in [`docker/README.md`](docker/README.md).
+
+**High-fidelity Nav2 replication:** the image bundles the complete sensor-based Nav2 localization stack used for the 120 paper Nav2 runs — `--fidelity high` with simulated LiDAR/IMU errors and occlusion, **RKO-LIO + SLAM Toolbox** (G1), **Point-LIO + AMCL** (Go2), and **3 prebuilt SLAM maps** (`university_localization/g1`, `hall_mu_localization/g1`, `hall_mu_localization/go2`). All sources, build scripts, configs, and maps are vendored under `workspace/`.
 
 ### Option C — Execute Interactively Inside the Docker Container
 Start Alpamayo, then open a one-off shell in the `experiment` service (or attach to a running container):
@@ -183,8 +186,8 @@ With `--stage full` the directory is `/results/full/runs.csv`; the full campaign
 ## Repository Structure
 ```text
 assets/        README teaser, environment and camera figures
-data/          paper_540/ analysis CSVs (540 runs), source/ provenance, DATA_DICTIONARY.md
-docker/        ROS 2 + MuJoCo + Isaac Sim + Alpamayo container stack (README.md)
+data/          paper_540/ analysis CSVs (540 runs), paper_540_trajectories/ 10 Hz trajectories (540 runs in 10 .tar.xz + MANIFEST), source/ provenance, ZENODO_ARCHIVE.md, DATA_DICTIONARY.md
+docker/        ROS 2 + MuJoCo + Isaac Sim + Alpamayo container stack incl. high-fidelity Nav2 (README.md)
 docs/          GitHub Pages project website source
 scripts/       local stdlib checks/reports + in-container runner/analysis scripts and campaign driver
 suites/        frozen routes, S0–S4 scenarios, and destination catalogs
@@ -207,10 +210,12 @@ RESULTS.md     full detailed Tables 3–8 and RQ1–RQ4 findings
 | **Shield** (120 paired runs) | — | 6.7% → **4.2%** | COLL 70.8% → **75.8%** | Falls 5 → 9, contact 17.8 → 24.1 s |
 | **Benchmark camera** (G1, 60 runs) | **70.0%** / 6.7% | 8.3% → **43.3%** | — | Still below Nav2 (70.0%) |
 
-Full detailed **Tables 3–8**, metric definitions, paired-case analyses, and RQ1–RQ4 findings are in [`RESULTS.md`](RESULTS.md). `Falls` and `OSR` are telemetry/trajectory metrics reported from the paper; every other value is asserted by [`scripts/verify_paper_tables.py`](scripts/verify_paper_tables.py).
+Full detailed **Tables 3–8**, metric definitions, paired-case analyses, and RQ1–RQ4 findings are in [`RESULTS.md`](RESULTS.md). Every published value — including **Falls** (18/18, `status == "ERROR"` log-confirmed) and **OSR(R)** (21/21 from the bundled 10 Hz trajectories and canonical goal poses) — is directly recomputed and asserted by [`scripts/verify_paper_tables.py`](scripts/verify_paper_tables.py) (404 assertions, exit `0`).
 
 ## Dataset & Scenarios
-`data/paper_540/` contains the exact 540-run analysis dataset (9 CSVs, 49 columns): `default_camera/` (360 runs) and `camera_ablation/` (180 G1 runs). `data/source/` preserves frozen archival splits; see [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md) for the column dictionary, curation recipe, closed-loop protocol, and provenance.
+`data/paper_540/` contains the exact 540-run analysis dataset (9 CSVs, 49 columns): `default_camera/` (360 runs) and `camera_ablation/` (180 G1 runs). `data/paper_540_trajectories/` bundles **540/540 10 Hz trajectories** (`sim_time_s,x_m,y_m,yaw_rad`, 1,054,652 samples across 10 `.tar.xz` archives totaling 22.7 MB, each < 5 MB) plus `MANIFEST_PAPER_540.csv` and `canonical_goal_poses.json`. `data/source/` preserves frozen archival splits; `data/ZENODO_ARCHIVE.md` documents the 20.99 GB raw video/telemetry record. See [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md) for the column dictionary, curation recipe, closed-loop protocol, and provenance.
+
+**Camera specs (as executed in the 540 archived runs):** `alpamayo_benchmark` = **512×512 (1:1)**, HFOV 120° (the paper PDF / Table 2 lists 720×720); G1 `normal` = 320×240 with executed HFOV **87.2° IsaacSim / 57.8° MuJoCo** (default 45° vertical FOV); Go2 default camera = 320×240 with executed HFOV **57.8° MuJoCo / 87.2° IsaacSim**; `tilted_up` and `alpamayo_g1_d455` = 640×360, HFOV 90° (both simulators).
 
 <p align="center">
   <img src="assets/g1_mainfloor.webp" width="48%" alt="Unitree G1 humanoid in uni_mainfloor">
@@ -233,6 +238,21 @@ The frozen suite in `suites/` spans 70 directed routes across two reconstructed 
 | `S2` | Chicane | Two staggered furniture obstacles forcing an S-curve maneuver. |
 | `S3` | Low/slim profile | Low coffee table (42.6 cm) or slim queue post. |
 | `S4` | Partial blockage | Two obstacles partially blocking the centerline, requiring a wider detour. |
+
+## Raw Videos & Telemetry (Zenodo)
+A companion Zenodo record preserves all raw simulation artifacts for the **540 curated paper runs** (~**20.99 GB**; byte-for-byte videos, no re-encoding), documented in [`data/ZENODO_ARCHIVE.md`](data/ZENODO_ARCHIVE.md):
+
+| Artifact | Coverage | Notes |
+|---|---:|---|
+| Finalized MP4 videos | 527 | Valid ISO-BMFF MP4s (20.30 GB payload), uncompressed `.tar` parts |
+| Unfinalized `.part.mp4` recordings | 13 | Included transparently (not playable finalized videos) |
+| **Total paper-run video accounting** | **540 / 540** | 527 finalized + 13 partial = every curated paper run |
+| Per-run simulator logs | 540 / 540 | Raw logs including all 18/18 fall events |
+| Nav2 fidelity telemetry | 120 / 120 | 780 per-run fidelity files for the 60 Go2 + 60 G1 Nav2 runs |
+| 10 Hz trajectories | 540 / 540 | Also bundled in this repository under `data/paper_540_trajectories/` |
+| Metadata + manifest | 12 pilot dirs | `MANIFEST_PAPER_540.csv`, `SHA256SUMS.txt`, source metadata tarball |
+
+**Zenodo DOI / URL:** will be linked here and via `zenodoUrl` in [`docs/site-config.js`](docs/site-config.js) once the record is published. Until then, [`data/ZENODO_ARCHIVE.md`](data/ZENODO_ARCHIVE.md) provides the full file inventory, member naming, per-run SHA-256 mapping, and `sha256sum -c SHA256SUMS.txt` verification instructions.
 
 ## Citation & License
 ```bibtex

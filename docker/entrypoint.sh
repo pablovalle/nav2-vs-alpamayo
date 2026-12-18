@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
+export FASTRTPS_DEFAULT_PROFILES_FILE="${FASTRTPS_DEFAULT_PROFILES_FILE:-/opt/receptionist/deploy/nav2_vs_alpamayo/fastdds_udp.xml}"
+export ROS_LOCALHOST_ONLY="${ROS_LOCALHOST_ONLY:-0}"
+
 source "$CONDA_ROOT/etc/profile.d/conda.sh"
 conda activate receptionist-isaacsim
 

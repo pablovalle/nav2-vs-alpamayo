@@ -29,6 +29,11 @@ class RunConfig:
     safety_shield: bool = False
     alpamayo_url: str = ''
     alpamayo_model: str = 'nvidia/Alpamayo2-Edge-Robotics'
+    fidelity: str = 'legacy'
+    localization_mode: str = 'legacy'
+    fidelity_config: str = ''
+    sensor_seed: int = 0
+    record_sensors: bool = False
 
 
 @dataclass(frozen=True)
@@ -42,6 +47,7 @@ class Obstacle:
     yaw_deg: float = 0.0
     width_m: float | None = None
     depth_m: float | None = None
+    asset: str | None = None
 
 
 @dataclass(frozen=True)
@@ -163,16 +169,22 @@ def _identifier(value, field):
 def load_config(path: Path) -> RunConfig:
     data = _object(_read_json(path), 'config', RunConfig.__dataclass_fields__)
     config = RunConfig(**data)
+    from rcpt_common.fidelity import FIDELITY_LEVELS, MODES, resolve_fidelity
     options = (
         ('robot', ('planar', 'g1', 'go2')),
         ('nlu_backend', ('llama_server', 'llama_letters', 'llama_cached', 'llama_generic', 'rule')),
         ('video', ('off', 'failures', 'all')),
         ('controller', ('nav2', 'alpamayo')),
+        ('fidelity', FIDELITY_LEVELS),
+        ('localization_mode', MODES),
     )
     for key, choices in options:
         if getattr(config, key) not in choices:
             raise ValueError(f"config.{key} must be one of {', '.join(choices)}")
-    for key in ('record_trajectory', 'depth_camera', 'safety_shield'):
+    if type(config.sensor_seed) is not int or config.sensor_seed < 0:
+        raise ValueError('config.sensor_seed must be a nonnegative integer')
+    resolve_fidelity(config.fidelity, config.robot, localization_mode=config.localization_mode)
+    for key in ('record_trajectory', 'depth_camera', 'safety_shield', 'record_sensors'):
         if type(getattr(config, key)) is not bool:
             raise ValueError(f'config.{key} must be a boolean')
     for key in ('llama_url', 'output_dir', 'alpamayo_model'):
@@ -227,7 +239,7 @@ def parse_objects(value, field='objects') -> tuple[Obstacle, ...]:
     for index, item in enumerate(value):
         location = f'{field}[{index}]'
         data = _object(item, location, ('x_m', 'y_m', 'radius_m', 'height_m', 'type', 'id', 'yaw_deg',
-                                        'width_m', 'depth_m'))
+                                        'width_m', 'depth_m', 'asset'))
         x = _number(data.get('x_m'), f'{location}.x_m')
         y = _number(data.get('y_m'), f'{location}.y_m')
         kind = _text(data.get('type', 'cylinder'), f'{location}.type')
@@ -250,7 +262,8 @@ def parse_objects(value, field='objects') -> tuple[Obstacle, ...]:
         else:
             raise ValueError(f'{location}.type: unknown object type {kind!r}')
         height = _positive(data.get('height_m', default_height), f'{location}.height_m')
-        obj = Obstacle(x, y, radius, height, kind, name, yaw, width, depth)
+        asset = _identifier(data['asset'], f'{location}.asset') if data.get('asset') is not None else None
+        obj = Obstacle(x, y, radius, height, kind, name, yaw, width, depth, asset)
         key = object_id(obj, index).casefold()
         if key in ids:
             raise ValueError(f'{location}.id is duplicated')

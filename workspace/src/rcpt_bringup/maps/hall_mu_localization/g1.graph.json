@@ -1,0 +1,52 @@
+{
+  "source_run": "Independent synthetic Mid360 survey in empty hall, fixed heading, local scan ICP with nominal motor command, seed 285",
+  "source_bags": {
+    "measurements_0.db3": "a2f892b4084edaffc3837b69acb54fc4f72cd6ffeb3a4f6401f0e7b750031c57"
+  },
+  "robot": "g1",
+  "scenario": "hall_mu",
+  "operator_anchor": [
+    15.0,
+    6.0,
+    0.0
+  ],
+  "anchor_source": "single planned survey anchor, fixed-heading virtual scanner, odometry from scan ICP",
+  "replay_topics": {
+    "/tf": 873,
+    "/tf_static": 0,
+    "/localization/scan": 291
+  },
+  "replay_tf_edges": [
+    [
+      "odom",
+      "base_footprint"
+    ]
+  ],
+  "truth_replayed": false,
+  "amcl_replayed": false,
+  "graph_prior": "Shared offline survey map for G1 in both simulators. The university graph is the original branch resource.",
+  "coverage": "Independent gantry route, not a physical robot traversal or benchmark run",
+  "source_commit": "4f38fd0cabd4ac8e602acb7a81746765819544c1",
+  "build_script_sha256": "63dd10f9eb8559a240725c96eff2eba162fae7813fc0af34c6f25c54114d5759",
+  "slam_version": "2.6.10",
+  "site": "hall_mu",
+  "resources_sha256": {
+    ".posegraph": "c5d85585cf1e0acff82da836e8692ea472cf5fdfd33218ce1edd61708cdd1ef4",
+    ".data": "6251b2a02cf8f50bed6383b2f2348699ccfde233102ebe64c941ee50e82d640f"
+  },
+  "mapping_result": {
+    "success": true,
+    "processed_poses": 288,
+    "first_pose_anchor_error_m": 0.0,
+    "resources_sha256": {
+      "graph.data": "6251b2a02cf8f50bed6383b2f2348699ccfde233102ebe64c941ee50e82d640f",
+      "graph.posegraph": "c5d85585cf1e0acff82da836e8692ea472cf5fdfd33218ce1edd61708cdd1ef4"
+    },
+    "known_cells": 174509,
+    "map_dimensions": [
+      592,
+      363
+    ]
+  },
+  "model_revision": "Supplemental G1 map from an independent virtual Mid360 survey of the unoccupied MuJoCo hall. No robot traversal. ICP translation odometry on a fixed-heading rail. No benchmark or simulator pose stream replayed."
+}

@@ -25,7 +25,7 @@ ALLOWED_ORACLE_KEYS = {
     "max_contact_steps",
     "required_pedestrian_completions",
 }
-ALLOWED_OBJECT_KEYS = {"x_m", "y_m", "radius_m", "height_m", "type", "id", "yaw_deg", "width_m", "depth_m"}
+ALLOWED_OBJECT_KEYS = {"x_m", "y_m", "radius_m", "height_m", "type", "id", "yaw_deg", "width_m", "depth_m", "asset"}
 ALLOWED_SIM_TYPES = {"cylinder", "chair", "table", "bin", "box"}
 
 
@@ -71,6 +71,7 @@ def test_source_counts_symmetry_and_feasibility(env_key, expected_zones, expecte
             assert case["objects"] == []
         else:
             assert len(case["objects"]) == (2 if meta["scenario_id"] in {"S2", "S4"} else 1)
+            assert [obj["asset"] for obj in case["objects"]] == [obj["asset"] for obj in meta["objects"]]
             for obj in case["objects"]:
                 assert obj["id"].startswith(meta["scenario_id"].lower() + "-")
                 assert set(obj.keys()) <= ALLOWED_OBJECT_KEYS

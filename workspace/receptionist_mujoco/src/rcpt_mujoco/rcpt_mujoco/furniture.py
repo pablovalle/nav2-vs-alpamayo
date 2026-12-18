@@ -1,5 +1,6 @@
-"""Furniture dimensions and MuJoCo geometry shared by both simulators."""
+"""Native MuJoCo furniture and generic case obstacles."""
 
+from copy import deepcopy
 import math
 import xml.etree.ElementTree as ET
 
@@ -10,19 +11,84 @@ FURNITURE_SIZES = {
     'box': (0.46, 0.36, 0.55),
 }
 OBJECT_BODY_PREFIX = 'case_object_'
+# MuJoCo's ray queries skip geoms with exactly zero opacity.
+SCAN_COLLIDER_RGBA = '0 0 0 0.001'
+HALL_ASSETS = {
+    'hall_recycling_bin': 'recycling_bin_red',
+    'hall_chair': 'chair',
+    'hall_armchair': 'armchair',
+    'hall_round_table': 'round_table',
+    'hall_queue_post': 'queue_post',
+}
 
 
 def object_id(obj, index):
     return obj.id or f'object-{index + 1:02d}'
 
 
-def add_objects(worldbody, objects, scan_group, *, architectural_finishes=False):
+def _hall_furniture(body, assets, hall_root, asset, scan_group):
+    """Load an environment MJCF archetype and its required materials and meshes."""
+    try:
+        name = HALL_ASSETS[asset]
+    except KeyError:
+        raise ValueError(f'unknown Mu Hall furniture asset {asset!r}') from None
+    archetype = ET.parse(hall_root / 'assets' / 'objects' / f'{name}.xml').getroot().find('body')
+    definitions = {}
+    registered = set()
+    if assets is not None:
+        for filename in ('materials.xml', 'meshes.xml'):
+            source = ET.parse(hall_root / 'scene' / filename).getroot().find('asset')
+            definitions.update({(element.tag, element.get('name')): element for element in source})
+        registered = {(element.tag, element.get('name')) for element in assets}
+
+    def import_asset(kind, identifier):
+        if assets is None:
+            return
+        key = kind, identifier
+        if key in registered:
+            return
+        definition = deepcopy(definitions[key])
+        if kind == 'material' and (texture := definition.get('texture')):
+            import_asset('texture', texture)
+        if file := definition.get('file'):
+            directory = hall_root / 'assets'
+            if kind == 'texture':
+                directory /= 'textures'
+            path = directory / file
+            if not path.is_file():
+                raise FileNotFoundError(path)
+            definition.set('file', str(path))
+        assets.append(definition)
+        registered.add(key)
+
+    for index, original in enumerate(archetype.findall('geom')):
+        geom = deepcopy(original)
+        geom.set('name', f"{body.get('name')}_{index}")
+        for kind in ('mesh', 'material'):
+            if identifier := geom.get(kind):
+                import_asset(kind, identifier)
+        if geom.get('contype') != '0' or geom.get('conaffinity') != '0':
+            geom.set('group', str(scan_group))
+            geom.set('rgba', SCAN_COLLIDER_RGBA)
+        body.append(geom)
+
+
+def add_objects(worldbody, objects, scan_group, *, architectural_finishes=False, assets=None, hall_root=None):
     for index, obj in enumerate(objects):
         yaw = math.radians(obj.yaw_deg) / 2
         body = ET.SubElement(
             worldbody, 'body', name=OBJECT_BODY_PREFIX + object_id(obj, index),
             pos=f'{obj.x_m} {obj.y_m} 0', quat=f'{math.cos(yaw)} 0 0 {math.sin(yaw)}',
         )
+        if obj.asset:
+            if architectural_finishes:
+                from .mainfloor_scene import add_native_furniture
+                add_native_furniture(body, assets, obj.asset, body.get('name'), scan_group)
+            elif hall_root is not None:
+                _hall_furniture(body, assets, hall_root, obj.asset, scan_group)
+            else:
+                raise ValueError(f'asset {obj.asset!r} requires its native simulation environment')
+            continue
         height = obj.height_m
         physical = {'group': str(scan_group), 'contype': '1', 'conaffinity': '1'}
         if obj.type == 'cylinder':

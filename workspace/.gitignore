@@ -1,0 +1,57 @@
+# colcon
+build/
+install/
+log/
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+# runtime output and large artifacts
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.webm
+*.mkv
+*.avi
+/experiments/results/
+/experiments/.ros/
+telemetry_out/
+models/
+*.gguf
+*.onnx
+runner/target/
+models_out/
+*.egg-info/
+
+# fine-tuned adapters (large) and IDE settings
+finetune/rwkv/out/
+.idea/
+demo.log
+rviz.log
+costmap_view.log
+share/
+
+# Simulation Fidelity & experimental runtime artifacts (maps and configs remain tracked)
+runs/
+output_runs/
+measurements/
+*.db3
+*.db3-journal
+*.mcap
+*.scans.npz
+*.partial.npz
+*.localization.csv
+*.localization.odom.csv
+*.localization.parameters.json
+*.localization.sensors.jsonl
+*.localization.amcl.jsonl
+*.localization.prior.jsonl
+*.localization.imu.jsonl
+localization.csv
+localization.odom.csv
+localization.parameters.json
+localization.sensors.jsonl
+localization.amcl.jsonl
+localization.prior.jsonl
+localization.imu.jsonl
+localization.scans.npz
+*.simulation.json

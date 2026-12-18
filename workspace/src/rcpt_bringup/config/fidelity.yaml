@@ -1,0 +1,308 @@
+schema: 2
+status: sensor_based_high_and_ideal_low_not_physically_calibrated
+levels:
+  low:
+    mode: ground_truth
+    profile: ideal
+  high:
+    mode: sensor_based
+    profile: reference
+
+sampling:
+  scan_period_s: 0.1
+  imu_period_s: 0.01
+  reason: Controlled 10 Hz LiDAR and 100 Hz IMU baseline shared across both simulators and fidelity levels.
+
+imu:
+  frame: base_link
+  mount_source: Simulated base-centre IMU; differs from physical integrated LiDAR/body IMU mounts.
+  status: assumed_noise_and_bias_not_physically_calibrated
+  errors:
+    gyro_std_rad_s: 0.005
+    accel_std_mps2: 0.08
+    gyro_bias_std_rad_s: 0.003
+    accel_bias_std_mps2: 0.04
+    latency_s: 0.005
+    jitter_s: 0.001
+  provenance:
+    imu.errors.gyro_std_rad_s:
+      kind: assumption
+      detail: Provisional white angular-rate noise assumption; not physically calibrated.
+    imu.errors.accel_std_mps2:
+      kind: assumption
+      detail: Provisional white specific-force noise assumption; not physically calibrated.
+    imu.errors.gyro_bias_std_rad_s:
+      kind: assumption
+      detail: Per-run constant gyro bias standard deviation assumption; not physically calibrated.
+    imu.errors.accel_bias_std_mps2:
+      kind: assumption
+      detail: Per-run constant accelerometer bias standard deviation assumption; not physically calibrated.
+    imu.errors.latency_s:
+      kind: assumption
+      detail: Base normal delivery latency assumption for simulated IMU transport.
+    imu.errors.jitter_s:
+      kind: assumption
+      detail: Normal delivery jitter standard deviation assumption for simulated IMU transport.
+
+rko_lio:
+  version: "0.4.2"
+  imu_topic: /sensors/imu
+  lidar_topic: /sensors/lidar/points
+  base_frame: lio_body
+  odom_frame: camera_init
+  odom_topic: /rko_lio/odom
+  extrinsic_imu2base_quat_xyzw_xyz: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  publish_deskewed_scan: true
+  deskewed_scan_topic: /rko_lio/deskewed_scan
+  publish_local_map: false
+  deskew: false
+  voxel_size: 0.5
+  min_range: 0.5
+  max_num_threads: 1
+  reset_on_registration_error: true
+  initialization_phase: false
+  adapter:
+    odom_frame: odom
+    base_frame: base_footprint
+    base_link_frame: base_link
+    auto_level: false
+    level_z: true
+    velocity_smoothing: 0.5
+    reset_log: ""
+  scan_projection:
+    target_frame: base_footprint
+    transform_tolerance: 0.1
+    range_min: 0.4
+    use_inf: true
+
+point_lio:
+  version: "dfloreaa/point_lio_ros2@a8e2d0d + rcpt patch"
+  upstream_unilidar: "unitreerobotics/point_lio_unilidar@18ed597 (v2.0.2)"
+  upstream_paper: "hku-mars/Point-LIO"
+  patch_file: "eval/fidelity/point_lio/point_lio_ros2_a8e2d0d.patch"
+  imu_topic: /sensors/imu
+  lidar_topic: /sensors/lidar/points
+  odom_topic: /aft_mapped_to_init
+  body_scan_topic: /cloud_registered_body
+  odom_header_frame_id: camera_init
+  odom_child_frame_id: base_link
+  publish_tf: false
+  odom_only: false
+  use_imu_as_input: false
+  prop_at_freq_of_imu: true
+  check_satu: true
+  init_map_size: 10
+  point_filter_num: 1
+  space_down_sample: true
+  filter_size_surf: 0.1
+  filter_size_map: 0.1
+  cube_side_length: 1000.0
+  runtime_pos_log_enable: false
+  con_frame: false
+  con_frame_num: 1
+  cut_frame: false
+  cut_frame_time_interval: 0.1
+  time_lag_imu_to_lidar: 0.0
+  lidar_type: 5
+  scan_line: 18
+  timestamp_unit: 0
+  blind: 0.5
+  imu_en: true
+  start_in_aggressive_motion: false
+  extrinsic_est_en: false
+  satu_acc: 30.0
+  satu_gyro: 35.0
+  acc_norm: 9.81
+  lidar_meas_cov: 0.01
+  acc_cov_output: 500.0
+  gyr_cov_output: 1000.0
+  b_acc_cov: 0.0001
+  b_gyr_cov: 0.0001
+  imu_meas_acc_cov: 0.1
+  imu_meas_omg_cov: 0.1
+  gyr_cov_input: 0.01
+  acc_cov_input: 0.1
+  plane_thr: 0.1
+  match_s: 81.0
+  fov_degree: 180.0
+  det_range: 100.0
+  gravity_align: true
+  gravity: [0.0, 0.0, -9.810]
+  gravity_init: [0.0, 0.0, -9.810]
+  publish_odometry_without_downsample: false
+  path_en: false
+  scan_publish_en: true
+  scan_bodyframe_pub_en: true
+  pcd_save_en: false
+  pcd_save_interval: -1
+  adapter:
+    odom_frame: odom
+    base_frame: base_footprint
+    base_link_frame: base_link
+    auto_level: false
+    level_z: true
+    velocity_smoothing: 0.5
+    reset_log: ""
+  scan_projection:
+    target_frame: base_footprint
+    transform_tolerance: 0.1
+    range_min: 0.4
+    use_inf: true
+
+amcl:
+  min_particles: 500
+  max_particles: 2000
+  max_beams: 720
+  laser_min_range: 0.4
+  laser_max_range: 12.0
+  laser_model_type: likelihood_field
+  sigma_hit: 0.1
+  update_min_d: 0.05
+  update_min_a: 0.05
+  transform_tolerance: 0.1
+  alpha1: 0.02
+  alpha2: 0.01
+  alpha3: 0.02
+  alpha4: 0.02
+  alpha5: 0.02
+
+slam_toolbox:
+  config_file: config/slam_g1.yaml
+
+initial_prior:
+  enabled: true
+  position_std_m: 0.20
+  yaw_std_deg: 10.0
+
+supervision:
+  expected_odom_node: lio_odom
+  max_scan_age_s: 0.5
+  relocalize: true
+  relocalize_only_halted: true
+  bootstrap_timeout_s: 300.0
+  localization_timeout_s: 75.0
+
+maps:
+  hall_mu: maps/hall_mu_localization/{robot}.yaml
+
+serialized_maps:
+  hall_mu: maps/hall_mu_localization/{robot}
+  g1_mainfloor_realistic: maps/university_localization/{robot}
+
+provenance_notes:
+  amcl: Common algorithmic baseline settings; sigma_hit is a likelihood-field width, not LiDAR range accuracy.
+  initial_prior: Operator-configured start pose with assumed 0.20 m and 10 deg uncertainty; no live truth lookup.
+  localization_maps: Fixed surveyed/mapped resources shared identically across MuJoCo, Isaac Sim, and all test cases.
+  locomotion: Low and High Fidelity preserve the exact robot-specific pre-trained locomotion policy and its noiseless simulator proprioceptive inputs.
+  limitations: Instantaneous simulated scans (deskew disabled on RKO-LIO; zero per-point offset without synthetic timestamps via exact 12x12 Woodbury update on Point-LIO), no material reflectivity or glass transmittance model, and physical Go2 Point-LIO + AMCL architecture pending live robot validation.
+
+robots:
+  g1:
+    declared_sensor: Livox MID-360
+    high_backend: rko_slam
+    locomotion_policy: Pre-trained Unitree RL Gym locomotion policy (motion.pt, 12 DoF)
+    lidar_mount_pitch_rad: 0.0
+    status: existing_g1_sensor_fit_and_assumed_imu_not_individually_calibrated
+    sources:
+      scan_statistics: eval/results/g1_scan_stats_20261116.json
+      lidar_model: receptionist_mujoco/src/rcpt_mujoco/rcpt_mujoco/lidar_band.py
+      mount: src/rcpt_bringup/config/lio.yaml
+      notes:
+        - Reference range noise, dropout, and delivery parameters retain the repository G1 model.
+        - Shared profiles perturb 3D returns before projection; historical G1 noise was fitted on projected 2D scans, so coefficients act as a 3D proxy.
+        - Sensor mounting uses the nominal simulation model (z=1.297 m at nominal base height 0.793 m); High Fidelity uses RKO-LIO + SLAM Toolbox without truth-based scan leveling.
+    provenance:
+      lidar.noise_std_m:
+        kind: existing_data_model
+        detail: Repository G1 band model fitted to range-bin variability.
+      lidar.noise_per_m:
+        kind: existing_data_model
+        detail: Repository linear range-noise slope.
+      lidar.dropout:
+        kind: existing_data_model
+        detail: Repository 2 percent additional independent ray loss; not material-dependent.
+      lidar.latency_s:
+        kind: existing_data_model
+        detail: Repository 50 ms base delivery delay.
+      lidar.latency_jitter_s:
+        kind: existing_data_model
+        detail: Repository 25 ms exponential delivery jitter.
+      lidar.latency_distribution:
+        kind: existing_data_model
+        detail: Repository exponential delay distribution.
+      lidar.bias_std_m:
+        kind: assumption
+        detail: No additional per-run range bias identified.
+    lidar_profiles:
+      ideal:
+        noise_std_m: 0.0
+        noise_per_m: 0.0
+        dropout: 0.0
+        latency_s: 0.0
+        latency_jitter_s: 0.0
+        latency_distribution: exponential
+        bias_std_m: 0.0
+      reference:
+        noise_std_m: 0.006
+        noise_per_m: 0.0025
+        dropout: 0.02
+        latency_s: 0.05
+        latency_jitter_s: 0.025
+        latency_distribution: exponential
+        bias_std_m: 0.0
+
+  go2:
+    declared_sensor: Unitree L1
+    hardware_model_verified: false
+    high_backend: point_lio_amcl
+    locomotion_policy: Walk locomotion policy (load_walk_policy(), 12 DoF + 4 adaptive stiffnesses)
+    lidar_mount_pitch_rad: 2.8782
+    status: mixed_existing_data_and_assumptions_not_individually_calibrated
+    sources:
+      l1_manual: https://oss-global-cdn.unitree.com/static/f5ca3e9038d44ca29f711f90005a2185.pdf
+      go2_product: https://www.unitree.com/go2/
+      existing_data: eval/results/go2_fidelity_estimates.json
+      notes:
+        - Official L1 +/-2 cm specification is not Gaussian sigma; range sigma below is effective plane-patch variability from stationary-candidate captures.
+        - Apparent delivery age (~67 ms) includes acquisition, processing, and clock semantics; physical packets arrive at ~15.4 Hz while simulation uses a controlled 10 Hz baseline.
+        - High Fidelity uses Point-LIO (dfloreaa/point_lio_ros2@a8e2d0d + rcpt patch, matching unitreerobotics/point_lio_unilidar L1 parameters) + Nav2 AMCL to align the algorithmic odometry/localization architecture between physical Go2 (planned with /utlidar/cloud + /lowstate body IMU) and simulation. Point-LIO is an open-source LIO estimator, not Unitree proprietary odometry.
+        - High Fidelity projects Point-LIO body-frame returns into 0.05-0.50 m for /scan and 0.05-1.80 m for /localization/scan against the shared Hall MU height-band map using Point-LIO estimated base attitude (no simulator truth leveling).
+    provenance:
+      lidar.noise_std_m:
+        kind: existing_data
+        detail: Rounded effective sigma (0.018 m) from 300 raw scans in two stationary-candidate physical recordings.
+      lidar.noise_per_m:
+        kind: assumption
+        detail: Zero slope; existing patches do not identify a general distance-dependent noise law.
+      lidar.dropout:
+        kind: assumption
+        detail: Additional 1 percent independent ray-return loss; observed projected miss-after-hit (~0.86) is sampling-dominated.
+      lidar.latency_s:
+        kind: existing_data
+        detail: Apparent raw header-to-receipt age near 0.067 s in Humble captures; conditional on clock semantics.
+      lidar.latency_jitter_s:
+        kind: existing_data
+        detail: Rounded few-ms variability (0.003 s) in Humble apparent delivery age.
+      lidar.latency_distribution:
+        kind: assumption
+        detail: Zero-mean normal jitter with nonnegative delay and monotonic ordered delivery.
+      lidar.bias_std_m:
+        kind: assumption
+        detail: Per-run range bias not identified; fixed at zero.
+    lidar_profiles:
+      ideal:
+        noise_std_m: 0.0
+        noise_per_m: 0.0
+        dropout: 0.0
+        latency_s: 0.0
+        latency_jitter_s: 0.0
+        latency_distribution: normal
+        bias_std_m: 0.0
+      reference:
+        noise_std_m: 0.018
+        noise_per_m: 0.0
+        dropout: 0.01
+        latency_s: 0.067
+        latency_jitter_s: 0.003
+        latency_distribution: normal
+        bias_std_m: 0.0

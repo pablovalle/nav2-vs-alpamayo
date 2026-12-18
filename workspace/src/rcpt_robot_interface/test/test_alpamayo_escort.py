@@ -30,6 +30,7 @@ def test_plan_watchdog_uses_snapshot_time_and_stops_at_boundary():
 
 class FakeEscort:
     _execute = escort.AlpamayoEscort._execute
+    _wait_initial_pose = escort.AlpamayoEscort._wait_initial_pose
     _run_escort = escort.AlpamayoEscort._run_escort
     _infer = escort.AlpamayoEscort._infer
     _sim_time = escort.AlpamayoEscort._sim_time

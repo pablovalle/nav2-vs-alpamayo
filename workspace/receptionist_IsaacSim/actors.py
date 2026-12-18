@@ -142,7 +142,7 @@ class Actors:
         generic = []
         for index, obj in enumerate(parse_objects(objects)):
             name = obj.id or f'object-{index + 1:02d}'
-            if obj.asset:
+            if getattr(obj, 'asset', None):
                 for shape in add_native_obstacle(stage, obj, name, hall=hall):
                     self.collider(shape, 'object', name)
             else:

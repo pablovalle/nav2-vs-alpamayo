@@ -350,14 +350,25 @@ def main(argv=None):
     parser.add_argument('--ros-domain-id', type=int)
     parser.add_argument('--relations', nargs='+', choices=list(GENERATORS))
     parser.add_argument('--case', help='run only this route ID')
+    parser.add_argument('--fidelity', choices=('legacy', 'low', 'high'),
+                        help='perception/localization fidelity (low=ground_truth, high=sensor_based)')
+    parser.add_argument('--fidelity-config', default='', help='override centralized fidelity.yaml path')
+    parser.add_argument('--sensor-seed', type=int, help='deterministic seed for simulated sensors')
     args = parser.parse_args(argv)
     try:
         from .adapters import RosSimulator
 
         if args.g1_root is not None and args.simulator != 'mujoco':
             raise ValueError('--g1-root is only used by MuJoCo')
-        adapter = RosSimulator(args.simulator, args.config.resolve(),
-                               args.g1_root.resolve() if args.g1_root else None, args.ros_domain_id)
+        adapter = RosSimulator(
+            args.simulator,
+            args.config.resolve(),
+            args.g1_root.resolve() if args.g1_root else None,
+            args.ros_domain_id,
+            fidelity=args.fidelity,
+            fidelity_config=args.fidelity_config,
+            sensor_seed=args.sensor_seed,
+        )
         study = json.loads(args.study.read_text(encoding='utf-8'))
         output = args.output_dir or args.study.resolve().parent / 'results' / args.simulator
         return execute_study(adapter, study, output.resolve(), selected=args.relations, only_route=args.case)

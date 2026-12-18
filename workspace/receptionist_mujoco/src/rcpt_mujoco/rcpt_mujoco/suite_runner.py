@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from contextlib import nullcontext
 import csv
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime, timezone
 import json
 import math
@@ -72,11 +72,14 @@ def _dock(args, config: RunConfig, output: Path, g1_root: Path | None):
 
 
 def _preflight(config: RunConfig, g1_root: Path | None):
-    if g1_root:
-        from .g1 import CONFIG, MODEL
-
-        if not all((g1_root / asset).is_file() for asset in (CONFIG, MODEL)):
-            raise FileNotFoundError(f'missing Unitree G1 model or policy configuration under {g1_root}')
+    if config.robot == 'g1':
+        if not g1_root:
+            raise FileNotFoundError('Articulated G1 requires g1_root (Unitree RL Gym assets with motion.pt)')
+        from .embodiment import verify_g1_assets
+        verify_g1_assets(g1_root)
+    elif g1_root:
+        from .embodiment import verify_g1_assets
+        verify_g1_assets(g1_root)
     if config.video != 'off' and not shutil.which('ffmpeg'):
         raise RuntimeError('FFmpeg is required when video is enabled')
     if config.nlu_backend != 'rule':
@@ -240,6 +243,10 @@ def main(argv=None):
     parser.add_argument('--g1-root', type=Path, help=argparse.SUPPRESS)
     parser.add_argument('--ros-domain-id', type=int, help=argparse.SUPPRESS)
     parser.add_argument('--case-id')
+    parser.add_argument('--fidelity', choices=('legacy', 'low', 'high'))
+    parser.add_argument('--fidelity-config', default='')
+    parser.add_argument('--sensor-seed', type=int)
+    parser.add_argument('--record-sensors', action='store_true')
     parser.add_argument('--trace-dir', type=Path, help='retain the replay trace of a single case')
     parser.add_argument('--trace-fps', type=int)
     args = parser.parse_args(argv)
@@ -248,6 +255,22 @@ def main(argv=None):
     args.config = (args.config or workspace / 'config/harness.json').expanduser().resolve()
     try:
         config = load_config(args.config)
+        overrides = {}
+        if args.fidelity is not None:
+            overrides['fidelity'] = args.fidelity
+            overrides['localization_mode'] = 'legacy'
+        if args.fidelity_config:
+            overrides['fidelity_config'] = args.fidelity_config
+        if args.sensor_seed is not None:
+            if args.sensor_seed < 0:
+                raise ValueError('--sensor-seed must be a nonnegative integer')
+            overrides['sensor_seed'] = args.sensor_seed
+        if args.record_sensors:
+            overrides['record_sensors'] = True
+        if overrides:
+            from rcpt_common.fidelity import resolve_fidelity
+            config = replace(config, **overrides)
+            resolve_fidelity(config.fidelity, config.robot, localization_mode=config.localization_mode)
         output = args.output_dir or workspace / Path(config.output_dir).expanduser()
         g1_root = None
         if config.robot == 'g1':

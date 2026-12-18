@@ -251,9 +251,21 @@ def _prepare(args, manifest, root):
                    g1_camera_preset=(os.environ.get("RCPT_G1_CAMERA_PRESET", "normal").strip().lower() or "normal"),
                    alpamayo_prompt_mode=(os.environ.get("RCPT_ALPAMAYO_PROMPT_MODE", "static_vln").strip().lower()
                                          or "static_vln"))
+    if getattr(args, "sensor_seed", None) is not None:
+        options["sensor_seed"] = args.sensor_seed
     protocol = dict(options, manifest_hash=_digest(manifest), hall_hash=_digest(hall_files),
                     mainfloor_places_hash=_digest(Path(env["RCPT_MAINFLOOR_PLACES"]).read_text()),
                     suite_hashes={name: _digest(json.loads(path.read_text())) for name, path in suites.items()})
+    fidelity = getattr(args, "fidelity", "legacy")
+    fidelity_config = getattr(args, "fidelity_config", "")
+    record_sensors = bool(getattr(args, "record_sensors", False))
+    fidelity_contract = {"fidelity": fidelity, "fidelity_config": fidelity_config}
+    contract_path = root / "fidelity.json"
+    if contract_path.is_file() and json.loads(contract_path.read_text()) != fidelity_contract:
+        raise ValueError("Output root already belongs to a different fidelity configuration")
+    if not args.dry_run and (fidelity != "legacy" or contract_path.is_file()):
+        root.mkdir(parents=True, exist_ok=True)
+        _atomic_json(contract_path, fidelity_contract)
     config_dir = root / ".configs"
     with lock(root / ".checkpoint.lock"):
         protocol_path = root / "protocol.json"
@@ -295,8 +307,18 @@ def _prepare(args, manifest, root):
         for robot in args.robots:
             for approach in args.approaches:
                 controller, shield = APPROACHES[approach]
+                fidelity_fields = (
+                    {
+                        "fidelity": fidelity,
+                        **({"fidelity_config": fidelity_config} if fidelity_config else {}),
+                        **({"record_sensors": True} if record_sensors else {}),
+                    }
+                    if fidelity != "legacy"
+                    else {}
+                )
                 _atomic_json(config_dir / f"{robot}_{approach}.json", {
                     "robot": robot, "controller": controller, "safety_shield": shield,
+                    **fidelity_fields,
                     "alpamayo_url": args.alpamayo_url, "alpamayo_model": args.alpamayo_model,
                     "nlu_backend": "rule", "video": "off", "record_trajectory": True, "depth_camera": False,
                     "case_timeout_wall_s": args.timeout_s,
@@ -349,6 +371,9 @@ def command_for(config, rep, root, runtime, env, suite, args, *, record_video=No
             extra.extend(("--trace-dir", work / "trace", "--trace-fps", 20))
     elif video:
         extra.extend(("--video-path", video))
+    if getattr(args, "fidelity", "legacy") != "legacy" or getattr(args, "sensor_seed", None) is not None:
+        base_seed = getattr(args, "sensor_seed", None)
+        extra.extend(("--sensor-seed", (base_seed if base_seed is not None else 0) + rep - 1))
     command = runtime.command({
         **env, **_simulator_env(config.simulator), "RCPT_PILOT_RUN_TOKEN": token,
         "ROS_LOG_DIR": str(work / "ros"), "ROS_DOMAIN_ID": str(domain),
@@ -426,38 +451,56 @@ def execute(config, rep, root, runtime, env, suite, args, progress=None, stop=No
             _stop_descendants(json.loads(owner.read_text())["token"])
             owner.unlink()
         _stop_descendants(token)
-        native = _native_result(work, case_id)
-        if not native and not outcome_path.exists():
-            if config.approach != "nav2":
-                _health(args.alpamayo_url, args.alpamayo_model)
-            if video:
-                video.unlink(missing_ok=True)
-            # A partial attempt has no checkpoint. Remove its native artifacts
-            # before retrying so a new startup failure cannot inherit old metrics.
-            shutil.rmtree(work / "native", ignore_errors=True)
-            shutil.rmtree(work / "engine", ignore_errors=True)
-            shutil.rmtree(work / "trace", ignore_errors=True)
-            _atomic_json(owner, {"token": token})
-            try:
-                timed_out, returncode = _run_worker(command, runner_log, token, args.timeout_s,
-                                                    grace=55 if video and config.simulator == "isaacsim" else 15,
-                                                    stop=stop)
-                _atomic_json(outcome_path, {"timed_out": timed_out, "returncode": returncode})
-            except CancelledError:
-                # The child may have written a native TIMEOUT during shutdown.
-                # A cancelled attempt is retried and must never be scored on resume.
-                shutil.rmtree(work / "native", ignore_errors=True)
-                raise
-            finally:
-                _stop_descendants(token)
-                owner.unlink(missing_ok=True)
+        max_error_retries = 3
+        for attempt in range(max_error_retries + 1):
             native = _native_result(work, case_id)
-        if outcome_path.exists():
-            watchdog = json.loads(outcome_path.read_text())
-            if watchdog["timed_out"]:
-                native.update(status="TIMEOUT", reason=f"wall timeout ({args.timeout_s:g} s)")
-            elif not native:
-                native.update(status="ERROR", reason=f"runner exited {watchdog['returncode']} without a result")
+            if not native and not outcome_path.exists():
+                if stop is not None and stop.is_set():
+                    raise CancelledError()
+                if config.approach != "nav2":
+                    _health(args.alpamayo_url, args.alpamayo_model)
+                if video:
+                    video.unlink(missing_ok=True)
+                # A partial attempt has no checkpoint. Remove its native artifacts
+                # before retrying so a new startup failure cannot inherit old metrics.
+                shutil.rmtree(work / "native", ignore_errors=True)
+                shutil.rmtree(work / "engine", ignore_errors=True)
+                shutil.rmtree(work / "trace", ignore_errors=True)
+                shutil.rmtree(work / "ros", ignore_errors=True)
+                _atomic_json(owner, {"token": token})
+                try:
+                    timed_out, returncode = _run_worker(command, runner_log, token, args.timeout_s,
+                                                        grace=55 if video and config.simulator == "isaacsim" else 15,
+                                                        stop=stop)
+                    _atomic_json(outcome_path, {"timed_out": timed_out, "returncode": returncode})
+                except CancelledError:
+                    # The child may have written a native TIMEOUT during shutdown.
+                    # A cancelled attempt is retried and must never be scored on resume.
+                    shutil.rmtree(work / "native", ignore_errors=True)
+                    raise
+                finally:
+                    _stop_descendants(token)
+                    owner.unlink(missing_ok=True)
+                native = _native_result(work, case_id)
+            if outcome_path.exists():
+                watchdog = json.loads(outcome_path.read_text())
+                if watchdog["timed_out"]:
+                    native.update(status="TIMEOUT", reason=f"wall timeout ({args.timeout_s:g} s)")
+                elif not native:
+                    native.update(status="ERROR", reason=f"runner exited {watchdog['returncode']} without a result")
+            # Retry ONLY transient infrastructure/startup ERRORs (never PASS, FAIL, or TIMEOUT).
+            if native.get("status") == "ERROR" and attempt < max_error_retries:
+                if progress is not None:
+                    progress.update(f"reintentando tras ERROR ({attempt + 1}/{max_error_retries}) · {case_id}")
+                outcome_path.unlink(missing_ok=True)
+                runner_log.unlink(missing_ok=True)
+                shutil.rmtree(work / "native", ignore_errors=True)
+                shutil.rmtree(work / "engine", ignore_errors=True)
+                shutil.rmtree(work / "trace", ignore_errors=True)
+                shutil.rmtree(work / "ros", ignore_errors=True)
+                time.sleep(2.0)
+                continue
+            break
     trajectory = config.artifact(root, "trajectories", rep, "csv")
     trajectory.parent.mkdir(parents=True, exist_ok=True)
     source = _artifact_source(work, "trajectories", case_id, "csv")
@@ -502,6 +545,22 @@ def execute(config, rep, root, runtime, env, suite, args, progress=None, stop=No
             if path and path.is_file():
                 with path.open("rb") as source_stream:
                     shutil.copyfileobj(source_stream, stream)
+    if getattr(args, "fidelity", "legacy") != "legacy":
+        fidelity_dir = root.joinpath("fidelity", *config.key[:-1], f"{config.key[-1]}_rep{rep:02d}")
+        for ext in ("localization.csv", "localization.odom.csv", "localization.parameters.json",
+                    "localization.sensors.jsonl", "localization.amcl.jsonl", "simulation.json"):
+            src = _artifact_source(work, "logs", case_id, ext)
+            if src and src.is_file():
+                fidelity_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, fidelity_dir / ext)
+        rko_rig = next(iter(sorted(work.glob("native/*/logs/rko/rig.json"), reverse=True)), None)
+        if rko_rig and rko_rig.is_file():
+            fidelity_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(rko_rig, fidelity_dir / "rko_rig.json")
+        if getattr(args, "record_sensors", False):
+            bag_dir = next(iter(sorted(work.glob("native/*/logs/measurements"), reverse=True)), None)
+            if bag_dir and bag_dir.is_dir():
+                shutil.copytree(bag_dir, fidelity_dir / "measurements", dirs_exist_ok=True)
     row = {field: native.get(field) for field in FIELDS if field not in TRAJECTORY_METRICS}
     row.update(zip(KEY_FIELDS, (*config.key, rep)))
     row.update(stage=args.stage, scenario_id=config.case["scenario_id"], trajectory_path=str(trajectory.relative_to(root)),
@@ -783,7 +842,18 @@ def main(argv=None):
     parser.add_argument("--isaacsim-install", type=Path)
     parser.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--fidelity", choices=("legacy", "standard", "low", "high"), default="legacy",
+                        help="perception/localization fidelity (standard/legacy=ground-truth baseline, low=ground_truth, high=sensor_based; auto-selects G1 rko_slam / Go2 point_lio_amcl)")
+    parser.add_argument("--fidelity-config", default="", help="override centralized fidelity.yaml path")
+    parser.add_argument("--sensor-seed", type=int, default=None,
+                        help="optional base deterministic seed for simulated sensors (rep 1 uses seed, rep N uses seed+N-1)")
+    parser.add_argument("--record-sensors", action="store_true",
+                        help="record lossless ROS 2 sensor bags inside run work directories (high disk usage)")
     args = parser.parse_args(argv)
+    if args.fidelity == "standard":
+        args.fidelity = "legacy"
+    if args.sensor_seed is not None and args.sensor_seed < 0:
+        parser.error("--sensor-seed must be a nonnegative integer")
     if args.reps is None:
         args.reps = 1 if args.stage == "pilot" else 3
     if args.reps < 1 or not math.isfinite(args.timeout_s) or args.timeout_s <= 0:

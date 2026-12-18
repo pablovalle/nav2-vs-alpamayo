@@ -1,0 +1,543 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 75e0b30..027402b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -42,7 +42,6 @@ find_package(rclpy REQUIRED)
+ find_package(geometry_msgs REQUIRED)
+ find_package(nav_msgs REQUIRED)
+ find_package(sensor_msgs REQUIRED)
+-find_package(pcl_ros REQUIRED)
+ find_package(pcl_conversions REQUIRED)
+ find_package(tf2_ros REQUIRED)
+ find_package(visualization_msgs REQUIRED)
+@@ -58,13 +57,10 @@ if(OPENMP_FOUND)
+   set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${OpenMP_C_FLAGS}")
+ endif()
+ 
+-find_package(PythonLibs REQUIRED) # Consider using Pybind11 for ROS2
+-find_path(MATPLOTLIB_CPP_INCLUDE_DIRS "matplotlibcpp.h")
+-
++# Removed unused PythonLibs dependency (not required by pointlio_mapping)
+ include_directories(
+         include
+         ${EIGEN3_INCLUDE_DIR}
+-        ${PYTHON_INCLUDE_DIRS}
+ )
+ 
+ # Declare a ROS2 executable
+@@ -75,14 +71,11 @@ ament_target_dependencies(pointlio_mapping
+         geometry_msgs
+         nav_msgs
+         sensor_msgs
+-        pcl_ros
+-        pcl_conversions
++              pcl_conversions
+         tf2_ros
+         visualization_msgs
+         # livox_ros_driver2
+ )
+-target_link_libraries(pointlio_mapping ${PYTHON_LIBRARIES})
+-target_include_directories(pointlio_mapping PRIVATE ${PYTHON_INCLUDE_DIRS})
+ 
+ # Install the executable
+ install(TARGETS
+@@ -101,7 +94,6 @@ ament_export_dependencies(rclcpp
+   geometry_msgs
+   nav_msgs
+   sensor_msgs
+-  pcl_ros
+   pcl_conversions
+   tf2_ros
+   visualization_msgs
+diff --git a/include/IKFoM/IKFoM_toolkit/esekfom/esekfom.hpp b/include/IKFoM/IKFoM_toolkit/esekfom/esekfom.hpp
+index 742e117..c1cca55 100644
+--- a/include/IKFoM/IKFoM_toolkit/esekfom/esekfom.hpp
++++ b/include/IKFoM/IKFoM_toolkit/esekfom/esekfom.hpp
+@@ -204,84 +204,38 @@ public:
+ 			// dx_new = dx;
+ 			// P_ = P_propagated;
+ 
+-			Matrix<scalar_type, n, Eigen::Dynamic> PHT;
+-			Matrix<scalar_type, Eigen::Dynamic, Eigen::Dynamic> HPHT;
+-			Matrix<scalar_type, n, Eigen::Dynamic> K_;
+-			// if(n > dof_Measurement)
++			Matrix<scalar_type, n, 1> dx_;
++			if (dof_Measurement <= n)
+ 			{
+-				PHT = P_. template block<n, 12>(0, 0) * h_x.transpose();
+-				HPHT = h_x * PHT.topRows(12);
++				Matrix<scalar_type, n, Eigen::Dynamic> PHT = P_.template block<n, 12>(0, 0) * h_x.transpose();
++				Matrix<scalar_type, Eigen::Dynamic, Eigen::Dynamic> HPHT = h_x * PHT.topRows(12);
+ 				for (int m = 0; m < dof_Measurement; m++)
+ 				{
+ 					HPHT(m, m) += m_noise;
+ 				}
+-				K_= PHT*HPHT.inverse();
++				Matrix<scalar_type, n, Eigen::Dynamic> K_ = PHT * HPHT.inverse();
++				dx_ = K_ * z;
++				x_.boxplus(dx_);
++				dyn_share.converge = true;
++				P_ = P_ - K_ * h_x * P_.template block<12, n>(0, 0);
+ 			}
+-			Matrix<scalar_type, n, 1> dx_ = K_ * z; // - h) + (K_x - Matrix<scalar_type, n, n>::Identity()) * dx_new; 
+-			// state x_before = x_;
+-
+-			x_.boxplus(dx_);
+-			dyn_share.converge = true;
+-			
+-			// L_ = P_;
+-			// Matrix<scalar_type, 3, 3> res_temp_SO3;
+-			// MTK::vect<3, scalar_type> seg_SO3;
+-			// for(typename std::vector<std::pair<int, int> >::iterator it = x_.SO3_state.begin(); it != x_.SO3_state.end(); it++) {
+-			// 	int idx = (*it).first;
+-			// 	for(int i = 0; i < 3; i++){
+-			// 		seg_SO3(i) = dx_(i + idx);
+-			// 	}
+-			// 	res_temp_SO3 = A_matrix(seg_SO3).transpose();
+-			// 	for(int i = 0; i < n; i++){
+-			// 		L_. template block<3, 1>(idx, i) = res_temp_SO3 * (P_. template block<3, 1>(idx, i)); 
+-			// 	}
+-			// 	{
+-			// 		for(int i = 0; i < dof_Measurement; i++){
+-			// 			K_. template block<3, 1>(idx, i) = res_temp_SO3 * (K_. template block<3, 1>(idx, i));
+-			// 		}
+-			// 	}
+-			// 	for(int i = 0; i < n; i++){
+-			// 		L_. template block<1, 3>(i, idx) = (L_. template block<1, 3>(i, idx)) * res_temp_SO3.transpose();
+-			// 		// P_. template block<1, 3>(i, idx) = (P_. template block<1, 3>(i, idx)) * res_temp_SO3.transpose();
+-			// 	}
+-			// 	for(int i = 0; i < n; i++){
+-			// 		P_. template block<1, 3>(i, idx) = (P_. template block<1, 3>(i, idx)) * res_temp_SO3.transpose();
+-			// 	}
+-			// }
+-			// Matrix<scalar_type, 2, 2> res_temp_S2;
+-			// MTK::vect<2, scalar_type> seg_S2;
+-			// for(typename std::vector<std::pair<int, int> >::iterator it = x_.S2_state.begin(); it != x_.S2_state.end(); it++) {
+-			// 	int idx = (*it).first;
+-		
+-			// 	for(int i = 0; i < 2; i++){
+-			// 		seg_S2(i) = dx_(i + idx);
+-			// 	}
+-		
+-			// 	Eigen::Matrix<scalar_type, 2, 3> Nx;
+-			// 	Eigen::Matrix<scalar_type, 3, 2> Mx;
+-			// 	x_.S2_Nx_yy(Nx, idx);
+-			// 	x_propagated.S2_Mx(Mx, seg_S2, idx);
+-			// 	res_temp_S2 = Nx * Mx; 
+-	
+-			// 	for(int i = 0; i < n; i++){
+-			// 		L_. template block<2, 1>(idx, i) = res_temp_S2 * (P_. template block<2, 1>(idx, i)); 
+-			// 	}
+-				
+-			// 	{
+-			// 		for(int i = 0; i < dof_Measurement; i++){
+-			// 			K_. template block<2, 1>(idx, i) = res_temp_S2 * (K_. template block<2, 1>(idx, i));
+-			// 		}
+-			// 	}
+-			// 	for(int i = 0; i < n; i++){
+-			// 		L_. template block<1, 2>(i, idx) = (L_. template block<1, 2>(i, idx)) * res_temp_S2.transpose();
+-			// 	}
+-			// 	for(int i = 0; i < n; i++){
+-			// 		P_. template block<1, 2>(i, idx) = (P_. template block<1, 2>(i, idx)) * res_temp_S2.transpose();
+-			// 	}
+-			// }
+-			// if(n > dof_Measurement)
++			else
+ 			{
+-				P_ = P_ - K_*h_x*P_. template block<12, n>(0, 0);
++				// Exact Matrix Inversion Lemma (Woodbury) equivalent to PHT * (HPHT + m_noise*I)^-1
++				// Inverts a 12x12 matrix instead of m x m when many points share one timestamp.
++				Matrix<scalar_type, 12, 12> HTH = h_x.transpose() * h_x;
++				Matrix<scalar_type, 12, 12> S = HTH * P_.template block<12, 12>(0, 0);
++				for (int m = 0; m < 12; m++)
++				{
++					S(m, m) += m_noise;
++				}
++				Eigen::PartialPivLU<Matrix<scalar_type, 12, 12>> lu(S);
++				Matrix<scalar_type, 12, 1> HTz = h_x.transpose() * z;
++				dx_ = P_.template block<n, 12>(0, 0) * lu.solve(HTz);
++				x_.boxplus(dx_);
++				dyn_share.converge = true;
++				Matrix<scalar_type, 12, 12> Sinv_HTH = lu.solve(HTH);
++				P_ = P_ - P_.template block<n, 12>(0, 0) * Sinv_HTH * P_.template block<12, n>(0, 0);
+ 			}
+ 		}
+ 		return true;
+diff --git a/src/laserMapping.cpp b/src/laserMapping.cpp
+index b6d5f4a..edf11aa 100644
+--- a/src/laserMapping.cpp
++++ b/src/laserMapping.cpp
+@@ -4,7 +4,6 @@
+ #include <thread>
+ #include <fstream>
+ #include <csignal>
+-#include <Python.h>
+ #include <so3_math.h>
+ #include <rclcpp/rclcpp.hpp>
+ #include <Eigen/Core>
+@@ -210,7 +209,7 @@ void standard_pcl_cbk(const sensor_msgs::msg::PointCloud2::SharedPtr msg) {
+         return;
+     }
+ 
+-    last_timestamp_lidar = msg->header.stamp.sec;
++    last_timestamp_lidar = get_time_sec(msg->header.stamp);
+ 
+     PointCloudXYZI::Ptr ptr(new PointCloudXYZI());
+     PointCloudXYZI::Ptr ptr_div(new PointCloudXYZI());
+@@ -427,7 +426,9 @@ bool sync_packages(MeasureGroup &meas) {
+     } else if (!init_map) {
+         double imu_time = get_time_sec(imu_deque.front()->header.stamp);
+         meas.imu.shrink_to_fit();
+-        meas.imu.emplace_back(imu_last_ptr);
++        if (imu_last_ptr) {
++            meas.imu.emplace_back(imu_last_ptr);
++        }
+ 
+         while ((!imu_deque.empty()) && (imu_time < lidar_end_time)) {
+             imu_time = get_time_sec(imu_deque.front()->header.stamp);
+@@ -590,7 +591,7 @@ void publish_frame_body(const rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::
+     sensor_msgs::msg::PointCloud2 laserCloudmsg;
+     pcl::toROSMsg(*laserCloudIMUBody, laserCloudmsg);
+     laserCloudmsg.header.stamp = get_ros_time(lidar_end_time);
+-    laserCloudmsg.header.frame_id = "body";
++    laserCloudmsg.header.frame_id = odom_child_frame_id;
+     pubLaserCloudFull_body->publish(laserCloudmsg);
+     publish_count -= PUBFRAME_PERIOD;
+ }
+@@ -650,7 +651,9 @@ void publish_odometry(const rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPt
+     set_twist(odomAftMapped.twist.twist);
+ 
+     if (odom_only){
+-        Matrix3d cov = kf_output.get_P().block<3, 3>(0, 0);
++        Matrix3d cov = use_imu_as_input
++            ? Matrix3d(kf_input.get_P().block<3, 3>(0, 0))
++            : Matrix3d(kf_output.get_P().block<3, 3>(0, 0));
+ 
+         // Get the position components (first 3x3)
+         for (int i = 0; i < 3; i++) {
+@@ -673,23 +676,24 @@ void publish_odometry(const rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPt
+ 
+     pubOdomAftMapped->publish(odomAftMapped);
+ 
+-    //static tf2_ros::TransformBroadcaster br = std::make_shared<tf2_ros::TransformBroadcaster>(*this);
+-    geometry_msgs::msg::TransformStamped transform;
+-    transform.header.frame_id = odom_header_frame_id;
+-    transform.child_frame_id = odom_child_frame_id;
++    if (publish_tf) {
++        geometry_msgs::msg::TransformStamped transform;
++        transform.header.frame_id = odom_header_frame_id;
++        transform.child_frame_id = odom_child_frame_id;
+ 
+-    transform.transform.translation.x = odomAftMapped.pose.pose.position.x;
+-    transform.transform.translation.y = odomAftMapped.pose.pose.position.y;
+-    transform.transform.translation.z = odomAftMapped.pose.pose.position.z;
++        transform.transform.translation.x = odomAftMapped.pose.pose.position.x;
++        transform.transform.translation.y = odomAftMapped.pose.pose.position.y;
++        transform.transform.translation.z = odomAftMapped.pose.pose.position.z;
+ 
+-    transform.transform.rotation.w = odomAftMapped.pose.pose.orientation.w;
+-    transform.transform.rotation.x = odomAftMapped.pose.pose.orientation.x;
+-    transform.transform.rotation.y = odomAftMapped.pose.pose.orientation.y;
+-    transform.transform.rotation.z = odomAftMapped.pose.pose.orientation.z;
++        transform.transform.rotation.w = odomAftMapped.pose.pose.orientation.w;
++        transform.transform.rotation.x = odomAftMapped.pose.pose.orientation.x;
++        transform.transform.rotation.y = odomAftMapped.pose.pose.orientation.y;
++        transform.transform.rotation.z = odomAftMapped.pose.pose.orientation.z;
+ 
+-    transform.header.stamp = odomAftMapped.header.stamp;
++        transform.header.stamp = odomAftMapped.header.stamp;
+ 
+-    tf_br->sendTransform(transform);
++        tf_br->sendTransform(transform);
++    }
+ }
+ 
+ void publish_path(const rclcpp::Publisher<nav_msgs::msg::Path>::SharedPtr &pubPath) {
+@@ -760,27 +764,21 @@ int main(int argc, char **argv) {
+     Eigen::Matrix<double, 24, 24> Q_input = process_noise_cov_input();
+     Eigen::Matrix<double, 30, 30> Q_output = process_noise_cov_output();
+     /*** debug record ***/
+-    FILE *fp;
+-    string pos_log_dir = root_dir + "/Log/pos_log.txt";
+-    fp = fopen(pos_log_dir.c_str(), "w");
+-
++    FILE *fp = nullptr;
+     ofstream fout_out, fout_imu_pbp;
+-    fout_out.open(DEBUG_FILE_DIR("mat_out.txt"), ios::out);
+-    fout_imu_pbp.open(DEBUG_FILE_DIR("imu_pbp.txt"), ios::out);
+-    if (fout_out && fout_imu_pbp)
+-        cout << "~~~~" << ROOT_DIR << " file opened" << endl;
+-    else
+-        cout << "~~~~" << ROOT_DIR << " doesn't exist" << endl;
++    if (runtime_pos_log) {
++        string pos_log_dir = root_dir + "/Log/pos_log.txt";
++        fp = fopen(pos_log_dir.c_str(), "w");
++        fout_out.open(DEBUG_FILE_DIR("mat_out.txt"), ios::out);
++        fout_imu_pbp.open(DEBUG_FILE_DIR("imu_pbp.txt"), ios::out);
++    }
+ 
+     /*** ROS subscribe initialization ***/
+     rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr sub_pcl;
+-    // rclcpp::Subscription<livox_ros_driver2::msg::CustomMsg>::SharedPtr sub_pcl_livox_;
+-    // if (p_pre->lidar_type == AVIA) {
+-    //     sub_pcl_livox_ = nh->create_subscription<livox_ros_driver2::msg::CustomMsg>(lid_topic, 20, livox_pcl_cbk);
+-    // } else {
+-    sub_pcl = nh->create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, rclcpp::SensorDataQoS(), standard_pcl_cbk);
+-    // }
+-    auto sub_imu = nh->create_subscription<sensor_msgs::msg::Imu>(imu_topic, 200000, imu_cbk);
++    auto lidar_qos = rclcpp::QoS(rclcpp::KeepLast(200)).best_effort();
++    auto imu_qos = rclcpp::QoS(rclcpp::KeepLast(10000)).best_effort();
++    sub_pcl = nh->create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, lidar_qos, standard_pcl_cbk);
++    auto sub_imu = nh->create_subscription<sensor_msgs::msg::Imu>(imu_topic, imu_qos, imu_cbk);
+ 
+     rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pubLaserCloudFullRes;
+     rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pubLaserCloudFullRes_body;
+@@ -816,13 +814,12 @@ int main(int argc, char **argv) {
+     auto tf_broadcaster = std::make_shared<tf2_ros::TransformBroadcaster>(nh);
+ //------------------------------------------------------------------------------------------------------
+     signal(SIGINT, SigHandle);
++    rclcpp::executors::SingleThreadedExecutor executor;
++    executor.add_node(nh);
+     rclcpp::Rate rate(5000);
+     while (rclcpp::ok()) {
+         if (flg_exit) break;
+-        //ros::spinOnce();
+-        rclcpp::executors::SingleThreadedExecutor executor;
+-        executor.add_node(nh);
+-        executor.spin_some(); // 处理当前可用的回调
++        executor.spin_some();
+ 
+         if (sync_packages(Measures)) {
+             if (flg_first_scan) {
+@@ -851,11 +848,10 @@ int main(int argc, char **argv) {
+             }
+             if (imu_en) {
+                 if (!p_imu->gravity_align_) {
+-                    while (Measures.lidar_beg_time > get_time_sec(imu_next.header.stamp)) {
++                    while (!imu_deque.empty() && Measures.lidar_beg_time > get_time_sec(imu_next.header.stamp)) {
+                         imu_last = imu_next;
+                         imu_next = *(imu_deque.front());
+                         imu_deque.pop_front();
+-                        // imu_deque.pop();
+                     }
+                     if (non_station_start) {
+                         state_in.gravity << VEC_FROM_ARRAY(gravity_init);
+@@ -970,11 +966,10 @@ int main(int argc, char **argv) {
+ 
+                     if (is_first_frame) {
+                         if (imu_en) {
+-                            while (time_current > get_time_sec(imu_next.header.stamp)) {
++                            while (!imu_deque.empty() && time_current > get_time_sec(imu_next.header.stamp)) {
+                                 imu_last = imu_next;
+                                 imu_next = *(imu_deque.front());
+                                 imu_deque.pop_front();
+-                                // imu_deque.pop();
+                             }
+ 
+                             angvel_avr
+@@ -988,7 +983,7 @@ int main(int argc, char **argv) {
+                         time_predict_last_const = time_current;
+                     }
+                     if (imu_en) {
+-                        bool imu_comes = time_current > get_time_sec(imu_next.header.stamp);
++                        bool imu_comes = (!imu_deque.empty()) && (time_current > get_time_sec(imu_next.header.stamp));
+                         while (imu_comes) {
+                             imu_upda_cov = true;
+                             angvel_avr
+@@ -998,17 +993,27 @@ int main(int argc, char **argv) {
+ 
+                             /*** covariance update ***/
+                             imu_last = imu_next;
+-                            imu_next = *(imu_deque.front());
+-                            imu_deque.pop_front();
++                            if (!imu_deque.empty()) {
++                                imu_next = *(imu_deque.front());
++                                imu_deque.pop_front();
++                            }
+                             double dt = get_time_sec(imu_last.header.stamp) - time_predict_last_const;
++                            if (dt > 0.5 || dt < 0.0) {
++                                RCLCPP_WARN(logger, "IMU gap dt=%.3f s detected; clamping prediction step", dt);
++                                kf_output.x_.vel.setZero();
++                                time_predict_last_const = get_time_sec(imu_last.header.stamp);
++                                time_update_last = get_time_sec(imu_last.header.stamp);
++                                imu_comes = (!imu_deque.empty()) && (time_current > get_time_sec(imu_next.header.stamp));
++                                continue;
++                            }
+                             kf_output.predict(dt, Q_output, input_in, true, false);
+                             time_predict_last_const = get_time_sec(imu_last.header.stamp); // big problem
+-                            imu_comes = time_current > get_time_sec(imu_next.header.stamp);
++                            imu_comes = (!imu_deque.empty()) && (time_current > get_time_sec(imu_next.header.stamp));
+                             // if (!imu_comes)
+                             {
+                                 double dt_cov = get_time_sec(imu_last.header.stamp) - time_update_last;
+ 
+-                                if (dt_cov > 0.0) {
++                                if (dt_cov > 0.0 && dt_cov <= 0.5) {
+                                     time_update_last = get_time_sec(imu_last.header.stamp);
+                                     double propag_imu_start = omp_get_wtime();
+ 
+@@ -1024,10 +1029,16 @@ int main(int argc, char **argv) {
+                     }
+ 
+                     double dt = time_current - time_predict_last_const;
++                    if (dt > 0.5 || dt < 0.0) {
++                        RCLCPP_WARN(logger, "LiDAR gap dt=%.3f s detected; clamping prediction step", dt);
++                        kf_output.x_.vel.setZero();
++                        dt = 0.0;
++                        time_update_last = time_current;
++                    }
+                     double propag_state_start = omp_get_wtime();
+                     if (!prop_at_freq_of_imu) {
+                         double dt_cov = time_current - time_update_last;
+-                        if (dt_cov > 0.0) {
++                        if (dt_cov > 0.0 && dt_cov <= 0.5) {
+                             kf_output.predict(dt_cov, Q_output, input_in, false, true);
+                             time_update_last = time_current;
+                         }
+@@ -1105,11 +1116,10 @@ int main(int argc, char **argv) {
+                     PointType &point_body = feats_down_body->points[idx + time_seq[k]];
+                     time_current = point_body.curvature / 1000.0 + pcl_beg_time;
+                     if (is_first_frame) {
+-                        while (time_current > get_time_sec(imu_next.header.stamp)) {
++                        while (!imu_deque.empty() && time_current > get_time_sec(imu_next.header.stamp)) {
+                             imu_last = imu_next;
+                             imu_next = *(imu_deque.front());
+                             imu_deque.pop_front();
+-                            // imu_deque.pop();
+                         }
+                         imu_prop_cov = true;
+                         // imu_upda_cov = true;
+@@ -1139,7 +1149,7 @@ int main(int argc, char **argv) {
+                         }
+                     }
+ 
+-                    while (time_current > get_time_sec(imu_next.header.stamp)) // && !imu_deque.empty())
++                    while (!imu_deque.empty() && time_current > get_time_sec(imu_next.header.stamp))
+                     {
+                         imu_last = imu_next;
+                         imu_next = *(imu_deque.front());
+@@ -1301,7 +1311,7 @@ int main(int argc, char **argv) {
+                                  << feats_undistort->points.size() << endl;
+                     }
+                 }
+-                dump_lio_state_to_log(fp);
++                if (fp) dump_lio_state_to_log(fp);
+             }
+         }
+         rate.sleep();
+@@ -1315,8 +1325,9 @@ int main(int argc, char **argv) {
+         pcl::PCDWriter pcd_writer;
+         pcd_writer.writeBinary(all_points_dir, *pcl_wait_save);
+     }
+-    fout_out.close();
+-    fout_imu_pbp.close();
++    if (fp) fclose(fp);
++    if (fout_out.is_open()) fout_out.close();
++    if (fout_imu_pbp.is_open()) fout_imu_pbp.close();
+ 
+     return 0;
+ }
+diff --git a/src/parameters.cpp b/src/parameters.cpp
+index 6ab2795..b449a99 100644
+--- a/src/parameters.cpp
++++ b/src/parameters.cpp
+@@ -1,6 +1,7 @@
+ #include "parameters.h"
+ 
+ bool odom_only;
++bool publish_tf = true;
+ std::string odom_header_frame_id, odom_child_frame_id;
+ 
+ bool is_first_frame = true;
+@@ -36,6 +37,7 @@ void readParameters(shared_ptr<rclcpp::Node> &nh) {
+     p_pre.reset(new Preprocess());
+ 
+     nh->declare_parameter<bool>("odom_only", false);
++    nh->declare_parameter<bool>("publish_tf", true);
+     nh->declare_parameter<std::string>("odom_header_frame_id", "camera_init");
+     nh->declare_parameter<std::string>("odom_child_frame_id", "aft_mapped");
+ 
+@@ -96,6 +98,7 @@ void readParameters(shared_ptr<rclcpp::Node> &nh) {
+ 
+     // 使用get_parameter方法获取参数值
+     nh->get_parameter("odom_only", odom_only);
++    nh->get_parameter("publish_tf", publish_tf);
+     nh->get_parameter("odom_header_frame_id", odom_header_frame_id);
+     nh->get_parameter("odom_child_frame_id", odom_child_frame_id);
+ 
+diff --git a/src/parameters.h b/src/parameters.h
+index 03e0c96..2b20311 100644
+--- a/src/parameters.h
++++ b/src/parameters.h
+@@ -10,6 +10,7 @@
+ #include "preprocess.h"
+ 
+ extern bool odom_only;
++extern bool publish_tf;
+ extern std::string odom_header_frame_id;
+ extern std::string odom_child_frame_id;
+ 
+diff --git a/src/preprocess.cpp b/src/preprocess.cpp
+index da017ac..b943c92 100644
+--- a/src/preprocess.cpp
++++ b/src/preprocess.cpp
+@@ -262,6 +262,41 @@ void Preprocess::unilidar_handler(const sensor_msgs::msg::PointCloud2::SharedPtr
+     pl_corn.clear();
+     pl_full.clear();
+ 
++    bool has_time = false;
++    for (const auto &f : msg->fields) {
++      if (f.name == "time") {
++        has_time = true;
++        break;
++      }
++    }
++
++    if (!has_time) {
++      // Instantaneous XYZ PointCloud2 (e.g., simulated L1 scans without per-point timestamps).
++      // Keeps curvature = 0.0 ms honestly without fabricating per-point acquisition times.
++      pcl::PointCloud<pcl::PointXYZ> pl_xyz;
++      pcl::fromROSMsg(*msg, pl_xyz);
++      int plsize = pl_xyz.points.size();
++      if (plsize == 0) return;
++      pl_surf.reserve(plsize);
++      for (int i = 0; i < plsize; i++) {
++        if (i % point_filter_num != 0) continue;
++        const auto &p = pl_xyz.points[i];
++        if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) continue;
++        if (p.x * p.x + p.y * p.y + p.z * p.z <= (blind * blind)) continue;
++        PointType added_pt;
++        added_pt.x = p.x;
++        added_pt.y = p.y;
++        added_pt.z = p.z;
++        added_pt.intensity = 0.0f;
++        added_pt.normal_x = 0.0f;
++        added_pt.normal_y = 0.0f;
++        added_pt.normal_z = 0.0f;
++        added_pt.curvature = 0.0f;
++        pl_surf.points.push_back(added_pt);
++      }
++      return;
++    }
++
+     pcl::PointCloud<unilidar_ros::Point> pl_orig;
+     pcl::fromROSMsg(*msg, pl_orig);
+     int plsize = pl_orig.points.size();
+@@ -269,7 +304,6 @@ void Preprocess::unilidar_handler(const sensor_msgs::msg::PointCloud2::SharedPtr
+ 
+     pl_surf.reserve(plsize);
+ 
+-    // std::cout << "plsize = " << plsize << ", given_offset_time = " << given_offset_time << std::endl;
+     int countElimnated = 0;
+     for (int i = 0; i < plsize; i++)
+     {
+@@ -296,9 +330,6 @@ void Preprocess::unilidar_handler(const sensor_msgs::msg::PointCloud2::SharedPtr
+         countElimnated++;
+       }
+     }
+-
+-    // std::cout << "pl_surf.size() = " << pl_surf.size() << ", countElimnated = " << countElimnated << std::endl;
+-    
+ }
+ 
+ void Preprocess::hesai_handler(const sensor_msgs::msg::PointCloud2::SharedPtr &msg) {
