@@ -28,10 +28,17 @@ authors:
     affiliation: "Mondragon University, Spain"
     email: "aarrieta@mondragon.edu"
 version: "1.0.0"
-date-released: "2026-12-17"
+date-released: "2026-12-18"
 license: "MIT"
 url: "https://pablovalle.github.io/nav2-vs-alpamayo/"
 repository-code: "https://github.com/pablovalle/nav2-vs-alpamayo"
+identifiers:
+  - type: doi
+    value: "10.48550/arXiv.2612.31680"
+    description: "arXiv preprint DOI"
+  - type: other
+    value: "arXiv:2612.31680"
+    description: "arXiv identifier"
 abstract: >-
   Closed-loop replication package comparing a modular ROS 2 Nav2 baseline,
   zero-shot NVIDIA Alpamayo2-Edge-Robotics, and Alpamayo with a reactive LiDAR
@@ -49,7 +56,7 @@ keywords:
   - Isaac Sim
   - replication package
 preferred-citation:
-  type: preprint
+  type: article
   title: "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation"
   authors:
     - family-names: "Valle"
@@ -77,4 +84,11 @@ preferred-citation:
       affiliation: "Mondragon University, Spain"
       email: "aarrieta@mondragon.edu"
   year: 2026
-  url: "https://pablovalle.github.io/nav2-vs-alpamayo/"
+  month: 12
+  journal: "arXiv preprint arXiv:2612.31680"
+  doi: "10.48550/arXiv.2612.31680"
+  url: "https://arxiv.org/abs/2612.31680"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.31680"
+      description: "arXiv identifier"

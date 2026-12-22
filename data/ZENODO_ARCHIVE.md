@@ -4,6 +4,8 @@
 
 **Companion repository (code, curated tables, verification scripts):** https://github.com/pablovalle/nav2-vs-alpamayo
 
+**Companion paper:** [arXiv:2612.31680](https://arxiv.org/abs/2612.31680) · DOI: [10.48550/arXiv.2612.31680](https://doi.org/10.48550/arXiv.2612.31680)
+
 This Zenodo record contains the complete raw simulation videos, per-run logs, per-run 10 Hz trajectories, and Nav2 fidelity telemetry for the **540 final curated paper runs** (the exact runs indexed by `data/paper_540/` in the companion repository, commit `ff38be4`). No video is re-encoded: all finalized MP4s are archived byte-for-byte in uncompressed `.tar` containers.
 
 ## 1. Complete 540/540 accounting

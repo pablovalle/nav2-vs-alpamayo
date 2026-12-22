@@ -303,7 +303,7 @@
       if (paper.venue) bits.push(paper.venue);
       if (paper.pages) bits.push(paper.pages + " pages");
       if (paper.version) bits.push(paper.version);
-      overviewMeta.textContent = bits.join(" · ") || "Preprint";
+      overviewMeta.textContent = bits.join(" · ");
     }
 
     // Footer meta
@@ -412,7 +412,7 @@
 
     var paper = CONFIG.paper || {};
     var links = CONFIG.links || {};
-    var key = CONFIG.citationKey || "alpamayo_nav2_2026";
+    var key = CONFIG.citationKey || "valle2026alpamayo";
     var title = paper.fullTitle || paper.title || "";
     var authors = (Array.isArray(CONFIG.authors) ? CONFIG.authors : [])
       .map(function (a) { return typeof a === "string" ? a : a && a.name; })
@@ -424,7 +424,7 @@
     if (paper.venue) fields.push("  howpublished = {" + paper.venue + "}");
     if (paper.year) fields.push("  year = {" + paper.year + "}");
     var noteBits = [];
-    if (paper.version) noteBits.push("Preprint " + paper.version);
+    if (paper.version) noteBits.push(paper.version);
     if (paper.pages) noteBits.push(paper.pages + " pages");
     if (noteBits.length) fields.push("  note = {" + noteBits.join(", ") + "}");
     var url = links.arxiv || links.paperPdf || links.code;

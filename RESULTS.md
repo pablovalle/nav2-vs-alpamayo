@@ -1,5 +1,7 @@
 # Detailed Results (Tables 3–8)
 
+Paper: [arXiv:2612.31680](https://arxiv.org/abs/2612.31680) · DOI: [10.48550/arXiv.2612.31680](https://doi.org/10.48550/arXiv.2612.31680).
+
 All values below are recomputed and asserted directly from raw data in `data/paper_540/` and
 `data/paper_540_trajectories/` by `python3 scripts/verify_paper_tables.py` (404 assertions, exit code `0`),
 including **Falls** (18/18 fall rows, `status == "ERROR"` 1:1 with log-confirmed fall events) and

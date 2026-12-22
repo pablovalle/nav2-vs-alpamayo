@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
     // Full title used for <title>, metadata and auto-generated BibTeX.
     fullTitle:
       "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation",
-    venue: "", // e.g. "Preprint" or "Submitted to IEEE RA-L". Leave empty to omit.
+    venue: "arXiv:2612.31680", // Publication venue / identifier shown in metadata.
     year: 2026,
     version: "v1.0",
     pages: 24
@@ -44,8 +44,8 @@ window.SITE_CONFIG = {
      (paperPdf, arxiv) or a safe local fallback (dataset).
      ------------------------------------------------------------------------ */
   links: {
-    paperPdf: "", // URL to paper PDF (external link or hosted PDF)
-    arxiv: "", // URL to arXiv abstract page
+    paperPdf: "https://arxiv.org/pdf/2612.31680", // URL to paper PDF
+    arxiv: "https://arxiv.org/abs/2612.31680", // URL to arXiv abstract page
     code: "https://github.com/pablovalle/nav2-vs-alpamayo", // Replication package / GitHub
     dataset: "", // URL to the 540-run dataset archive (optional; falls back to code)
     // Zenodo DOI / record URL for the 540-run raw videos & telemetry archive.
@@ -59,10 +59,13 @@ window.SITE_CONFIG = {
   citationKey: "valle2026alpamayo",
   bibtex:
     "@misc{valle2026alpamayo,\n" +
-    "  title = {Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation},\n" +
-    "  author = {Valle, Pablo and Roggero, Paola and Zevallos, Julio Sebastian and Illarramendi, Miren and Ali, Shaukat and Arrieta, Aitor},\n" +
-    "  year = {2026},\n" +
-    "  note = {Preprint v1.0, 24 pages},\n" +
-    "  url = {https://pablovalle.github.io/nav2-vs-alpamayo/}\n" +
+    "  title         = {Can {NVIDIA} {Alpamayo2-Edge-Robotics} Replace {Nav2}? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation},\n" +
+    "  author        = {Pablo Valle and Paola Roggero and Julio Sebastian Zevallos and Miren Illarramendi and Shaukat Ali and Aitor Arrieta},\n" +
+    "  year          = {2026},\n" +
+    "  eprint        = {2612.31680},\n" +
+    "  archivePrefix = {arXiv},\n" +
+    "  primaryClass  = {cs.RO},\n" +
+    "  doi           = {10.48550/arXiv.2612.31680},\n" +
+    "  url           = {https://arxiv.org/abs/2612.31680}\n" +
     "}"
 };

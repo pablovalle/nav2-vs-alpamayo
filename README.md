@@ -23,8 +23,7 @@
   </p>
   <p>
     <a href="https://pablovalle.github.io/nav2-vs-alpamayo/"><img src="https://img.shields.io/badge/Project_Page-Live-4F8FD1?style=flat-square" alt="Project Page"></a>
-    <!-- Replace #citation--license with the paper PDF / arXiv URL once published. -->
-    <a href="#citation--license"><img src="https://img.shields.io/badge/Paper-Coming_Soon-B31B1B?style=flat-square" alt="Paper (Coming Soon)"></a>
+    <a href="https://arxiv.org/abs/2612.31680"><img src="https://img.shields.io/badge/arXiv-2612.31680-b31b1b?style=flat-square" alt="arXiv:2612.31680"></a>
     <a href="data/paper_540"><img src="https://img.shields.io/badge/Dataset-540_Runs-FFD21E?style=flat-square" alt="Dataset · 540 Runs"></a>
     <a href="#raw-videos--telemetry-zenodo"><img src="https://img.shields.io/badge/Raw_Videos_%26_Telemetry-Zenodo_(20.99_GB)-A6CE39?style=flat-square" alt="Raw Videos & Telemetry · Zenodo Archive"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-287745?style=flat-square" alt="License · MIT"></a>
@@ -257,12 +256,14 @@ A companion Zenodo record preserves all raw simulation artifacts for the **540 c
 ## Citation & License
 ```bibtex
 @misc{valle2026alpamayo,
-  title   = {Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation},
-  author  = {Pablo Valle and Paola Roggero and Julio Sebastian Zevallos and Miren Illarramendi and Shaukat Ali and Aitor Arrieta},
-  year    = {2026},
-  version = {v1.0},
-  note    = {Preprint and replication package},
-  url     = {https://pablovalle.github.io/nav2-vs-alpamayo/}
+  title         = {Can {NVIDIA} {Alpamayo2-Edge-Robotics} Replace {Nav2}? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation},
+  author        = {Pablo Valle and Paola Roggero and Julio Sebastian Zevallos and Miren Illarramendi and Shaukat Ali and Aitor Arrieta},
+  year          = {2026},
+  eprint        = {2612.31680},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  doi           = {10.48550/arXiv.2612.31680},
+  url           = {https://arxiv.org/abs/2612.31680}
 }
 ```
-Machine-readable metadata is in [`CITATION.cff`](CITATION.cff). Released under the **MIT License** (see [`LICENSE`](LICENSE)); third-party components retain their own licenses.
+Paper: [arXiv:2612.31680](https://arxiv.org/abs/2612.31680) · DOI: [10.48550/arXiv.2612.31680](https://doi.org/10.48550/arXiv.2612.31680). Machine-readable metadata is in [`CITATION.cff`](CITATION.cff). Released under the **MIT License** (see [`LICENSE`](LICENSE)); third-party components retain their own licenses.
