@@ -59,13 +59,12 @@ window.SITE_CONFIG = {
   citationKey: "valle2026alpamayo",
   bibtex:
     "@misc{valle2026alpamayo,\n" +
-    "  title         = {Can {NVIDIA} {Alpamayo2-Edge-Robotics} Replace {Nav2}? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation},\n" +
-    "  author        = {Pablo Valle and Paola Roggero and Julio Sebastian Zevallos and Miren Illarramendi and Shaukat Ali and Aitor Arrieta},\n" +
-    "  year          = {2026},\n" +
-    "  eprint        = {2612.31680},\n" +
-    "  archivePrefix = {arXiv},\n" +
-    "  primaryClass  = {cs.RO},\n" +
-    "  doi           = {10.48550/arXiv.2612.31680},\n" +
-    "  url           = {https://arxiv.org/abs/2612.31680}\n" +
+    "      title={Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation},\n" +
+    "      author={Pablo Valle and Paola Roggero and Julio Sebastian Zevallos and Miren Illarramendi and Shaukat Ali and Aitor Arrieta},\n" +
+    "      year={2026},\n" +
+    "      eprint={2612.31680},\n" +
+    "      archivePrefix={arXiv},\n" +
+    "      primaryClass={cs.RO},\n" +
+    "      url={https://arxiv.org/abs/2612.31680},\n" +
     "}"
 };

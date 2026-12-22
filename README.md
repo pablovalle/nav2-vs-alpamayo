@@ -256,14 +256,13 @@ A companion Zenodo record preserves all raw simulation artifacts for the **540 c
 ## Citation & License
 ```bibtex
 @misc{valle2026alpamayo,
-  title         = {Can {NVIDIA} {Alpamayo2-Edge-Robotics} Replace {Nav2}? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation},
-  author        = {Pablo Valle and Paola Roggero and Julio Sebastian Zevallos and Miren Illarramendi and Shaukat Ali and Aitor Arrieta},
-  year          = {2026},
-  eprint        = {2612.31680},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.RO},
-  doi           = {10.48550/arXiv.2612.31680},
-  url           = {https://arxiv.org/abs/2612.31680}
+      title={Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation},
+      author={Pablo Valle and Paola Roggero and Julio Sebastian Zevallos and Miren Illarramendi and Shaukat Ali and Aitor Arrieta},
+      year={2026},
+      eprint={2612.31680},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.31680},
 }
 ```
 Paper: [arXiv:2612.31680](https://arxiv.org/abs/2612.31680) · DOI: [10.48550/arXiv.2612.31680](https://doi.org/10.48550/arXiv.2612.31680). Machine-readable metadata is in [`CITATION.cff`](CITATION.cff). Released under the **MIT License** (see [`LICENSE`](LICENSE)); third-party components retain their own licenses.
