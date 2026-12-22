@@ -14,6 +14,22 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  function trackEvent(name, params) {
+    try {
+      if (!name) return;
+      var payload = { event: name };
+      if (params && typeof params === "object") {
+        Object.keys(params).forEach(function (k) { payload[k] = params[k]; });
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", name, params || {});
+      } else {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(payload);
+      }
+    } catch (err) {}
+  }
+
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
@@ -108,6 +124,10 @@
       var rate = parseFloat(btn.getAttribute("data-rate"));
       if (!isFinite(rate)) return;
       setRate(rate);
+      trackEvent("video_speed_change", {
+        player: String(selector || "").replace(/^#/, ""),
+        speed: rate
+      });
     };
   }
 
@@ -201,6 +221,7 @@
     var original = btn.innerHTML;
     btn.addEventListener("click", function () {
       var text = typeof getText === "function" ? getText() : String(getText || "");
+      trackEvent("copy_bibtex");
       copyText(text).then(function () {
         flashButton(btn, ICON_CHECK + "<span>Copied!</span>", original, 1700);
       });
@@ -528,7 +549,9 @@
         var btn = ev.target.closest("button[data-clip]");
         if (!btn) return;
         showcaseState.userPaused = false;
-        updateShowcaseClip(btn.getAttribute("data-clip"), true);
+        var clipId = btn.getAttribute("data-clip");
+        trackEvent("showcase_clip_select", { clip_id: clipId });
+        updateShowcaseClip(clipId, true);
       });
     }
 
@@ -987,7 +1010,11 @@
       hideTooltip();
     }
     buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () { activate(btn.getAttribute("data-rq")); });
+      btn.addEventListener("click", function () {
+        var tabId = btn.getAttribute("data-rq");
+        trackEvent("rq_tab_select", { tab_id: tabId });
+        activate(tabId);
+      });
     });
     activate("rq11");
   }

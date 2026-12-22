@@ -54,6 +54,15 @@ window.SITE_CONFIG = {
   },
 
   /* ------------------------------------------------------------------------
+     3b. ANALYTICS
+     Active Google Tag Manager container. It loads GA4 G-G6QVQ32MDC itself
+     via the GTM "Google Tag" (gtm.js), so do NOT add gtag('config', ...) here.
+     ------------------------------------------------------------------------ */
+  analytics: {
+    gtmId: "GTM-54NV6Z55"
+  },
+
+  /* ------------------------------------------------------------------------
      4. CITATION / BIBTEX
      ------------------------------------------------------------------------ */
   citationKey: "valle2026alpamayo",
