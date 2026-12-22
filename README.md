@@ -22,11 +22,12 @@
     <a href="mailto:aarrieta@mondragon.edu">aarrieta@mondragon.edu</a>
   </p>
   <p>
-    <a href="https://pablovalle.github.io/nav2-vs-alpamayo/"><img src="https://img.shields.io/badge/Project_Page-Live-4F8FD1?style=flat-square" alt="Project Page"></a>
-    <a href="https://arxiv.org/abs/2612.31680"><img src="https://img.shields.io/badge/arXiv-2612.31680-b31b1b?style=flat-square" alt="arXiv:2612.31680"></a>
-    <a href="data/paper_540"><img src="https://img.shields.io/badge/Dataset-540_Runs-FFD21E?style=flat-square" alt="Dataset · 540 Runs"></a>
-    <a href="#raw-videos--telemetry-zenodo"><img src="https://img.shields.io/badge/Raw_Videos_%26_Telemetry-Zenodo_(20.99_GB)-A6CE39?style=flat-square" alt="Raw Videos & Telemetry · Zenodo Archive"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-287745?style=flat-square" alt="License · MIT"></a>
+    <a href="https://pablovalle.github.io/nav2-vs-alpamayo/"><img src="https://img.shields.io/badge/Project_Page-Live-1d1d1f?style=flat-square&labelColor=3a3a3f" alt="Project Page"></a>
+    <a href="https://arxiv.org/abs/2612.31680"><img src="https://img.shields.io/badge/arXiv-2612.31680-1d1d1f?style=flat-square&labelColor=3a3a3f" alt="arXiv:2612.31680"></a>
+    <a href="https://arxiv.org/pdf/2612.31680"><img src="https://img.shields.io/badge/Paper-PDF-1d1d1f?style=flat-square&labelColor=3a3a3f" alt="Paper · PDF"></a>
+    <a href="data/paper_540"><img src="https://img.shields.io/badge/Dataset-540_Runs-1d1d1f?style=flat-square&labelColor=3a3a3f" alt="Dataset · 540 Runs"></a>
+    <a href="#raw-videos--telemetry-zenodo"><img src="https://img.shields.io/badge/Videos_%26_Telemetry-Zenodo_(20.99_GB)-1d1d1f?style=flat-square&labelColor=3a3a3f" alt="Raw Videos & Telemetry · Zenodo Archive"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1d1d1f?style=flat-square&labelColor=3a3a3f" alt="License · MIT"></a>
   </p>
   <p>
     <a href="#overview">Overview</a> &nbsp;·&nbsp;

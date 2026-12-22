@@ -380,28 +380,28 @@
     var items = [];
 
     if (links.paperPdf) {
-      items.push('<a class="btn btn-outline" href="' + esc(links.paperPdf) + '" target="_blank" rel="noopener">' + iconPdf + "<span>Paper</span></a>");
+      items.push('<a class="btn btn-hero" href="' + esc(links.paperPdf) + '" target="_blank" rel="noopener">' + iconPdf + "<span>Paper</span></a>");
     } else {
       items.push('<span class="btn btn-disabled" aria-disabled="true">' + iconPdf + "<span>Paper · Coming soon</span></span>");
     }
 
     if (links.arxiv) {
-      items.push('<a class="btn btn-outline" href="' + esc(links.arxiv) + '" target="_blank" rel="noopener">' + iconArxiv + "<span>arXiv</span></a>");
+      items.push('<a class="btn btn-hero" href="' + esc(links.arxiv) + '" target="_blank" rel="noopener">' + iconArxiv + "<span>arXiv</span></a>");
     } else {
       items.push('<span class="btn btn-disabled" aria-disabled="true">' + iconArxiv + "<span>arXiv · Coming soon</span></span>");
     }
 
     if (links.code) {
-      items.push('<a class="btn btn-primary" href="' + esc(links.code) + '" target="_blank" rel="noopener">' + iconCode + "<span>Code &amp; Replication</span></a>");
+      items.push('<a class="btn btn-hero" href="' + esc(links.code) + '" target="_blank" rel="noopener">' + iconCode + "<span>Code &amp; Replication</span></a>");
     } else {
-      items.push('<a class="btn btn-primary" href="#replicate">' + iconCode + "<span>Code &amp; Replication</span></a>");
+      items.push('<a class="btn btn-hero" href="#replicate">' + iconCode + "<span>Code &amp; Replication</span></a>");
     }
 
-    var datasetHref = links.dataset || links.code || "#replicate";
+    var datasetHref = links.dataset || (links.code ? links.code.replace(/\/+$/, "") + "/tree/main/data/paper_540" : "#replicate");
     var datasetExternal = datasetHref === "#replicate" ? "" : ' target="_blank" rel="noopener"';
-    items.push('<a class="btn btn-outline" href="' + esc(datasetHref) + '"' + datasetExternal + ">" + iconData + "<span>Dataset · 540 Runs</span></a>");
+    items.push('<a class="btn btn-hero" href="' + esc(datasetHref) + '"' + datasetExternal + ">" + iconData + "<span>Dataset · 540 Runs</span></a>");
 
-    items.push('<a class="btn btn-soft" href="#cite">' + iconQuote + "<span>BibTeX</span></a>");
+    items.push('<a class="btn btn-hero" href="#cite">' + iconQuote + "<span>BibTeX</span></a>");
 
     wrap.innerHTML = items.join("");
   }

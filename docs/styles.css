@@ -147,6 +147,21 @@ code {
 .btn-primary { background: var(--ink); color: #ffffff; }
 .btn-primary:hover { background: #000000; }
 
+.btn-hero {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, .08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+  transition: background .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.btn-hero:hover {
+  background: #000000;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
+}
+.btn-hero:active { transform: translateY(0); }
+
 .btn-outline {
   background: var(--page);
   color: var(--ink);
